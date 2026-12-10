@@ -1,0 +1,1355 @@
+{
+  "schema": "traceloop/report@1",
+  "generatedAt": "2026-12-10T16:22:09.728Z",
+  "tool": {
+    "name": "traceloop",
+    "version": "0.1.0"
+  },
+  "run": {
+    "repo": "SujitSaiY2007/TraceLoop",
+    "sha": "e6c4a0c7ffcdd2811ecb6cfd1911b253dc5bd5e9",
+    "ref": "refs/heads/main",
+    "branch": "main",
+    "event": "push",
+    "baseSha": "5b3f61c3fdd51d2e062dbedf32625f227eb325e7"
+  },
+  "summary": {
+    "total": 26,
+    "kept": 11,
+    "byStatus": {
+      "verified": 11,
+      "weak": 0,
+      "failing": 0,
+      "untested": 15,
+      "reverify": 0
+    },
+    "touched": 3
+  },
+  "gate": {
+    "passed": true,
+    "blocking": [],
+    "notBlocking": [
+      {
+        "id": "REQ-3.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.4",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.5",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.6",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.7",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.4",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.5",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.6",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-5.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-5.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-5.3",
+        "status": "untested"
+      }
+    ],
+    "blockOnWeak": false
+  },
+  "mutation": {
+    "available": false,
+    "reason": "no mutation report given"
+  },
+  "ai": {
+    "enabled": false,
+    "reason": "not configured",
+    "answers": 0,
+    "fromCache": 0,
+    "citations": 0,
+    "citationsOk": 0
+  },
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "title": "Read the inputs",
+      "why": "every later check depends on reading requirements and test results exactly.",
+      "criteria": [
+        "REQ-1.1",
+        "REQ-1.2",
+        "REQ-1.3",
+        "REQ-1.4"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "title": "Verify every criterion and gate the merge fairly",
+      "why": "a promise counts as kept only when a passing test proves it, and a pull request is judged only on the promises it touches.",
+      "criteria": [
+        "REQ-2.1",
+        "REQ-2.2",
+        "REQ-2.3",
+        "REQ-2.4",
+        "REQ-2.5"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "title": "Check that each test really checks its promise",
+      "why": "a passing test that asserts nothing proves nothing.",
+      "criteria": [
+        "REQ-3.1",
+        "REQ-3.2",
+        "REQ-3.3",
+        "REQ-3.4",
+        "REQ-3.5",
+        "REQ-3.6",
+        "REQ-3.7"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "title": "Catch promises whose meaning changed",
+      "why": "when a promise changes, the old proof no longer proves it.",
+      "criteria": [
+        "REQ-4.1",
+        "REQ-4.2",
+        "REQ-4.3",
+        "REQ-4.4",
+        "REQ-4.5",
+        "REQ-4.6"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "title": "Show where each promise is built and how it is proven",
+      "why": "reviewers need to see the evidence, not only a verdict.",
+      "criteria": [
+        "REQ-5.1",
+        "REQ-5.2",
+        "REQ-5.3"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "title": "Measure TraceLoop against known answers",
+      "why": "the benchmark targets were fixed before the detectors were written, so the scores are honest.",
+      "criteria": [
+        "REQ-6.1"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "REQ-1.1",
+      "requirementId": "REQ-1",
+      "text": "WHEN TraceLoop reads requirements.md, THE SYSTEM SHALL record every criterion's ID, wording and meaning words.",
+      "line": 16,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/parseRequirements.test.ts::requirements parser > REQ-1.1 records every criterion ID, wording and meaning words",
+          "name": "requirements parser > REQ-1.1 records every criterion ID, wording and meaning words",
+          "outcome": "passed",
+          "assertions": 9,
+          "file": "packages/engine/test/parseRequirements.test.ts",
+          "startLine": 24,
+          "endLine": 55
+        },
+        {
+          "key": "packages/engine/test/parseRequirements.test.ts::requirements parser > REQ-1.1 reads TraceLoop’s own requirements.md: 26 promises in 6 requirements",
+          "name": "requirements parser > REQ-1.1 reads TraceLoop’s own requirements.md: 26 promises in 6 requirements",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/parseRequirements.test.ts",
+          "startLine": 57,
+          "endLine": 64
+        },
+        {
+          "key": "packages/engine/test/parseRequirements.test.ts::meaning words > REQ-1.1 masks quotes and comparators so their words are not counted twice",
+          "name": "meaning words > REQ-1.1 masks quotes and comparators so their words are not counted twice",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/parseRequirements.test.ts",
+          "startLine": 85,
+          "endLine": 98
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"requirements parser > REQ-1.1 records every criterion ID, wording and meaning words\" passed with 9 real assertions",
+          "at": "packages/engine/test/parseRequirements.test.ts:24"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"requirements parser > REQ-1.1 reads TraceLoop’s own requirements.md: 26 promises in 6 requirements\" passed with 3 real assertions",
+          "at": "packages/engine/test/parseRequirements.test.ts:57"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"meaning words > REQ-1.1 masks quotes and comparators so their words are not counted twice\" passed with 3 real assertions",
+          "at": "packages/engine/test/parseRequirements.test.ts:85"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.2",
+      "requirementId": "REQ-1",
+      "text": "WHEN two criteria share an ID, THE SYSTEM SHALL stop with an error that names the ID and both line numbers.",
+      "line": 17,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/parseRequirements.test.ts::requirements parser > REQ-1.2 stops with an error naming the ID and both line numbers when two criteria share an ID",
+          "name": "requirements parser > REQ-1.2 stops with an error naming the ID and both line numbers when two criteria share an ID",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "packages/engine/test/parseRequirements.test.ts",
+          "startLine": 66,
+          "endLine": 81
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"requirements parser > REQ-1.2 stops with an error naming the ID and both line numbers when two criteria share an ID\" passed with 4 real assertions",
+          "at": "packages/engine/test/parseRequirements.test.ts:66"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.3",
+      "requirementId": "REQ-1",
+      "text": "WHEN TraceLoop reads JUnit XML from Vitest, Jest or pytest, THE SYSTEM SHALL record every test's name, file and result.",
+      "line": 18,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 records name, file and result from Vitest JUnit XML",
+          "name": "JUnit parser > REQ-1.3 records name, file and result from Vitest JUnit XML",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "startLine": 8,
+          "endLine": 18
+        },
+        {
+          "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 records name, file and result from Jest (jest-junit) XML",
+          "name": "JUnit parser > REQ-1.3 records name, file and result from Jest (jest-junit) XML",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "startLine": 20,
+          "endLine": 29
+        },
+        {
+          "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 records name, file and result from pytest XML in both JUnit families",
+          "name": "JUnit parser > REQ-1.3 records name, file and result from pytest XML in both JUnit families",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "startLine": 31,
+          "endLine": 56
+        },
+        {
+          "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 gives each test a stable key and reads nested suites",
+          "name": "JUnit parser > REQ-1.3 gives each test a stable key and reads nested suites",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "startLine": 58,
+          "endLine": 63
+        },
+        {
+          "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML",
+          "name": "JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "startLine": 65,
+          "endLine": 68
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"JUnit parser > REQ-1.3 records name, file and result from Vitest JUnit XML\" passed with 3 real assertions",
+          "at": "packages/engine/test/parseJunit.test.ts:8"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"JUnit parser > REQ-1.3 records name, file and result from Jest (jest-junit) XML\" passed with 2 real assertions",
+          "at": "packages/engine/test/parseJunit.test.ts:20"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"JUnit parser > REQ-1.3 records name, file and result from pytest XML in both JUnit families\" passed with 6 real assertions",
+          "at": "packages/engine/test/parseJunit.test.ts:31"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"JUnit parser > REQ-1.3 gives each test a stable key and reads nested suites\" passed with 1 real assertion",
+          "at": "packages/engine/test/parseJunit.test.ts:58"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML\" passed with 2 real assertions",
+          "at": "packages/engine/test/parseJunit.test.ts:65"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.4",
+      "requirementId": "REQ-1",
+      "text": "WHEN a test name or class name contains a criterion ID written as REQ-4.1 or REQ_4_1, THE SYSTEM SHALL link that test to the criterion.",
+      "line": 19,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/match.test.ts::matcher > REQ-1.4 links a test by the ID in its name or class name, dotted or underscored",
+          "name": "matcher > REQ-1.4 links a test by the ID in its name or class name, dotted or underscored",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "packages/engine/test/match.test.ts",
+          "startLine": 13,
+          "endLine": 40
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"matcher > REQ-1.4 links a test by the ID in its name or class name, dotted or underscored\" passed with 5 real assertions",
+          "at": "packages/engine/test/match.test.ts:13"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.1",
+      "requirementId": "REQ-2",
+      "text": "WHEN every linked test passed and no evidence check found a problem, THE SYSTEM SHALL mark the criterion Verified.",
+      "line": 24,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/status.test.ts::statuses > REQ-2.1 marks a criterion Verified only when every linked test passed and no evidence check found a problem",
+          "name": "statuses > REQ-2.1 marks a criterion Verified only when every linked test passed and no evidence check found a problem",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/status.test.ts",
+          "startLine": 40,
+          "endLine": 54
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"statuses > REQ-2.1 marks a criterion Verified only when every linked test passed and no evidence check found a problem\" passed with 3 real assertions",
+          "at": "packages/engine/test/status.test.ts:40"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.2",
+      "requirementId": "REQ-2",
+      "text": "WHEN any linked test failed, THE SYSTEM SHALL mark the criterion Failing.",
+      "line": 25,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/status.test.ts::statuses > REQ-2.2 marks a criterion Failing when any linked test failed",
+          "name": "statuses > REQ-2.2 marks a criterion Failing when any linked test failed",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/status.test.ts",
+          "startLine": 56,
+          "endLine": 65
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"statuses > REQ-2.2 marks a criterion Failing when any linked test failed\" passed with 3 real assertions",
+          "at": "packages/engine/test/status.test.ts:56"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.3",
+      "requirementId": "REQ-2",
+      "text": "WHEN no test is linked to a criterion, THE SYSTEM SHALL mark the criterion Untested.",
+      "line": 26,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/status.test.ts::statuses > REQ-2.3 marks a criterion Untested when no test is linked",
+          "name": "statuses > REQ-2.3 marks a criterion Untested when no test is linked",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/status.test.ts",
+          "startLine": 67,
+          "endLine": 72
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"statuses > REQ-2.3 marks a criterion Untested when no test is linked\" passed with 3 real assertions",
+          "at": "packages/engine/test/status.test.ts:67"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.4",
+      "requirementId": "REQ-2",
+      "text": "WHEN TraceLoop runs on a pull request, THE SYSTEM SHALL keep exactly 1 TraceLoop comment on it and update that comment on every push.",
+      "line": 27,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "exactly"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/action/test/comment.test.ts::PR comment > REQ-2.4 keeps exactly 1 TraceLoop comment and updates it on every push",
+          "name": "PR comment > REQ-2.4 keeps exactly 1 TraceLoop comment and updates it on every push",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "packages/action/test/comment.test.ts",
+          "startLine": 37,
+          "endLine": 55
+        },
+        {
+          "key": "packages/action/test/comment.test.ts::PR comment > REQ-2.4 finds its comment on a later page and keeps reports with different names apart",
+          "name": "PR comment > REQ-2.4 finds its comment on a later page and keeps reports with different names apart",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "packages/action/test/comment.test.ts",
+          "startLine": 57,
+          "endLine": 69
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"PR comment > REQ-2.4 keeps exactly 1 TraceLoop comment and updates it on every push\" passed with 5 real assertions",
+          "at": "packages/action/test/comment.test.ts:37"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"PR comment > REQ-2.4 finds its comment on a later page and keeps reports with different names apart\" passed with 4 real assertions",
+          "at": "packages/action/test/comment.test.ts:57"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"PR comment > REQ-2.4 keeps exactly 1 TraceLoop comment and updates it on every push\" changed",
+        "test \"PR comment > REQ-2.4 finds its comment on a later page and keeps reports with different names apart\" changed"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.5",
+      "requirementId": "REQ-2",
+      "text": "WHEN a criterion is Failing, Untested or Re-verify, THE SYSTEM SHALL fail the check only if the pull request touches that criterion.",
+      "line": 28,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "condition",
+          "value": "only"
+        },
+        {
+          "kind": "condition",
+          "value": "if"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/gate.test.ts::fair merge gate > REQ-2.5 an unrelated PR passes while old promises elsewhere are Untested or Failing",
+          "name": "fair merge gate > REQ-2.5 an unrelated PR passes while old promises elsewhere are Untested or Failing",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/gate.test.ts",
+          "startLine": 37,
+          "endLine": 45
+        },
+        {
+          "key": "packages/engine/test/gate.test.ts::fair merge gate > REQ-2.5 fails when the PR touches a Failing promise through its test lines",
+          "name": "fair merge gate > REQ-2.5 fails when the PR touches a Failing promise through its test lines",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "packages/engine/test/gate.test.ts",
+          "startLine": 47,
+          "endLine": 54
+        },
+        {
+          "key": "packages/engine/test/gate.test.ts::fair merge gate > REQ-2.5 fails when the PR adds a promise with no test, and names it",
+          "name": "fair merge gate > REQ-2.5 fails when the PR adds a promise with no test, and names it",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/gate.test.ts",
+          "startLine": 56,
+          "endLine": 61
+        },
+        {
+          "key": "packages/engine/test/gate.test.ts::diff reading > REQ-2.5 reads the changed lines of a PR from git diff and re-roots them to the project folder",
+          "name": "diff reading > REQ-2.5 reads the changed lines of a PR from git diff and re-roots them to the project folder",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/gate.test.ts",
+          "startLine": 65,
+          "endLine": 88
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"fair merge gate > REQ-2.5 an unrelated PR passes while old promises elsewhere are Untested or Failing\" passed with 3 real assertions",
+          "at": "packages/engine/test/gate.test.ts:37"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"fair merge gate > REQ-2.5 fails when the PR touches a Failing promise through its test lines\" passed with 4 real assertions",
+          "at": "packages/engine/test/gate.test.ts:47"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"fair merge gate > REQ-2.5 fails when the PR adds a promise with no test, and names it\" passed with 2 real assertions",
+          "at": "packages/engine/test/gate.test.ts:56"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"diff reading > REQ-2.5 reads the changed lines of a PR from git diff and re-roots them to the project folder\" passed with 2 real assertions",
+          "at": "packages/engine/test/gate.test.ts:65"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"fair merge gate > REQ-2.5 an unrelated PR passes while old promises elsewhere are Untested or Failing\" changed",
+        "test \"fair merge gate > REQ-2.5 fails when the PR touches a Failing promise through its test lines\" changed",
+        "test \"fair merge gate > REQ-2.5 fails when the PR adds a promise with no test, and names it\" changed",
+        "test \"diff reading > REQ-2.5 reads the changed lines of a PR from git diff and re-roots them to the project folder\" changed"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.1",
+      "requirementId": "REQ-3",
+      "text": "WHEN a linked test has no assertions or only trivial ones, THE SYSTEM SHALL mark the criterion Weak.",
+      "line": 33,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "condition",
+          "value": "only"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 flags a test with no assertions or only trivial ones",
+          "name": "assertion check > REQ-3.1 flags a test with no assertions or only trivial ones",
+          "outcome": "passed",
+          "assertions": 9,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 35,
+          "endLine": 45
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 does not flag real assertions, helpers that assert, or node:assert",
+          "name": "assertion check > REQ-3.1 does not flag real assertions, helpers that assert, or node:assert",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 47,
+          "endLine": 54
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 finds a test from its JUnit name in Vitest and Jest styles",
+          "name": "assertion check > REQ-3.1 finds a test from its JUnit name in Vitest and Jest styles",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 56,
+          "endLine": 59
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 flags Python tests by their assert statements",
+          "name": "assertion check > REQ-3.1 flags Python tests by their assert statements",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 61,
+          "endLine": 86
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 flags a test with no assertions or only trivial ones\" passed with 9 real assertions",
+          "at": "packages/engine/test/assertions.test.ts:35"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 does not flag real assertions, helpers that assert, or node:assert\" passed with 3 real assertions",
+          "at": "packages/engine/test/assertions.test.ts:47"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 finds a test from its JUnit name in Vitest and Jest styles\" passed with 2 real assertions",
+          "at": "packages/engine/test/assertions.test.ts:56"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 flags Python tests by their assert statements\" passed with 1 real assertion",
+          "at": "packages/engine/test/assertions.test.ts:61"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.2",
+      "requirementId": "REQ-3",
+      "text": "WHEN a Stryker mutation report is given, THE SYSTEM SHALL link each mutant to criteria through the tests that ran it.",
+      "line": 34,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.3",
+      "requirementId": "REQ-3",
+      "text": "WHEN a mutant that a criterion's tests ran survived, THE SYSTEM SHALL mark the criterion Weak and name the file and line.",
+      "line": 35,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.4",
+      "requirementId": "REQ-3",
+      "text": "WHEN no mutation report is given, THE SYSTEM SHALL say \"no mutation evidence\" instead of guessing.",
+      "line": 36,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "no mutation evidence"
+        },
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.5",
+      "requirementId": "REQ-3",
+      "text": "WHEN the AI explains a criterion, THE SYSTEM SHALL give an answer for each clause with a cited test line or \"not checked\".",
+      "line": 37,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "not checked"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.6",
+      "requirementId": "REQ-3",
+      "text": "WHEN a cited line is missing or holds no assertion, THE SYSTEM SHALL mark the AI answer unverified.",
+      "line": 38,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.7",
+      "requirementId": "REQ-3",
+      "text": "WHEN no AI key is set, THE SYSTEM SHALL skip the AI step quietly and reuse cached answers for unchanged pairs.",
+      "line": 39,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.1",
+      "requirementId": "REQ-4",
+      "text": "WHEN a criterion's wording changes beyond a harmless edit, THE SYSTEM SHALL mark the criterion Re-verify.",
+      "line": 44,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.2",
+      "requirementId": "REQ-4",
+      "text": "WHEN an edit only changes spacing, case, punctuation or fixes 1 misspelt word, THE SYSTEM SHALL not mark the criterion Re-verify.",
+      "line": 45,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "condition",
+          "value": "only"
+        },
+        {
+          "kind": "number",
+          "value": "1"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.3",
+      "requirementId": "REQ-4",
+      "text": "WHEN a criterion's meaning changes, THE SYSTEM SHALL name the change, for example \"5 → 3\".",
+      "line": 46,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "5 → 3"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.4",
+      "requirementId": "REQ-4",
+      "text": "WHEN a criterion's meaning changes, THE SYSTEM SHALL list every linked-test line that still holds the old value.",
+      "line": 47,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.5",
+      "requirementId": "REQ-4",
+      "text": "WHEN a linked test changed in the same pull request, passes and no longer holds the old value, THE SYSTEM SHALL clear Re-verify.",
+      "line": 48,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.6",
+      "requirementId": "REQ-4",
+      "text": "WHEN code behind a criterion changed and a mutant on a changed line survived, THE SYSTEM SHALL mark the criterion Weak with stale evidence.",
+      "line": 49,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-5.1",
+      "requirementId": "REQ-5",
+      "text": "WHEN TraceLoop writes a report, THE SYSTEM SHALL save the evidence graph of requirements, criteria, tests, code lines, results and evidence.",
+      "line": 54,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-5.2",
+      "requirementId": "REQ-5",
+      "text": "WHEN an untagged test covers code lines that belong to a criterion, THE SYSTEM SHALL suggest a link to that criterion.",
+      "line": 55,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-5.3",
+      "requirementId": "REQ-5",
+      "text": "WHEN a user opens the dashboard, THE SYSTEM SHALL show the Promise Map coloured by status and open a criterion's evidence on click.",
+      "line": 56,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-6.1",
+      "requirementId": "REQ-6",
+      "text": "WHEN `traceloop bench` runs, THE SYSTEM SHALL score TraceLoop against labels.yml and print every metric.",
+      "line": 61,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "traceloop bench"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "packages/engine/test/bench.test.ts::benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately",
+          "name": "benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately",
+          "outcome": "passed",
+          "assertions": 11,
+          "file": "packages/engine/test/bench.test.ts",
+          "startLine": 39,
+          "endLine": 69
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately\" passed with 11 real assertions",
+          "at": "packages/engine/test/bench.test.ts:39"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately\" changed"
+      ],
+      "blocking": false
+    }
+  ],
+  "graph": {
+    "nodes": [],
+    "edges": []
+  },
+  "suggestions": [],
+  "unlinkedTests": 1,
+  "warnings": [],
+  "durationMs": 65
+}

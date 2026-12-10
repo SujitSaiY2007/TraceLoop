@@ -1,6 +1,6 @@
 {
   "schema": "traceloop/bench@1",
-  "generatedAt": "2026-12-10T16:19:59.294Z",
+  "generatedAt": "2026-12-10T16:22:08.928Z",
   "metrics": [
     {
       "name": "Weak-test catch rate",
