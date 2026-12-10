@@ -5,6 +5,7 @@ import { analyseJsFile, analysePyFile, findTest, languageOf, type LocatedTest } 
 import type { FileReader } from './files.js';
 import { compareWording, findStaleLines, type TestSource } from './drift.js';
 import { decideGate, touchReasons, type Changes } from './gate.js';
+import { buildGraph, suggestLinks } from './graph.js';
 import { criterionMutation, describeMutant, readMutation, type MutationData } from './mutation.js';
 import { matchTests } from './match.js';
 import { moduleCandidates, parseJunit } from './parseJunit.js';
@@ -183,6 +184,8 @@ export function runCheck(options: CheckOptions): Report {
       if (entry.file) lt.file = entry.file;
       if (entry.check.startLine) lt.startLine = entry.check.startLine;
       if (entry.check.endLine) lt.endLine = entry.check.endLine;
+      const real = entry.check.assertions.filter((a) => !a.trivial).map((a) => a.line);
+      if (real.length > 0) lt.assertionLines = real;
       tests.push(lt);
     }
 
@@ -311,6 +314,7 @@ export function runCheck(options: CheckOptions): Report {
 
   const byStatus = emptyCounts();
   for (const c of criteria) byStatus[c.status]++;
+  const requirements = doc.requirements.map((r) => ({ id: r.id, title: r.title, ...(r.why ? { why: r.why } : {}), criteria: r.criteria.map((c) => c.id) }));
 
   return {
     schema: 'traceloop/report@1',
@@ -321,10 +325,10 @@ export function runCheck(options: CheckOptions): Report {
     gate,
     mutation: mutation?.summary ?? { available: false, reason: `no mutation evidence: ${mutationReason}` },
     ai: { enabled: false, reason: 'not configured', answers: 0, fromCache: 0, citations: 0, citationsOk: 0 },
-    requirements: doc.requirements.map((r) => ({ id: r.id, title: r.title, ...(r.why ? { why: r.why } : {}), criteria: r.criteria.map((c) => c.id) })),
+    requirements,
     criteria,
-    graph: { nodes: [], edges: [] },
-    suggestions: [],
+    graph: buildGraph(requirements, criteria),
+    suggestions: suggestLinks(mutation, match.unlinked, criteria),
     unlinkedTests: match.unlinked.length,
     warnings,
     durationMs: Date.now() - started,

@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { renderBench, renderBenchMarkdown } from './bench.js';
 import { runBench } from './benchRunner.js';
 import { runCheck } from './check.js';
+import { anthropicAsk, explainReport, type AiCache } from './explain.js';
 import { diskReader, expandGlobs } from './files.js';
 import { renderMarkdown, renderTable } from './render.js';
 
@@ -23,6 +24,9 @@ Options for check:
   --json <file>           write report.json
   --markdown <file>       write the PR comment as Markdown
   --fail-on-gate          exit 1 when the merge check fails
+  --ai-cache <file>       AI answers cache (read and updated). The AI explainer runs
+                          only when ANTHROPIC_API_KEY or LLM_API_KEY is set.
+  --ai-model <id>         model for the AI explainer (default claude-opus-5-5)
 
   traceloop bench --trap examples/trap-repo [--no-mutation] [--json bench.json] [--markdown bench.md]
 `;
@@ -55,6 +59,8 @@ async function main(argv: string[]) {
         json: { type: 'string' },
         markdown: { type: 'string' },
         'fail-on-gate': { type: 'boolean', default: false },
+        'ai-cache': { type: 'string' },
+        'ai-model': { type: 'string' },
       },
     });
     const root = resolve(values.root!);
@@ -78,6 +84,22 @@ async function main(argv: string[]) {
     } catch (err) {
       fail((err as Error).message);
     }
+    const apiKey = process.env.LLM_API_KEY || process.env.ANTHROPIC_API_KEY;
+    let cache: AiCache = {};
+    if (values['ai-cache']) {
+      try {
+        cache = JSON.parse(readFileSync(values['ai-cache'], 'utf8')) as AiCache;
+      } catch {
+        cache = {};
+      }
+    }
+    await explainReport(report, {
+      ...(apiKey ? { ask: anthropicAsk(apiKey, values['ai-model'], process.env.ANTHROPIC_BASE_URL) } : {}),
+      ...(values['ai-model'] ? { model: values['ai-model'] } : {}),
+      readFile: diskReader(root),
+      cache,
+    });
+    if (apiKey && values['ai-cache']) write(values['ai-cache'], `${JSON.stringify(cache, null, 2)}\n`);
     process.stdout.write(`${renderTable(report)}\n`);
     if (values.json) write(values.json, `${JSON.stringify(report, null, 2)}\n`);
     if (values.markdown) write(values.markdown, `${renderMarkdown(report)}\n`);
@@ -97,6 +119,9 @@ async function main(argv: string[]) {
     const { result } = await runBench({
       trapDir: values.trap!,
       mutation: !values['no-mutation'],
+      ...(process.env.LLM_API_KEY || process.env.ANTHROPIC_API_KEY
+        ? { ask: anthropicAsk((process.env.LLM_API_KEY || process.env.ANTHROPIC_API_KEY)!, undefined, process.env.ANTHROPIC_BASE_URL) }
+        : {}),
       log: (line) => process.stderr.write(`  ${line}\n`),
     });
     process.stdout.write(`${renderBench(result)}\n`);

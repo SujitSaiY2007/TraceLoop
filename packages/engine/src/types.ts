@@ -128,6 +128,8 @@ export interface LinkedTest {
   startLine?: number;
   endLine?: number;
   assertions: number;
+  /** Lines of its real (non-trivial) assertions. The AI citation check uses them. */
+  assertionLines?: number[];
 }
 
 export interface CodeRange {
