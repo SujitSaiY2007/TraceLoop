@@ -28,6 +28,7 @@ test('REQ-3.3 search includes archived notes', () => {
   expect(book.search('lab notes').map((note) => note.id)).toContain(old.id);
   expect(book.get(old.id)?.archived).toBe(true);
   expect(book.get(fresh.id)?.archived).toBe(false);
+  expect(book.get(old.id)?.title).toBe('Old lab notes');
   expect(() => book.archive(999)).not.toThrow();
 });
 

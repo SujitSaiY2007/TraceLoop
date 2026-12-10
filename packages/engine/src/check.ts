@@ -5,6 +5,7 @@ import { analyseJsFile, analysePyFile, findTest, languageOf, type LocatedTest } 
 import type { FileReader } from './files.js';
 import { compareWording, findStaleLines, type TestSource } from './drift.js';
 import { decideGate, touchReasons, type Changes } from './gate.js';
+import { criterionMutation, describeMutant, readMutation, type MutationData } from './mutation.js';
 import { matchTests } from './match.js';
 import { moduleCandidates, parseJunit } from './parseJunit.js';
 import { parseRequirements } from './parseRequirements.js';
@@ -142,6 +143,19 @@ export function runCheck(options: CheckOptions): Report {
   const warnings: string[] = [];
   for (const u of match.unknownIds) warnings.push(`"${u.test}" names ${u.id}, which is not in ${doc.file}`);
 
+  let mutation: MutationData | undefined;
+  let mutationReason = 'no mutation report given';
+  if (options.mutation) {
+    try {
+      mutation = readMutation(options.mutation.text, tests);
+      if (mutation.bailLikely) warnings.push('Stryker seems to have stopped at the first failing test (bail). Set "disableBail": true so TraceLoop can tell which promise caught each mutant.');
+      if (mutation.unmappedTests > 0) warnings.push(`${mutation.unmappedTests} tests in ${options.mutation.path} did not match a test in the JUnit results`);
+    } catch (err) {
+      mutationReason = `the mutation report could not be read: ${(err as Error).message}`;
+      warnings.push(mutationReason);
+    }
+  }
+
   let baseWording: Map<string, string> | undefined;
   if (options.baseRequirements) {
     try {
@@ -170,6 +184,56 @@ export function runCheck(options: CheckOptions): Report {
       if (entry.check.startLine) lt.startLine = entry.check.startLine;
       if (entry.check.endLine) lt.endLine = entry.check.endLine;
       tests.push(lt);
+    }
+
+    // Mutation evidence: which mutants did this criterion's tests run, catch and miss?
+    let code: CriterionResult['code'] = [];
+    if (mutation && linked.length > 0) {
+      const keys = new Set(linked.map((t) => t.key));
+      const literals = criterion.meaning.filter((t) => t.kind === 'quoted' || t.kind === 'number').map((t) => t.value);
+      const cm = criterionMutation(mutation, keys, literals);
+      code = cm.code;
+      if (cm.covered.length === 0) {
+        evidence.push({ kind: 'no-mutation-evidence', severity: 'info', deterministic: true, message: 'no mutation evidence: no mutant ran under its tests' });
+      } else {
+        evidence.push({ kind: 'mutants-killed', severity: 'info', deterministic: true, message: `its tests caught ${cm.caught.length} of the ${cm.covered.length} mutants they ran` });
+        const seen = new Set<string>();
+        for (const m of cm.survivors) {
+          const where = `${m.file}:${m.start.line}`;
+          if (seen.has(where) || seen.size >= 5) continue;
+          seen.add(where);
+          evidence.push({ kind: 'mutant-survived', severity: 'problem', deterministic: true, at: where, message: `mutant at ${where} survived: ${describeMutant(m)}`, data: { mutator: m.mutator } });
+        }
+        if (cm.caughtNone) {
+          const example = cm.covered.find((m) => m.status === 'survived');
+          evidence.push({
+            kind: 'mutants-unchecked',
+            severity: 'problem',
+            deterministic: true,
+            ...(example ? { at: `${example.file}:${example.start.line}` } : {}),
+            message: `its tests ran ${cm.covered.length} mutants and caught none of them${example ? ` (for example ${describeMutant(example)} at ${example.file}:${example.start.line} survived)` : ''}`,
+          });
+        }
+        // Stale evidence: code behind the promise changed and its new lines are not checked.
+        if (options.changes) {
+          const onChanged = cm.covered.filter((m) => {
+            const lines = options.changes!.files[m.file];
+            return lines === 'all' || (lines !== undefined && lines.includes(m.start.line));
+          });
+          const lived = onChanged.filter((m) => m.status === 'survived');
+          if (lived.length > 0) {
+            evidence.push({
+              kind: 'stale-code',
+              severity: 'problem',
+              deterministic: true,
+              at: `${lived[0]!.file}:${lived[0]!.start.line}`,
+              message: `code behind it changed and ${lived.length} of ${onChanged.length} mutants on the changed lines survived (stale evidence)`,
+            });
+          }
+        }
+      }
+    } else if (linked.length > 0) {
+      evidence.push({ kind: 'no-mutation-evidence', severity: 'info', deterministic: true, message: `no mutation evidence (${mutationReason})` });
     }
 
     // Drift: compare the wording with the base branch (or the last report).
@@ -227,7 +291,7 @@ export function runCheck(options: CheckOptions): Report {
       status,
       reasons,
       tests,
-      code: [],
+      code,
       evidence,
       touched: false,
       touchReasons: [],
@@ -255,7 +319,7 @@ export function runCheck(options: CheckOptions): Report {
     run: options.run ?? {},
     summary: { total: criteria.length, kept: byStatus.verified, byStatus, touched: criteria.filter((c) => c.touched).length },
     gate,
-    mutation: { available: false, reason: 'no mutation report given' },
+    mutation: mutation?.summary ?? { available: false, reason: `no mutation evidence: ${mutationReason}` },
     ai: { enabled: false, reason: 'not configured', answers: 0, fromCache: 0, citations: 0, citationsOk: 0 },
     requirements: doc.requirements.map((r) => ({ id: r.id, title: r.title, ...(r.why ? { why: r.why } : {}), criteria: r.criteria.map((c) => c.id) })),
     criteria,

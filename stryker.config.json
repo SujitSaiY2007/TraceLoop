@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.config.ts" },
+  "coverageAnalysis": "perTest",
+  "disableBail": true,
+  "mutate": [
+    "packages/engine/src/**/*.ts",
+    "!packages/engine/src/cli.ts",
+    "!packages/engine/src/benchRunner.ts",
+    "!packages/engine/src/files.ts",
+    "!packages/engine/src/types.ts",
+    "!packages/engine/src/index.ts"
+  ],
+  "ignorePatterns": ["examples", "packages/dashboard", "packages/action/dist", "reports", "bench"],
+  "reporters": ["json", "clear-text"],
+  "clearTextReporter": { "reportMutants": false },
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json",
+  "tempDirName": ".stryker-tmp",
+  "concurrency": 4,
+  "timeoutMS": 20000
+}
