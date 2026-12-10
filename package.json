@@ -17,7 +17,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:junit": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit/engine.xml",
-    "mutation": "stryker run",
+    "mutation:self": "stryker run",
     "traceloop": "node packages/engine/dist/cli.js"
   },
   "devDependencies": {

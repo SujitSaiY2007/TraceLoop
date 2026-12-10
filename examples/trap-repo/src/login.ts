@@ -51,6 +51,7 @@ export class AuthService {
 
   isLocked(email: string): boolean {
     const lockedUntil = this.accounts.get(email)?.lockedUntil ?? null;
+    // Stryker disable next-line ConditionalExpression: equivalent mutant (now < null is always false)
     return lockedUntil !== null && this.now() < lockedUntil;
   }
 

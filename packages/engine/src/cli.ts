@@ -18,6 +18,8 @@ Usage:
 
 Options for check:
   --root <dir>            project root that test paths are relative to (default: .)
+  --mutation <file>       Stryker mutation.json (JS and TS) for mutation evidence
+  --base-requirements <f> requirements.md as it was before, to catch drift
   --json <file>           write report.json
   --markdown <file>       write the PR comment as Markdown
   --fail-on-gate          exit 1 when the merge check fails
@@ -48,6 +50,8 @@ async function main(argv: string[]) {
         requirements: { type: 'string', default: 'requirements.md' },
         junit: { type: 'string', default: 'junit.xml' },
         root: { type: 'string', default: '.' },
+        mutation: { type: 'string' },
+        'base-requirements': { type: 'string' },
         json: { type: 'string' },
         markdown: { type: 'string' },
         'fail-on-gate': { type: 'boolean', default: false },
@@ -68,6 +72,8 @@ async function main(argv: string[]) {
         requirements: { path: values.requirements!, text: requirementsText },
         junit: junitFiles.map((path) => ({ path, text: readFileSync(path, 'utf8') })),
         readFile: diskReader(root),
+        ...(values.mutation ? { mutation: { path: values.mutation, text: readFileSync(values.mutation, 'utf8') } } : {}),
+        ...(values['base-requirements'] ? { baseRequirements: { path: values.requirements!, text: readFileSync(values['base-requirements'], 'utf8') } } : {}),
       });
     } catch (err) {
       fail((err as Error).message);

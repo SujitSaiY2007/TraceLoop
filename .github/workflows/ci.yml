@@ -35,7 +35,7 @@ jobs:
       - name: Trap repo tests (ordinary CI stays green on purpose)
         run: npm test -w trap-repo
       - name: Benchmark against the trap repo's labels
-        run: node packages/engine/dist/cli.js bench --trap examples/trap-repo --no-mutation --json reports/bench.json --markdown reports/bench.md
+        run: node packages/engine/dist/cli.js bench --trap examples/trap-repo --json reports/bench.json --markdown reports/bench.md
       - name: TraceLoop checks TraceLoop
         uses: ./                  # other repos: SujitSaiY2007/TraceLoop@v1
         if: always()              # report even when tests fail

@@ -4,6 +4,7 @@ name: trap-demo
 # TraceLoop is not.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths: ['examples/trap-repo/**']
   push:
     branches: [main]
@@ -39,11 +40,26 @@ jobs:
       - run: npm ci
       - run: npm run test:junit -w trap-repo
         continue-on-error: true
+      - uses: actions/cache@v5     # keeps Stryker's incremental file between runs
+        with:
+          path: examples/trap-repo/reports/stryker-incremental.json
+          key: stryker-trap-${{ github.sha }}
+          restore-keys: stryker-trap-
+      - name: Mutation testing (Stryker, incremental)
+        run: npx stryker run --incremental --reporters json,clear-text
+        working-directory: examples/trap-repo
+        continue-on-error: true
       - uses: ./
         with:
+          llm-api-key: ${{ secrets.LLM_API_KEY }}   # optional: AI explainer (advice only)
+          mutation: reports/mutation/mutation.json
           working-directory: examples/trap-repo
           name: trap-repo
           title: TraceLoop · trap repo
           requirements: requirements.md
           junit: reports/junit.xml
-          block-on-weak: 'true'
+          # The trap repo is full of weak tests planted on purpose, so blocking on Weak
+          # is switched on only for PRs labelled "demo". Other PRs
+          # that touch the trap still get the full report and still block on
+          # Failing, Re-verify and new Untested promises.
+          block-on-weak: ${{ contains(github.event.pull_request.labels.*.name, 'demo') }}
