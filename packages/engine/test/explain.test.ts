@@ -241,7 +241,7 @@ describe('AI explainer request', () => {
     expect(calls).toHaveLength(2);
     expect(waits).toEqual([7000]);
     const { makeAsk } = await import('../src/index.js');
-    expect(makeAsk('gemini', 'k')).toMatchObject({ model: 'gemini-3.8-flash', minIntervalMs: 7000 });
+    expect(makeAsk('gemini', 'k')).toMatchObject({ model: 'gemini-3.5-flash-lite', minIntervalMs: 7000 });
     expect(makeAsk('anthropic', 'k')).toMatchObject({ model: 'claude-opus-5-5', minIntervalMs: 0 });
   });
 
@@ -281,6 +281,29 @@ describe('AI explainer request', () => {
       const waits: number[] = [];
       expect(await geminiAsk('k', undefined, `http://127.0.0.1:${port}`, async (ms) => { waits.push(ms); })('Promise REQ-1.1: x')).toEqual({ answer: ANSWERS['REQ-1.1'] });
       expect(waits).toEqual([15_000]);
+    } finally {
+      server.close();
+    }
+  });
+
+  test('REQ-3.5 a daily Gemini quota is reported at once, without the 30 s retry', async () => {
+    const { createServer } = await import('node:http');
+    let n = 0;
+    const server = createServer((_req, res) => {
+      n++;
+      res.statusCode = 429;
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ error: { message: 'Generate content requests per day limit exceeded on Free Tier.' } }));
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      const { geminiAsk } = await import('../src/index.js');
+      const waits: number[] = [];
+      const result = await geminiAsk('k', undefined, `http://127.0.0.1:${port}`, async (ms) => { waits.push(ms); })('Promise REQ-1.1: x');
+      expect(result).toMatchObject({ error: expect.stringContaining('per day') });
+      expect(waits).toEqual([]);
+      expect(n).toBe(1);
     } finally {
       server.close();
     }

@@ -49,7 +49,7 @@ inputs:
     description: Optional API key for the AI explainer provider. Without it the AI step is skipped quietly.
     default: ''
   llm-model:
-    description: Model for the AI explainer (default gemini-3.8-flash for gemini, claude-opus-5-5 for anthropic).
+    description: Model for the AI explainer (default gemini-3.5-flash-lite for gemini, claude-opus-5-5 for anthropic).
     default: ''
   github-token:
     description: Token for the PR comment and the data branch.
