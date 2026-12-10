@@ -1,15 +1,15 @@
 {
   "schema": "traceloop/bench@1",
-  "generatedAt": "2026-12-10T16:37:24.298Z",
+  "generatedAt": "2026-12-10T16:43:39.108Z",
   "metrics": [
     {
       "name": "Weak-test catch rate",
       "measuredOn": "10 weak tests",
       "target": "At least 8 of 10",
-      "hit": 6,
+      "hit": 9,
       "of": 10,
-      "pass": false,
-      "value": "6 of 10"
+      "pass": true,
+      "value": "9 of 10"
     },
     {
       "name": "False Weak on good tests",
@@ -52,10 +52,10 @@
       "name": "Stale-code catch rate",
       "measuredOn": "3 code changes",
       "target": "At least 2 of 3",
-      "hit": 0,
+      "hit": 3,
       "of": 3,
-      "pass": false,
-      "value": "0 of 3"
+      "pass": true,
+      "value": "3 of 3"
     },
     {
       "name": "Fair gate false blocks",
@@ -89,10 +89,10 @@
       "name": "Run time",
       "measuredOn": "Trap repo",
       "target": "TraceLoop under 30 s; mutation under 5 min",
-      "hit": 97,
-      "of": 0,
+      "hit": 48,
+      "of": 24504,
       "pass": true,
-      "value": "TraceLoop 0.10 s; mutation not run"
+      "value": "TraceLoop 0.05 s; mutation 24.5 s"
     }
   ],
   "cases": [
@@ -100,15 +100,15 @@
       "metric": "weak",
       "id": "REQ-1.3 (checks-status-not-message)",
       "expected": "weak",
-      "got": "verified",
-      "ok": false
+      "got": "weak",
+      "ok": true
     },
     {
       "metric": "weak",
       "id": "REQ-1.5 (wrong-boundary)",
       "expected": "weak",
-      "got": "verified",
-      "ok": false
+      "got": "weak",
+      "ok": true
     },
     {
       "metric": "weak",
@@ -135,8 +135,8 @@
       "metric": "weak",
       "id": "REQ-2.7 (copied-constant)",
       "expected": "weak",
-      "got": "verified",
-      "ok": false
+      "got": "weak",
+      "ok": true
     },
     {
       "metric": "weak",
@@ -275,7 +275,7 @@
       "metric": "stale-line",
       "id": "D3 REQ-3.3",
       "expected": "test/notes.test.ts:28",
-      "got": "test/notes.test.ts:28, test/notes.test.ts:29, test/notes.test.ts:30, test/notes.test.ts:31",
+      "got": "test/notes.test.ts:28, test/notes.test.ts:29, test/notes.test.ts:30, test/notes.test.ts:31, test/notes.test.ts:32",
       "ok": true
     },
     {
@@ -345,22 +345,22 @@
       "metric": "stale-code",
       "id": "C1 REQ-1.2",
       "expected": "weak (stale evidence)",
-      "got": "verified",
-      "ok": false
+      "got": "weak (stale evidence)",
+      "ok": true
     },
     {
       "metric": "stale-code",
       "id": "C2 REQ-2.4",
       "expected": "weak (stale evidence)",
-      "got": "verified",
-      "ok": false
+      "got": "weak (stale evidence)",
+      "ok": true
     },
     {
       "metric": "stale-code",
       "id": "C3 REQ-3.2",
       "expected": "weak (stale evidence)",
-      "got": "verified",
-      "ok": false
+      "got": "weak (stale evidence)",
+      "ok": true
     },
     {
       "metric": "fair-gate",
