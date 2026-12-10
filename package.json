@@ -1,0 +1,29 @@
+{
+  "name": "traceloop-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "TraceLoop proves, from real test runs, that every acceptance criterion in a repo is kept.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/engine",
+    "packages/action"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @traceloop/engine && npm run build -w @traceloop/action",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:junit": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit/engine.xml",
+    "mutation": "stryker run",
+    "traceloop": "node packages/engine/dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
