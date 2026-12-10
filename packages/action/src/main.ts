@@ -126,7 +126,7 @@ async function run(): Promise<void> {
   const provider = (getInput('llm-provider', 'gemini') === 'anthropic' ? 'anthropic' : 'gemini') as LlmProvider;
   const llm = apiKey ? makeAsk(provider, apiKey, getInput('llm-model') || undefined) : undefined;
   await explainReport(report, {
-    ...(llm ? { ask: llm.ask, model: llm.model, minIntervalMs: llm.minIntervalMs } : {}),
+    ...(llm ? { ask: llm.ask, model: llm.model, minIntervalMs: llm.minIntervalMs, log: info } : {}),
     readFile: reader,
     cache: aiCache,
     blockOnWeak,

@@ -210,7 +210,7 @@ describe('AI explainer request', () => {
       expect(waits).toEqual([30_000]);
       expect(seen[1]!.url).toBe('/v1beta/models/gemini-test:generateContent');
       expect(seen[1]!.key).toBe('free-key');
-      expect(seen[1]!.body.generationConfig).toMatchObject({ responseMimeType: 'application/json', temperature: 0 });
+      expect(seen[1]!.body.generationConfig).toMatchObject({ responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingLevel: 'low' } });
       expect(seen[1]!.body.generationConfig.responseJsonSchema.required).toContain('clauses');
       expect(seen[1]!.body.contents[0].parts[0].text).toBe('Promise REQ-1.2: x');
     } finally {
@@ -243,5 +243,46 @@ describe('AI explainer request', () => {
     const { makeAsk } = await import('../src/index.js');
     expect(makeAsk('gemini', 'k')).toMatchObject({ model: 'gemini-3.8-flash', minIntervalMs: 7000 });
     expect(makeAsk('anthropic', 'k')).toMatchObject({ model: 'claude-opus-5-5', minIntervalMs: 0 });
+  });
+
+  test('REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call', async () => {
+    let now = 0;
+    const lines: string[] = [];
+    const slow: AskFn = async (prompt) => { now += 300_000; return fakeAsk([])(prompt); };
+    const timed = await explainReport(baseReport(), { ask: slow, readFile, clock: () => now, log: (l) => lines.push(l) });
+    expect(timed.ai.answers).toBe(1);
+    expect(timed.warnings.join(' ')).toContain('stopped after 240 s');
+    expect(lines[0]).toMatch(/^AI REQ-1\.1: answered in 300\.0 s$/);
+
+    const calls: string[] = [];
+    const limited: AskFn = async (prompt) => { calls.push(prompt); return { error: 'rate limit (429) after a retry' }; };
+    const r = await explainReport(baseReport(), { ask: limited, readFile });
+    expect(calls).toHaveLength(2);
+    expect(r.warnings.join(' ')).toContain('rate-limited');
+    expect(r.criteria.every((c) => c.status === 'verified')).toBe(true);
+  });
+
+  test('REQ-3.5 Gemini "high demand" (503) is retried once after 15 s', async () => {
+    const { createServer } = await import('node:http');
+    let n = 0;
+    const server = createServer((_req, res) => {
+      res.setHeader('content-type', 'application/json');
+      if (n++ === 0) {
+        res.statusCode = 503;
+        res.end(JSON.stringify({ error: { message: 'This model is currently experiencing high demand.' } }));
+        return;
+      }
+      res.end(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(ANSWERS['REQ-1.1']) }] } }] }));
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      const { geminiAsk } = await import('../src/index.js');
+      const waits: number[] = [];
+      expect(await geminiAsk('k', undefined, `http://127.0.0.1:${port}`, async (ms) => { waits.push(ms); })('Promise REQ-1.1: x')).toEqual({ answer: ANSWERS['REQ-1.1'] });
+      expect(waits).toEqual([15_000]);
+    } finally {
+      server.close();
+    }
   });
 });
