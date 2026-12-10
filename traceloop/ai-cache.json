@@ -1,0 +1,26 @@
+{
+  "291bcd09a3ee998a952b057a78039409": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "the system shall give an answer for each clause with a cited test line or not checked",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 68
+            },
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 70
+            }
+          ],
+          "note": "Tests assert that clauses are returned and contain expected text."
+        }
+      ],
+      "summary": "The automated tests completely verify that the system gives an answer for each clause with a cited test line or not checked."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:18:59.691Z"
+  }
+}
