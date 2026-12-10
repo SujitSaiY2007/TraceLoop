@@ -27,7 +27,7 @@ Options for check:
   --fail-on-gate          exit 1 when the merge check fails
   --ai-cache <file>       AI answers cache (read and updated). The AI explainer runs
                           only when GEMINI_API_KEY (free) or ANTHROPIC_API_KEY is set.
-  --ai-model <id>         model for the AI explainer (default gemini-3.8-flash; claude-opus-5-5 with ANTHROPIC_API_KEY)
+  --ai-model <id>         model for the AI explainer (default gemini-3.5-flash-lite; claude-opus-5-5 with ANTHROPIC_API_KEY)
 
   traceloop bench --trap examples/trap-repo [--no-mutation] [--json bench.json] [--markdown bench.md]
   traceloop demo  --trap examples/trap-repo --out docs/demo [--no-mutation]

@@ -81,7 +81,7 @@ Three rules hold everywhere:
          llm-api-key: ${{ secrets.GEMINI_API_KEY }}       # optional: AI explainer
    ```
 
-   Inputs: `requirements`, `junit` (glob), `mutation`, `working-directory`, `name`, `title`, `block-on-weak`, `comment`, `save-report`, `data-branch`, `bench`, `dashboard-url`, `llm-provider` (`gemini` default, or `anthropic`), `llm-api-key`, `llm-model` (default `gemini-3.8-flash`, or `claude-opus-5-5` for anthropic), `github-token`. See [action.yml](action.yml).
+   Inputs: `requirements`, `junit` (glob), `mutation`, `working-directory`, `name`, `title`, `block-on-weak`, `comment`, `save-report`, `data-branch`, `bench`, `dashboard-url`, `llm-provider` (`gemini` default, or `anthropic`), `llm-api-key`, `llm-model` (default `gemini-3.5-flash-lite`, or `claude-opus-5-5` for anthropic), `github-token`. See [action.yml](action.yml).
 
 For Stryker, use `coverageAnalysis: "perTest"` and `disableBail: true`, so TraceLoop can tell which promise's tests caught each mutant ([ADR 0004](docs/adr/0004-read-stryker-report.md)).
 

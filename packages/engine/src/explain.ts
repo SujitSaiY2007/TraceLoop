@@ -17,7 +17,7 @@ import type { CriterionResult, Evidence, Report } from './types.js';
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 /** Free tier in Google AI Studio (no card needed). Override with llm-model. */
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 export type LlmProvider = 'gemini' | 'anthropic';
 
 export interface ClauseAnswer {
@@ -161,15 +161,17 @@ export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL 
           signal: AbortSignal.timeout(timeoutMs),
         });
         // 429 = rate limit, 500/503 = model overloaded ("high demand"): wait and try once more.
-        if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt === 1) {
-          await sleep(res.status === 429 ? 30_000 : 15_000);
-          continue;
-        }
-        const data = (await res.json()) as {
+        const data = (await res.json().catch(() => ({}))) as {
           error?: { message?: string };
           promptFeedback?: { blockReason?: string };
           candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[];
         };
+        // A daily quota will not come back in 30 s, so only per-minute limits are retried.
+        const daily = /per day|PerDay/i.test(data.error?.message ?? '');
+        if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt === 1 && !daily) {
+          await sleep(res.status === 429 ? 30_000 : 15_000);
+          continue;
+        }
         if (!res.ok) return { error: `Gemini ${res.status}: ${data.error?.message ?? 'request failed'}` };
         if (data.promptFeedback?.blockReason) return { refused: `blocked (${data.promptFeedback.blockReason})` };
         const cand = data.candidates?.[0];
