@@ -192,5 +192,23 @@
     "branch": "claude/project-thread-xbzh19",
     "pr": 8,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-10T17-03-54-307Z-cea42db.json",
+    "generatedAt": "2026-12-10T17:03:54.307Z",
+    "kept": 25,
+    "total": 26,
+    "byStatus": {
+      "verified": 25,
+      "weak": 0,
+      "failing": 0,
+      "untested": 1,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "cea42db6226fb6e5707040a91df05eb48d300268",
+    "branch": "claude/project-thread-xbzh19",
+    "pr": 8,
+    "event": "pull_request"
   }
 ]

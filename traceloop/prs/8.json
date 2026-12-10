@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T17:02:29.365Z",
+  "generatedAt": "2026-12-10T17:03:54.307Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "536aff78492bc7ff4fb253fc8d0be3d2cb8a0616",
+    "sha": "cea42db6226fb6e5707040a91df05eb48d300268",
     "ref": "refs/pull/8/merge",
     "branch": "claude/project-thread-xbzh19",
     "pr": 8,
@@ -16,12 +16,12 @@
   },
   "summary": {
     "total": 26,
-    "kept": 26,
+    "kept": 25,
     "byStatus": {
-      "verified": 26,
+      "verified": 25,
       "weak": 0,
       "failing": 0,
-      "untested": 0,
+      "untested": 1,
       "reverify": 0
     },
     "touched": 2
@@ -29,7 +29,12 @@
   "gate": {
     "passed": true,
     "blocking": [],
-    "notBlocking": [],
+    "notBlocking": [
+      {
+        "id": "REQ-5.3",
+        "status": "untested"
+      }
+    ],
     "blockOnWeak": false
   },
   "mutation": {
@@ -2079,65 +2084,13 @@
           "value": "when"
         }
       ],
-      "status": "verified",
+      "status": "untested",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "no test names this criterion"
       ],
-      "tests": [
-        {
-          "key": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
-          "name": "REQ-5.3 the Promise Map shows every criterion coloured by its status",
-          "outcome": "passed",
-          "assertions": 4,
-          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
-          "startLine": 38,
-          "endLine": 49,
-          "assertionLines": [
-            43,
-            44,
-            46,
-            47
-          ]
-        },
-        {
-          "key": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
-          "name": "REQ-5.3 clicking a criterion opens its evidence",
-          "outcome": "passed",
-          "assertions": 4,
-          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
-          "startLine": 51,
-          "endLine": 63,
-          "assertionLines": [
-            58,
-            59,
-            60,
-            61
-          ]
-        }
-      ],
+      "tests": [],
       "code": [],
-      "evidence": [
-        {
-          "kind": "test-passed",
-          "severity": "info",
-          "deterministic": true,
-          "message": "\"REQ-5.3 the Promise Map shows every criterion coloured by its status\" passed with 4 real assertions",
-          "at": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:38"
-        },
-        {
-          "kind": "test-passed",
-          "severity": "info",
-          "deterministic": true,
-          "message": "\"REQ-5.3 clicking a criterion opens its evidence\" passed with 4 real assertions",
-          "at": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:51"
-        },
-        {
-          "kind": "no-mutation-evidence",
-          "severity": "info",
-          "deterministic": true,
-          "message": "no mutation evidence (no mutation report given)"
-        }
-      ],
+      "evidence": [],
       "touched": false,
       "touchReasons": [],
       "blocking": false
@@ -3290,43 +3243,9 @@
         "id": "crit:REQ-5.3",
         "type": "criterion",
         "label": "REQ-5.3",
-        "status": "verified",
+        "status": "untested",
         "data": {
           "text": "WHEN a user opens the dashboard, THE SYSTEM SHALL show the Promise Map coloured by status and open a criterion's evidence on click."
-        }
-      },
-      {
-        "id": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
-        "type": "test",
-        "label": "REQ-5.3 the Promise Map shows every criterion coloured by its status",
-        "data": {
-          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
-          "line": 38
-        }
-      },
-      {
-        "id": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
-        "type": "result",
-        "label": "passed",
-        "data": {
-          "outcome": "passed"
-        }
-      },
-      {
-        "id": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
-        "type": "test",
-        "label": "REQ-5.3 clicking a criterion opens its evidence",
-        "data": {
-          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
-          "line": 51
-        }
-      },
-      {
-        "id": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
-        "type": "result",
-        "label": "passed",
-        "data": {
-          "outcome": "passed"
         }
       },
       {
@@ -3978,26 +3897,6 @@
         "type": "has"
       },
       {
-        "from": "crit:REQ-5.3",
-        "to": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
-        "type": "proved-by"
-      },
-      {
-        "from": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
-        "to": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
-        "type": "result"
-      },
-      {
-        "from": "crit:REQ-5.3",
-        "to": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
-        "type": "proved-by"
-      },
-      {
-        "from": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
-        "to": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
-        "type": "result"
-      },
-      {
         "from": "req:REQ-6",
         "to": "crit:REQ-6.1",
         "type": "has"
@@ -4017,5 +3916,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 73
+  "durationMs": 115
 }
