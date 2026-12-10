@@ -1,36 +1,36 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T16:22:00.794Z",
+  "generatedAt": "2026-12-10T16:48:23.304Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "e6c4a0c7ffcdd2811ecb6cfd1911b253dc5bd5e9",
+    "sha": "55817d857f0a1819802c886f2985b7d6a0d37e8d",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "5b3f61c3fdd51d2e062dbedf32625f227eb325e7"
+    "baseSha": "9ceb3719ba9247b94565edaf26d1d87482ee568d"
   },
   "summary": {
     "total": 23,
-    "kept": 14,
+    "kept": 11,
     "byStatus": {
-      "verified": 14,
-      "weak": 6,
+      "verified": 11,
+      "weak": 9,
       "failing": 0,
       "untested": 3,
       "reverify": 0
     },
-    "touched": 0
+    "touched": 6
   },
   "gate": {
     "passed": true,
     "blocking": [],
     "notBlocking": [
       {
-        "id": "REQ-1.6",
+        "id": "REQ-1.5",
         "status": "weak"
       },
       {
@@ -39,6 +39,10 @@
       },
       {
         "id": "REQ-2.6",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-2.7",
         "status": "weak"
       },
       {
@@ -66,11 +70,15 @@
         "status": "untested"
       }
     ],
-    "blockOnWeak": true
+    "blockOnWeak": false
   },
   "mutation": {
-    "available": false,
-    "reason": "no mutation report given"
+    "available": true,
+    "mutants": 185,
+    "killed": 128,
+    "survived": 37,
+    "noCoverage": 16,
+    "score": 70.7
   },
   "ai": {
     "enabled": false,
@@ -164,7 +172,53 @@
           "endLine": 24
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -172,10 +226,18 @@
           "deterministic": true,
           "message": "\"REQ-1.1 signing in with the right password returns a session token\" passed with 2 real assertions",
           "at": "test/login.test.ts:20"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 16 of the 35 mutants they ran"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
       "blocking": false
     },
     {
@@ -216,7 +278,58 @@
           "endLine": 37
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            58,
+            59,
+            60,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -224,10 +337,18 @@
           "deterministic": true,
           "message": "\"REQ-1.2 locks the account after 5 failed sign-ins in a row\" passed with 6 real assertions",
           "at": "test/login.test.ts:26"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 29 of the 46 mutants they ran"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
       "blocking": false
     },
     {
@@ -253,9 +374,9 @@
           "value": "423"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "mutant at src/login.ts:42 survived: 'Account locked' → \"\""
       ],
       "tests": [
         {
@@ -268,7 +389,55 @@
           "endLine": 46
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -276,10 +445,28 @@
           "deterministic": true,
           "message": "\"REQ-1.3 a locked account is refused\" passed with 2 real assertions",
           "at": "test/login.test.ts:40"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 23 of the 47 mutants they ran"
+        },
+        {
+          "kind": "mutant-survived",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:42",
+          "message": "mutant at src/login.ts:42 survived: 'Account locked' → \"\"",
+          "data": {
+            "mutator": "StringLiteral"
+          }
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
       "blocking": false
     },
     {
@@ -320,7 +507,55 @@
           "endLine": 55
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -328,10 +563,18 @@
           "deterministic": true,
           "message": "\"REQ-1.4 a locked account stays locked for 15 minutes\" passed with 2 real assertions",
           "at": "test/login.test.ts:48"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 23 of the 43 mutants they ran"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
       "blocking": false
     },
     {
@@ -361,9 +604,9 @@
           "value": "character"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH"
       ],
       "tests": [
         {
@@ -376,7 +619,20 @@
           "endLine": 61
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -384,6 +640,22 @@
           "deterministic": true,
           "message": "\"REQ-1.5 rejects a password shorter than 8 characters\" passed with 2 real assertions",
           "at": "test/login.test.ts:58"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 1 of the 8 mutants they ran"
+        },
+        {
+          "kind": "mutant-survived",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:77",
+          "message": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
+          "data": {
+            "mutator": "EqualityOperator"
+          }
         }
       ],
       "touched": false,
@@ -411,7 +683,8 @@
       ],
       "status": "weak",
       "reasons": [
-        "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)"
+        "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)",
+        "its tests ran 42 mutants and caught none of them (for example recordSuccess(account); → ; at src/login.ts:48 survived)"
       ],
       "tests": [
         {
@@ -424,7 +697,59 @@
           "endLine": 69
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "trivial-assertions",
@@ -432,10 +757,25 @@
           "deterministic": true,
           "at": "test/login.test.ts:68",
           "message": "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 0 of the 42 mutants they ran"
+        },
+        {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:48",
+          "message": "its tests ran 42 mutants and caught none of them (for example recordSuccess(account); → ; at src/login.ts:48 survived)"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
       "blocking": false
     },
     {
@@ -468,7 +808,39 @@
           "endLine": 15
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -476,6 +848,12 @@
           "deterministic": true,
           "message": "\"REQ-2.1 adding an item reduces its stock by the quantity added\" passed with 3 real assertions",
           "at": "test/cart.test.ts:10"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 18 of the 20 mutants they ran"
         }
       ],
       "touched": false,
@@ -516,7 +894,32 @@
           "endLine": 22
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -524,6 +927,12 @@
           "deterministic": true,
           "message": "\"REQ-2.2 adding more than the stock is refused with \"Not enough stock\"\" passed with 3 real assertions",
           "at": "test/cart.test.ts:17"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 16 of the 21 mutants they ran"
         }
       ],
       "touched": false,
@@ -564,7 +973,39 @@
           "endLine": 29
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -572,6 +1013,12 @@
           "deterministic": true,
           "message": "\"REQ-2.3 the total is the sum of price times quantity\" passed with 1 real assertion",
           "at": "test/cart.test.ts:24"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 14 of the 22 mutants they ran"
         }
       ],
       "touched": false,
@@ -624,7 +1071,45 @@
           "endLine": 37
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -632,6 +1117,12 @@
           "deterministic": true,
           "message": "\"REQ-2.4 a cart with more than 10 items ships free\" passed with 2 real assertions",
           "at": "test/cart.test.ts:31"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 17 of the 26 mutants they ran"
         }
       ],
       "touched": false,
@@ -655,7 +1146,8 @@
       ],
       "status": "weak",
       "reasons": [
-        "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions"
+        "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
+        "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
       ],
       "tests": [
         {
@@ -668,7 +1160,40 @@
           "endLine": 44
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "no-assertions",
@@ -676,6 +1201,19 @@
           "deterministic": true,
           "message": "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
           "at": "test/cart.test.ts:40"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 0 of the 23 mutants they ran"
+        },
+        {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/cart.ts:31",
+          "message": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
         }
       ],
       "touched": false,
@@ -712,7 +1250,63 @@
           "endLine": 53
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            89,
+            90,
+            91,
+            93,
+            94,
+            95,
+            96,
+            97,
+            100,
+            101,
+            102
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "trivial-assertions",
@@ -720,6 +1314,12 @@
           "deterministic": true,
           "at": "test/cart.test.ts:52",
           "message": "\"REQ-2.6 checking out emails a confirmation with the amount due\" only checks that a mock was called, never what it was called with or what came back"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 1 of the 40 mutants they ran"
         }
       ],
       "touched": false,
@@ -753,9 +1353,9 @@
           "value": "percent"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)"
       ],
       "tests": [
         {
@@ -768,7 +1368,40 @@
           "endLine": 61
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -776,6 +1409,19 @@
           "deterministic": true,
           "message": "\"REQ-2.7 the code STUDENT10 takes 10% off the cart total\" passed with 1 real assertion",
           "at": "test/cart.test.ts:56"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 0 of the 22 mutants they ran"
+        },
+        {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/cart.ts:80",
+          "message": "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)"
         }
       ],
       "touched": false,
@@ -824,7 +1470,25 @@
           "endLine": 13
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -832,6 +1496,12 @@
           "deterministic": true,
           "message": "\"REQ-3.1 a title longer than 80 characters is rejected\" passed with 2 real assertions",
           "at": "test/notes.test.ts:9"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 5 of the 18 mutants they ran"
         }
       ],
       "touched": false,
@@ -868,7 +1538,29 @@
           "endLine": 21
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
@@ -876,6 +1568,12 @@
           "deterministic": true,
           "message": "\"REQ-3.2 search returns every note whose title contains the query, ignoring case\" passed with 1 real assertion",
           "at": "test/notes.test.ts:15"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 5 of the 21 mutants they ran"
         }
       ],
       "touched": false,
@@ -906,24 +1604,61 @@
           "key": "test/notes.test.ts::REQ-3.3 search includes archived notes",
           "name": "REQ-3.3 search includes archived notes",
           "outcome": "passed",
-          "assertions": 4,
+          "assertions": 5,
           "file": "test/notes.test.ts",
           "startLine": 23,
-          "endLine": 32
+          "endLine": 33
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
-          "message": "\"REQ-3.3 search includes archived notes\" passed with 4 real assertions",
+          "message": "\"REQ-3.3 search includes archived notes\" passed with 5 real assertions",
           "at": "test/notes.test.ts:23"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 14 of the 30 mutants they ran"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"REQ-3.3 search includes archived notes\" changed"
+      ],
       "blocking": false
     },
     {
@@ -960,18 +1695,48 @@
           "outcome": "passed",
           "assertions": 0,
           "file": "test/notes.test.ts",
-          "startLine": 35,
-          "endLine": 44
+          "startLine": 36,
+          "endLine": 45
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "swallowed-assertions",
           "severity": "problem",
           "deterministic": true,
-          "at": "test/notes.test.ts:40",
+          "at": "test/notes.test.ts:41",
           "message": "\"REQ-3.4 a deleted note can no longer be opened\" can never fail: every assertion sits in a try whose catch swallows the failure"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 1 of the 24 mutants they ran"
         }
       ],
       "touched": false,
@@ -1004,18 +1769,45 @@
           "outcome": "passed",
           "assertions": 0,
           "file": "test/notes.test.ts",
-          "startLine": 47,
-          "endLine": 52
+          "startLine": 48,
+          "endLine": 53
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            68,
+            69,
+            70
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "trivial-assertions",
           "severity": "problem",
           "deterministic": true,
-          "at": "test/notes.test.ts:51",
+          "at": "test/notes.test.ts:52",
           "message": "\"REQ-3.5 exports a note as Markdown with its title as the first heading\" only trivial assertions (snapshot of an empty value)"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 2 of the 17 mutants they ran"
         }
       ],
       "touched": false,
@@ -1052,18 +1844,33 @@
           "outcome": "passed",
           "assertions": 1,
           "file": "test/notes.test.ts",
-          "startLine": 55,
-          "endLine": 59
+          "startLine": 56,
+          "endLine": 60
         }
       ],
-      "code": [],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            64,
+            65,
+            66
+          ]
+        }
+      ],
       "evidence": [
         {
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
           "message": "\"REQ-3.6 a pinned note is listed before unpinned notes\" passed with 1 real assertion",
-          "at": "test/notes.test.ts:55"
+          "at": "test/notes.test.ts:56"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 5 of the 5 mutants they ran"
         }
       ],
       "touched": false,
@@ -1108,8 +1915,8 @@
           "outcome": "skipped",
           "assertions": 1,
           "file": "test/notes.test.ts",
-          "startLine": 62,
-          "endLine": 65
+          "startLine": 63,
+          "endLine": 66
         }
       ],
       "code": [],
@@ -1119,7 +1926,13 @@
           "severity": "problem",
           "deterministic": true,
           "message": "\"REQ-3.7 a note body longer than 10000 characters is rejected\" is skipped, so it proves nothing",
-          "at": "test/notes.test.ts:62"
+          "at": "test/notes.test.ts:63"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence: no mutant ran under its tests"
         }
       ],
       "touched": false,
@@ -1236,5 +2049,5 @@
   "suggestions": [],
   "unlinkedTests": 6,
   "warnings": [],
-  "durationMs": 44
+  "durationMs": 76
 }
