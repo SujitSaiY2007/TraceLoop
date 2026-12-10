@@ -115,6 +115,8 @@ The one miss is REQ-3.6, a test that checks the wrong function. That is the case
 
 ## Dashboard
 
+Live: https://sujitsaiy2007.github.io/TraceLoop/ (once Pages is on).
+
 `packages/dashboard` is the Promise Map: one tile per promise, coloured by status, with a click-through evidence panel. It also has history, the benchmark and a table view, in light and dark mode. The `dashboard` workflow builds it from the `traceloop-data` branch after each CI run on main and uploads it as an artifact. It also deploys it to GitHub Pages when Pages is enabled. A Playwright test (REQ-5.3) drives it in Chromium on every PR.
 
 ## Repo layout

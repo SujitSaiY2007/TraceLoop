@@ -52,6 +52,7 @@ jobs:
       - uses: ./
         with:
           llm-api-key: ${{ secrets.LLM_API_KEY }}   # optional: AI explainer (advice only)
+          dashboard-url: https://sujitsaiy2007.github.io/TraceLoop/?project=trap-repo
           mutation: reports/mutation/mutation.json
           working-directory: examples/trap-repo
           name: trap-repo

@@ -46,6 +46,7 @@ jobs:
         if: always()              # report even when tests fail
         with:
           llm-api-key: ${{ secrets.LLM_API_KEY }}   # optional: AI explainer (advice only)
+          dashboard-url: https://sujitsaiy2007.github.io/TraceLoop/
           requirements: requirements.md
           junit: reports/junit/*.xml
           bench: reports/bench.json
