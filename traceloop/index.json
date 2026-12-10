@@ -156,5 +156,23 @@
     "sha": "68282f078699babe9dc7ed3e1b19bccea5b302c1",
     "branch": "main",
     "event": "push"
+  },
+  {
+    "file": "reports/2026-12-10T16-58-33-188Z-0192b3f.json",
+    "generatedAt": "2026-12-10T16:58:33.188Z",
+    "kept": 26,
+    "total": 26,
+    "byStatus": {
+      "verified": 26,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "0192b3ff8096b622f1211b985d6db337688fe1e2",
+    "branch": "claude/project-thread-xbzh19",
+    "pr": 8,
+    "event": "pull_request"
   }
 ]
