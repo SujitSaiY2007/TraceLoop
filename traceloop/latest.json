@@ -1,46 +1,34 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T16:37:25.169Z",
+  "generatedAt": "2026-12-10T16:50:10.202Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "9ceb3719ba9247b94565edaf26d1d87482ee568d",
+    "sha": "55817d857f0a1819802c886f2985b7d6a0d37e8d",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "e6c4a0c7ffcdd2811ecb6cfd1911b253dc5bd5e9"
+    "baseSha": "9ceb3719ba9247b94565edaf26d1d87482ee568d"
   },
   "summary": {
     "total": 26,
-    "kept": 16,
+    "kept": 20,
     "byStatus": {
-      "verified": 16,
+      "verified": 20,
       "weak": 0,
       "failing": 0,
-      "untested": 10,
+      "untested": 6,
       "reverify": 0
     },
-    "touched": 5
+    "touched": 4
   },
   "gate": {
     "passed": true,
     "blocking": [],
     "notBlocking": [
-      {
-        "id": "REQ-3.2",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-3.3",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-3.4",
-        "status": "untested"
-      },
       {
         "id": "REQ-3.5",
         "status": "untested"
@@ -51,10 +39,6 @@
       },
       {
         "id": "REQ-3.7",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-4.6",
         "status": "untested"
       },
       {
@@ -74,7 +58,7 @@
   },
   "mutation": {
     "available": false,
-    "reason": "no mutation report given"
+    "reason": "no mutation evidence: no mutation report given"
   },
   "ai": {
     "enabled": false,
@@ -225,6 +209,12 @@
           "deterministic": true,
           "message": "\"meaning words > REQ-1.1 masks quotes and comparators so their words are not counted twice\" passed with 3 real assertions",
           "at": "packages/engine/test/parseRequirements.test.ts:85"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -269,6 +259,12 @@
           "deterministic": true,
           "message": "\"requirements parser > REQ-1.2 stops with an error naming the ID and both line numbers when two criteria share an ID\" passed with 4 real assertions",
           "at": "packages/engine/test/parseRequirements.test.ts:66"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -377,6 +373,12 @@
           "deterministic": true,
           "message": "\"JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML\" passed with 2 real assertions",
           "at": "packages/engine/test/parseJunit.test.ts:65"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -421,6 +423,12 @@
           "deterministic": true,
           "message": "\"matcher > REQ-1.4 links a test by the ID in its name or class name, dotted or underscored\" passed with 5 real assertions",
           "at": "packages/engine/test/match.test.ts:13"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -469,6 +477,12 @@
           "deterministic": true,
           "message": "\"statuses > REQ-2.1 marks a criterion Verified only when every linked test passed and no evidence check found a problem\" passed with 3 real assertions",
           "at": "packages/engine/test/status.test.ts:40"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -513,6 +527,12 @@
           "deterministic": true,
           "message": "\"statuses > REQ-2.2 marks a criterion Failing when any linked test failed\" passed with 3 real assertions",
           "at": "packages/engine/test/status.test.ts:56"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -561,6 +581,12 @@
           "deterministic": true,
           "message": "\"statuses > REQ-2.3 marks a criterion Untested when no test is linked\" passed with 3 real assertions",
           "at": "packages/engine/test/status.test.ts:67"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -629,6 +655,12 @@
           "deterministic": true,
           "message": "\"PR comment > REQ-2.4 finds its comment on a later page and keeps reports with different names apart\" passed with 4 real assertions",
           "at": "packages/action/test/comment.test.ts:57"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -729,6 +761,12 @@
           "deterministic": true,
           "message": "\"diff reading > REQ-2.5 reads the changed lines of a PR from git diff and re-roots them to the project folder\" passed with 2 real assertions",
           "at": "packages/engine/test/gate.test.ts:65"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -829,6 +867,12 @@
           "deterministic": true,
           "message": "\"assertion check > REQ-3.1 flags Python tests by their assert statements\" passed with 1 real assertion",
           "at": "packages/engine/test/assertions.test.ts:61"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -850,15 +894,41 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/mutation.test.ts::mutation evidence > REQ-3.2 reads Stryker mutation.json and links each mutant to criteria through the tests that ran it",
+          "name": "mutation evidence > REQ-3.2 reads Stryker mutation.json and links each mutant to criteria through the tests that ran it",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "packages/engine/test/mutation.test.ts",
+          "startLine": 76,
+          "endLine": 89
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"mutation evidence > REQ-3.2 reads Stryker mutation.json and links each mutant to criteria through the tests that ran it\" passed with 5 real assertions",
+          "at": "packages/engine/test/mutation.test.ts:76"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"mutation evidence > REQ-3.2 reads Stryker mutation.json and links each mutant to criteria through the tests that ran it\" changed"
+      ],
       "blocking": false
     },
     {
@@ -876,15 +946,41 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/mutation.test.ts::mutation evidence > REQ-3.3 marks a criterion Weak and names file and line when a mutant its tests ran survived",
+          "name": "mutation evidence > REQ-3.3 marks a criterion Weak and names file and line when a mutant its tests ran survived",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "packages/engine/test/mutation.test.ts",
+          "startLine": 91,
+          "endLine": 101
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"mutation evidence > REQ-3.3 marks a criterion Weak and names file and line when a mutant its tests ran survived\" passed with 6 real assertions",
+          "at": "packages/engine/test/mutation.test.ts:91"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"mutation evidence > REQ-3.3 marks a criterion Weak and names file and line when a mutant its tests ran survived\" changed"
+      ],
       "blocking": false
     },
     {
@@ -910,15 +1006,41 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/mutation.test.ts::mutation evidence > REQ-3.4 says \"no mutation evidence\" instead of guessing when there is no mutation report",
+          "name": "mutation evidence > REQ-3.4 says \"no mutation evidence\" instead of guessing when there is no mutation report",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "packages/engine/test/mutation.test.ts",
+          "startLine": 103,
+          "endLine": 111
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"mutation evidence > REQ-3.4 says \"no mutation evidence\" instead of guessing when there is no mutation report\" passed with 5 real assertions",
+          "at": "packages/engine/test/mutation.test.ts:103"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"mutation evidence > REQ-3.4 says \"no mutation evidence\" instead of guessing when there is no mutation report\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1049,12 +1171,16 @@
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.1 marks a criterion Re-verify when its wording changes beyond a harmless edit\" passed with 5 real assertions",
           "at": "packages/engine/test/drift.test.ts:40"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"semantic drift > REQ-4.1 marks a criterion Re-verify when its wording changes beyond a harmless edit\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1107,12 +1233,16 @@
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo\" passed with 4 real assertions",
           "at": "packages/engine/test/drift.test.ts:52"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1157,12 +1287,16 @@
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.3 names the change, for example \"5 → 3\"\" passed with 6 real assertions",
           "at": "packages/engine/test/drift.test.ts:69"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"semantic drift > REQ-4.3 names the change, for example \"5 → 3\"\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1203,12 +1337,16 @@
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.4 lists every linked-test line that still holds the old value\" passed with 3 real assertions",
           "at": "packages/engine/test/drift.test.ts:79"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"semantic drift > REQ-4.4 lists every linked-test line that still holds the old value\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1253,12 +1391,16 @@
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value\" passed with 6 real assertions",
           "at": "packages/engine/test/drift.test.ts:95"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1276,15 +1418,41 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/mutation.test.ts::mutation evidence > REQ-4.6 marks a criterion Weak with stale evidence when its code changed and a mutant on a changed line survived",
+          "name": "mutation evidence > REQ-4.6 marks a criterion Weak with stale evidence when its code changed and a mutant on a changed line survived",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/mutation.test.ts",
+          "startLine": 113,
+          "endLine": 124
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"mutation evidence > REQ-4.6 marks a criterion Weak with stale evidence when its code changed and a mutant on a changed line survived\" passed with 3 real assertions",
+          "at": "packages/engine/test/mutation.test.ts:113"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"mutation evidence > REQ-4.6 marks a criterion Weak with stale evidence when its code changed and a mutant on a changed line survived\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1407,6 +1575,12 @@
           "deterministic": true,
           "message": "\"benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately\" passed with 11 real assertions",
           "at": "packages/engine/test/bench.test.ts:39"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
         }
       ],
       "touched": false,
@@ -1421,5 +1595,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 99
+  "durationMs": 65
 }
