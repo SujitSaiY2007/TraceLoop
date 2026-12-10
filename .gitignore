@@ -12,3 +12,5 @@ packages/dashboard/playwright-report/
 traceloop-report.json
 traceloop-comment.md
 .env
+packages/dashboard/dist/
+packages/dashboard/public/data/

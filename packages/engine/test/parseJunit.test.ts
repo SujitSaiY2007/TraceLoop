@@ -62,6 +62,13 @@ describe('JUnit parser', () => {
     expect(only).toMatchObject({ key: 'src/a.test.ts::one', file: 'src/a.test.ts', outcome: 'passed', durationMs: 500 });
   });
 
+  test('REQ-1.3 reads node:test XML, which puts test cases straight under testsuites', () => {
+    const xml = `<testsuites><testcase name="REQ-5.3 opens evidence" time="0.2" classname="test"/>
+      <testcase name="two" classname="test"><failure message="boom"/></testcase></testsuites>`;
+    const results = parseJunit(xml);
+    expect(results.map((r) => [r.name, r.outcome])).toEqual([['REQ-5.3 opens evidence', 'passed'], ['two', 'failed']]);
+  });
+
   test('REQ-1.3 stops with a clear error on a file that is not JUnit XML', () => {
     expect(() => parseJunit('<html><body>oops</body></html>', 'junit.xml')).toThrow(JunitError);
     expect(() => parseJunit('<html><body>oops</body></html>', 'junit.xml')).toThrow('junit.xml: no <testsuites> or <testsuite> element found');

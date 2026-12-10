@@ -72,7 +72,7 @@ export function renderTable(report: Report): string {
     '',
     report.mutation.available
       ? `Mutation evidence: ${report.mutation.killed} of ${report.mutation.mutants} mutants caught (${report.mutation.score}%)`
-      : `No mutation evidence: ${report.mutation.reason}`,
+      : `${report.mutation.reason ?? 'No mutation evidence'}`.replace(/^no mutation evidence/, 'No mutation evidence'),
     `Check: ${report.gate.passed ? 'passed' : `failed (${report.gate.blocking.map((b) => b.id).join(', ')})`}`,
   ];
   for (const w of report.warnings) out.push(`Warning: ${w}`);
