@@ -1,29 +1,29 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T16:22:09.728Z",
+  "generatedAt": "2026-12-10T16:37:25.169Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "e6c4a0c7ffcdd2811ecb6cfd1911b253dc5bd5e9",
+    "sha": "9ceb3719ba9247b94565edaf26d1d87482ee568d",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "5b3f61c3fdd51d2e062dbedf32625f227eb325e7"
+    "baseSha": "e6c4a0c7ffcdd2811ecb6cfd1911b253dc5bd5e9"
   },
   "summary": {
     "total": 26,
-    "kept": 11,
+    "kept": 16,
     "byStatus": {
-      "verified": 11,
+      "verified": 16,
       "weak": 0,
       "failing": 0,
-      "untested": 15,
+      "untested": 10,
       "reverify": 0
     },
-    "touched": 3
+    "touched": 5
   },
   "gate": {
     "passed": true,
@@ -51,26 +51,6 @@
       },
       {
         "id": "REQ-3.7",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-4.1",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-4.2",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-4.3",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-4.4",
-        "status": "untested"
-      },
-      {
-        "id": "REQ-4.5",
         "status": "untested"
       },
       {
@@ -651,11 +631,8 @@
           "at": "packages/action/test/comment.test.ts:57"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"PR comment > REQ-2.4 keeps exactly 1 TraceLoop comment and updates it on every push\" changed",
-        "test \"PR comment > REQ-2.4 finds its comment on a later page and keeps reports with different names apart\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -754,13 +731,8 @@
           "at": "packages/engine/test/gate.test.ts:65"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"fair merge gate > REQ-2.5 an unrelated PR passes while old promises elsewhere are Untested or Failing\" changed",
-        "test \"fair merge gate > REQ-2.5 fails when the PR touches a Failing promise through its test lines\" changed",
-        "test \"fair merge gate > REQ-2.5 fails when the PR adds a promise with no test, and names it\" changed",
-        "test \"diff reading > REQ-2.5 reads the changed lines of a PR from git diff and re-roots them to the project folder\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1054,15 +1026,35 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/drift.test.ts::semantic drift > REQ-4.1 marks a criterion Re-verify when its wording changes beyond a harmless edit",
+          "name": "semantic drift > REQ-4.1 marks a criterion Re-verify when its wording changes beyond a harmless edit",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "packages/engine/test/drift.test.ts",
+          "startLine": 40,
+          "endLine": 50
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"semantic drift > REQ-4.1 marks a criterion Re-verify when its wording changes beyond a harmless edit\" passed with 5 real assertions",
+          "at": "packages/engine/test/drift.test.ts:40"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"semantic drift > REQ-4.1 marks a criterion Re-verify when its wording changes beyond a harmless edit\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1092,15 +1084,35 @@
           "value": "1"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/drift.test.ts::semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo",
+          "name": "semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "packages/engine/test/drift.test.ts",
+          "startLine": 52,
+          "endLine": 67
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo\" passed with 4 real assertions",
+          "at": "packages/engine/test/drift.test.ts:52"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1122,15 +1134,35 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/drift.test.ts::semantic drift > REQ-4.3 names the change, for example \"5 → 3\"",
+          "name": "semantic drift > REQ-4.3 names the change, for example \"5 → 3\"",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "packages/engine/test/drift.test.ts",
+          "startLine": 69,
+          "endLine": 77
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"semantic drift > REQ-4.3 names the change, for example \"5 → 3\"\" passed with 6 real assertions",
+          "at": "packages/engine/test/drift.test.ts:69"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"semantic drift > REQ-4.3 names the change, for example \"5 → 3\"\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1148,15 +1180,35 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/drift.test.ts::semantic drift > REQ-4.4 lists every linked-test line that still holds the old value",
+          "name": "semantic drift > REQ-4.4 lists every linked-test line that still holds the old value",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/drift.test.ts",
+          "startLine": 79,
+          "endLine": 93
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"semantic drift > REQ-4.4 lists every linked-test line that still holds the old value\" passed with 3 real assertions",
+          "at": "packages/engine/test/drift.test.ts:79"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"semantic drift > REQ-4.4 lists every linked-test line that still holds the old value\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1178,15 +1230,35 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "packages/engine/test/drift.test.ts::semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value",
+          "name": "semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "packages/engine/test/drift.test.ts",
+          "startLine": 95,
+          "endLine": 112
+        }
+      ],
       "code": [],
-      "evidence": [],
-      "touched": false,
-      "touchReasons": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value\" passed with 6 real assertions",
+          "at": "packages/engine/test/drift.test.ts:95"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1337,10 +1409,8 @@
           "at": "packages/engine/test/bench.test.ts:39"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     }
   ],
@@ -1351,5 +1421,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 65
+  "durationMs": 99
 }
