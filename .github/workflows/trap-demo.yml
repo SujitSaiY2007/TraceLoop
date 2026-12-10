@@ -4,6 +4,7 @@ name: trap-demo
 # TraceLoop is not.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths: ['examples/trap-repo/**']
   push:
     branches: [main]
@@ -58,7 +59,7 @@ jobs:
           requirements: requirements.md
           junit: reports/junit.xml
           # The trap repo is full of weak tests planted on purpose, so blocking on Weak
-          # is switched on only for the demo PRs (branches named demo/...). Other PRs
+          # is switched on only for PRs labelled "demo". Other PRs
           # that touch the trap still get the full report and still block on
           # Failing, Re-verify and new Untested promises.
-          block-on-weak: ${{ startsWith(github.head_ref, 'demo/') }}
+          block-on-weak: ${{ contains(github.event.pull_request.labels.*.name, 'demo') }}
