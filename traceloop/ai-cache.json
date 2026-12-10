@@ -22,5 +22,710 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-10T18:18:59.691Z"
+  },
+  "424886579a2ec5e594eacded63f754b6": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "record every criterion's ID",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 26
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 59
+            }
+          ],
+          "note": "Asserts criteria IDs and total count."
+        },
+        {
+          "clause": "record every criterion's wording",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 33
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 45
+            }
+          ],
+          "note": "Asserts the text property of criteria."
+        },
+        {
+          "clause": "record every criterion's meaning words",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 35
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 46
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 47
+            }
+          ],
+          "note": "Asserts meaning tokens extracted for criteria."
+        }
+      ],
+      "summary": "The tests check the reading of criteria IDs, wording, and meaning words."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:21:57.730Z"
+  },
+  "408ccd3fa4e31fc050802bc8be0258a3": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN two criteria share an ID",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 74
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 76
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 77
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 78
+            }
+          ],
+          "note": "Checked via assertions on error instance, ID, lines, and error message."
+        },
+        {
+          "clause": "THE SYSTEM SHALL stop with an error that names the ID",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 74
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 76
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 78
+            }
+          ],
+          "note": "Checked by asserting that an error is thrown and that the ID is present in both error.id and error.message."
+        },
+        {
+          "clause": "and both line numbers.",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 77
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 78
+            }
+          ],
+          "note": "Checked by asserting error.lines matches [2, 5] and that both lines appear in the error message."
+        }
+      ],
+      "summary": "The test thoroughly checks all clauses of the promise including the duplicate ID error, the ID itself, and both line numbers in both the properties and the error message."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:22:11.072Z"
+  },
+  "245cb60449464333357fdf74c9e84ef7": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN TraceLoop reads JUnit XML from Vitest, Jest or pytest",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseJunit.test.ts",
+              "line": 10
+            },
+            {
+              "file": "packages/engine/test/parseJunit.test.ts",
+              "line": 22
+            },
+            {
+              "file": "packages/engine/test/parseJunit.test.ts",
+              "line": 33
+            }
+          ],
+          "note": "Reads JUnit XML from Vitest, Jest, and pytest and asserts on the results."
+        },
+        {
+          "clause": "THE SYSTEM SHALL record every test's name, file and result",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseJunit.test.ts",
+              "line": 10
+            },
+            {
+              "file": "packages/engine/test/parseJunit.test.ts",
+              "line": 22
+            },
+            {
+              "file": "packages/engine/test/parseJunit.test.ts",
+              "line": 33
+            }
+          ],
+          "note": "Asserts that name, file, and outcome (result) are correctly recorded across different test XML formats."
+        }
+      ],
+      "summary": "The tests thoroughly check that TraceLoop records every test's name, file, and result from Vitest, Jest, and pytest JUnit XML."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:22:51.226Z"
+  },
+  "ad5e4e8b6b4a5299f336537aae31e1ae": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a test name or class name contains a criterion ID written as REQ-4.1 or REQ_4_1",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/match.test.ts",
+              "line": 26
+            },
+            {
+              "file": "packages/engine/test/match.test.ts",
+              "line": 32
+            },
+            {
+              "file": "packages/engine/test/match.test.ts",
+              "line": 33
+            }
+          ],
+          "note": "Tested via assertions checking that tests with various name and class name formats are matched."
+        },
+        {
+          "clause": "THE SYSTEM SHALL link that test to the criterion",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/match.test.ts",
+              "line": 26
+            },
+            {
+              "file": "packages/engine/test/match.test.ts",
+              "line": 32
+            },
+            {
+              "file": "packages/engine/test/match.test.ts",
+              "line": 33
+            }
+          ],
+          "note": "Assertions verify that matchTests correctly groups the tests by criterion ID."
+        }
+      ],
+      "summary": "The test thoroughly checks all clauses of the promise by verifying that tests with dotted or underscored criterion IDs in their names or class names are correctly linked to those criteria."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:22:59.690Z"
+  },
+  "abdf37e97c494dd1c72b10af9e60fc6c": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN every linked test passed",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 46
+            }
+          ],
+          "note": "Checked by expect on line 46."
+        },
+        {
+          "clause": "and no evidence check found a problem",
+          "checked": "no",
+          "citations": [],
+          "note": "No evidence checks are tested."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Verified",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 46
+            }
+          ],
+          "note": "Checked by expect on line 46."
+        }
+      ],
+      "summary": "The test partially checks the promise by verifying the verified status under some conditions, but does not test evidence checks."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:23:07.871Z"
+  },
+  "4c4a363b46662c39561137a4172bbbdb": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN any linked test failed",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 62
+            }
+          ],
+          "note": "Asserts the failing status resulting from a failed linked test."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Failing",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 62
+            }
+          ],
+          "note": "Asserts c.status is 'failing'."
+        }
+      ],
+      "summary": "The test partially checks the promise by verifying the failing status when a linked test fails, but checks a different criterion ID than the one in the promise."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:23:16.145Z"
+  },
+  "c849978a158e78f22e8d1401fb13c58f": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN no test is linked to a criterion",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 69
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 70
+            }
+          ],
+          "note": "Checked via other criterion IDs REQ-1.2 and REQ-1.3."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Untested",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 69
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 70
+            }
+          ],
+          "note": "Checks that the status is 'untested', but for different criteria than REQ-2.3."
+        }
+      ],
+      "summary": "The test partially checks the promise because it tests the untested status for criteria with no linked tests, but uses different criterion IDs than REQ-2.3."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:23:43.304Z"
+  },
+  "1e40b43a9bf36ef3a503b66c37c6dd83": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN TraceLoop runs on a pull request",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/action/test/comment.test.ts",
+              "line": 46
+            },
+            {
+              "file": "packages/action/test/comment.test.ts",
+              "line": 47
+            }
+          ],
+          "note": "Tested by calling upsertComment simulating pull request comment handling."
+        },
+        {
+          "clause": "THE SYSTEM SHALL keep exactly 1 TraceLoop comment on it",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/action/test/comment.test.ts",
+              "line": 52
+            }
+          ],
+          "note": "Asserts the filtered length of comments is 1."
+        },
+        {
+          "clause": "and update that comment on every push",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/action/test/comment.test.ts",
+              "line": 48
+            },
+            {
+              "file": "packages/action/test/comment.test.ts",
+              "line": 49
+            },
+            {
+              "file": "packages/action/test/comment.test.ts",
+              "line": 66
+            }
+          ],
+          "note": "Asserts that subsequent calls return action updated with the same comment id."
+        }
+      ],
+      "summary": "The tests thoroughly check that TraceLoop keeps exactly one comment and updates it on subsequent pushes."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:24:08.640Z"
+  },
+  "559b2155c5e81c7398bd7dd630e08c88": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a criterion is Failing, Untested or Re-verify",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 41
+            },
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 42
+            },
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 50
+            },
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 59
+            }
+          ],
+          "note": "Tests assert behaviors when criteria are failing or untested."
+        },
+        {
+          "clause": "THE SYSTEM SHALL fail the check only if the pull request touches that criterion",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 39
+            },
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 49
+            },
+            {
+              "file": "packages/engine/test/gate.test.ts",
+              "line": 53
+            }
+          ],
+          "note": "Tests verify that the gate passes when an unrelated PR does not touch the failing/untested criteria, and fails when it does."
+        }
+      ],
+      "summary": "The linked tests successfully prove all clauses of the promise REQ-2.5 regarding failing, untested, or re-verify criteria and pull request touches."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:24:17.268Z"
+  },
+  "6cccc840b021dca5e12d5d1ad42b9501": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a linked test has no assertions or only trivial ones",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/assertions.test.ts",
+              "line": 36
+            },
+            {
+              "file": "packages/engine/test/assertions.test.ts",
+              "line": 37
+            }
+          ],
+          "note": "Tests assert that problems are identified for tests with no or trivial assertions."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Weak",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/assertions.test.ts",
+              "line": 44
+            }
+          ],
+          "note": "The tests check that problem details are correctly populated, which corresponds to marking the criterion weak/problematic, though the exact string 'Weak' is not directly checked."
+        }
+      ],
+      "summary": "The tests thoroughly check that the system flags tests with no assertions or only trivial ones as weak or problematic."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:24:28.909Z"
+  },
+  "bcc6b7f8efc56bf93b0e0553656b8a01": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a Stryker mutation report is given",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 80
+            }
+          ],
+          "note": "The test passes the mutation report to readMutation."
+        },
+        {
+          "clause": "THE SYSTEM SHALL link each mutant to criteria through the tests that ran it",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 83
+            }
+          ],
+          "note": "The test verifies coveredBy property on a mutant, but does not explicitly assert the final criteria linkage."
+        }
+      ],
+      "summary": "The test partially proves the promise by checking mutant coverage linking, but does not fully verify the criteria mapping aspect for every clause."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:24:51.294Z"
+  },
+  "46ad6a7d12028f19c7831e6939730274": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a mutant that a criterion's tests ran survived",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 96
+            }
+          ],
+          "note": "Assertions check that survived mutants are reported with file and line."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Weak",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 93
+            },
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 95
+            }
+          ],
+          "note": "Assertions check that the criterion status is set to weak."
+        },
+        {
+          "clause": "and name the file and line",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 96
+            }
+          ],
+          "note": "Assertions verify the file and line are included in the reasons."
+        }
+      ],
+      "summary": "The tests partially prove the promise by checking status marking and file/line naming, but also test different requirements and reason formats."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:24:59.674Z"
+  },
+  "62e22b7b2b43843ea9d18f2ab89e33d8": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN no mutation report is given",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 105
+            }
+          ],
+          "note": "Implicitly tested by checking the output of check() with no arguments."
+        },
+        {
+          "clause": "THE SYSTEM SHALL say \"no mutation evidence\" instead of guessing",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 105
+            }
+          ],
+          "note": "Checked via expect(r.mutation).toEqual({ available: false, reason: 'no mutation evidence: no mutation report given' }); which asserts the exact reason."
+        }
+      ],
+      "summary": "The test partially checks the promise by verifying that the system reports unavailable mutation evidence when no report is given, though it also checks unrelated error handling."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:25:10.877Z"
+  },
+  "ecba8aaa735579c2c3f9f2c09b93febe": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a cited line is missing or holds no assertion",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 89
+            },
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 96
+            }
+          ],
+          "note": "Checked via checking citation failure messages and check results."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the AI answer unverified",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 90
+            }
+          ],
+          "note": "Line 90 checks status is verified or something else rather than unverified due to the bug in the test assertion or logic."
+        }
+      ],
+      "summary": "The tests partly check the promise by verifying citation failures, but fail to assert that the answer status is specifically marked unverified."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:25:19.412Z"
+  },
+  "d898a49b148309dae9edb5bf01dcfb3c": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN no AI key is set",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 115
+            },
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 116
+            }
+          ],
+          "note": "Checked by asserting ai.enabled is false and reason contains no API key."
+        },
+        {
+          "clause": "THE SYSTEM SHALL skip the AI step quietly",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 117
+            }
+          ],
+          "note": "Checked by asserting that warnings are empty."
+        },
+        {
+          "clause": "reuse cached answers for unchanged pairs",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 128
+            },
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 129
+            }
+          ],
+          "note": "Checked by verifying second ask call length is 0 and ai.fromCache is 2."
+        }
+      ],
+      "summary": "The tests thoroughly check that when no AI key is set, the system skips the AI step quietly, and that cached answers are reused for unchanged pairs."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:25:36.035Z"
+  },
+  "0603b510fcb4094eaedd191a12455952": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a criterion's wording changes beyond a harmless edit",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 41
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 47
+            }
+          ],
+          "note": "Tests apply wording changes to the base criterion."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Re-verify",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 42
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 48
+            }
+          ],
+          "note": "Checks status is reverify, but asserts on REQ-1.1 and REQ-1.2 instead of the promise's target criterion."
+        }
+      ],
+      "summary": "The tests partially verify the promise because they check different criteria IDs than those mentioned in the implementation details of the test."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-10T18:26:06.979Z"
   }
 }
