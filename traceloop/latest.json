@@ -1,39 +1,34 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T16:57:00.800Z",
+  "generatedAt": "2026-12-10T17:24:12.062Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "68282f078699babe9dc7ed3e1b19bccea5b302c1",
+    "sha": "30552a63efe112f7176f61bf8a11bf1865c7e022",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "55817d857f0a1819802c886f2985b7d6a0d37e8d"
+    "baseSha": "68282f078699babe9dc7ed3e1b19bccea5b302c1"
   },
   "summary": {
     "total": 26,
-    "kept": 25,
+    "kept": 26,
     "byStatus": {
-      "verified": 25,
+      "verified": 26,
       "weak": 0,
       "failing": 0,
-      "untested": 1,
+      "untested": 0,
       "reverify": 0
     },
-    "touched": 5
+    "touched": 2
   },
   "gate": {
     "passed": true,
     "blocking": [],
-    "notBlocking": [
-      {
-        "id": "REQ-5.3",
-        "status": "untested"
-      }
-    ],
+    "notBlocking": [],
     "blockOnWeak": false
   },
   "mutation": {
@@ -355,16 +350,28 @@
           ]
         },
         {
+          "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+          "name": "JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "startLine": 65,
+          "endLine": 70,
+          "assertionLines": [
+            69
+          ]
+        },
+        {
           "key": "packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML",
           "name": "JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML",
           "outcome": "passed",
           "assertions": 2,
           "file": "packages/engine/test/parseJunit.test.ts",
-          "startLine": 65,
-          "endLine": 68,
+          "startLine": 72,
+          "endLine": 75,
           "assertionLines": [
-            66,
-            67
+            73,
+            74
           ]
         }
       ],
@@ -402,8 +409,15 @@
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
-          "message": "\"JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML\" passed with 2 real assertions",
+          "message": "\"JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites\" passed with 1 real assertion",
           "at": "packages/engine/test/parseJunit.test.ts:65"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML\" passed with 2 real assertions",
+          "at": "packages/engine/test/parseJunit.test.ts:72"
         },
         {
           "kind": "no-mutation-evidence",
@@ -412,8 +426,10 @@
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites\" changed"
+      ],
       "blocking": false
     },
     {
@@ -944,6 +960,31 @@
           "assertionLines": [
             80
           ]
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+          "name": "assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 89,
+          "endLine": 110,
+          "assertionLines": [
+            105
+          ]
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+          "name": "assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 112,
+          "endLine": 146,
+          "assertionLines": [
+            139,
+            145
+          ]
         }
       ],
       "code": [],
@@ -977,14 +1018,31 @@
           "at": "packages/engine/test/assertions.test.ts:61"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real\" passed with 1 real assertion",
+          "at": "packages/engine/test/assertions.test.ts:89"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers\" passed with 2 real assertions",
+          "at": "packages/engine/test/assertions.test.ts:112"
+        },
+        {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real\" changed",
+        "test \"assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers\" changed"
+      ],
       "blocking": false
     },
     {
@@ -1289,13 +1347,8 @@
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"AI explainer > REQ-3.5 gives an answer per clause with a cited test line or \"not checked\"\" changed",
-        "test \"AI explainer > REQ-3.5 the prompt numbers test lines so citations can be checked\" changed",
-        "test \"AI explainer > REQ-3.5 parseAnswer rejects answers without clauses\" changed",
-        "test \"AI explainer request > REQ-3.5 sends one structured-output request to Claude and reads the JSON answer\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1394,12 +1447,8 @@
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"AI explainer > REQ-3.6 a citation of a line with no assertion marks the answer unverified\" changed",
-        "test \"AI explainer > REQ-3.6 a citation outside every linked test, or a missing citation, fails the check\" changed",
-        "test \"AI explainer > REQ-3.6 AI Weak never blocks the merge, even with block-on-weak\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1501,12 +1550,8 @@
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"AI explainer > REQ-3.7 with no key the AI step is skipped quietly\" changed",
-        "test \"AI explainer > REQ-3.7 cached answers are reused for an unchanged promise and test\" changed",
-        "test \"AI explainer > REQ-3.7 a failed or refused call leaves the deterministic status alone\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1921,10 +1966,8 @@
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"evidence graph and link suggestions > REQ-5.1 the report holds the graph of requirements, criteria, tests, code, results and evidence\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2016,12 +2059,8 @@
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"evidence graph and link suggestions > REQ-5.2 an untagged test that checks a criterion's code is suggested for it\" changed",
-        "test \"evidence graph and link suggestions > REQ-5.2 an untagged test that shares no checked code gets no suggestion\" changed",
-        "test \"evidence graph and link suggestions > REQ-5.2 without a mutation report there are no suggestions\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2039,13 +2078,65 @@
           "value": "when"
         }
       ],
-      "status": "untested",
+      "status": "verified",
       "reasons": [
-        "no test names this criterion"
+        "every linked test passed and no evidence check found a problem"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "key": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
+          "name": "REQ-5.3 the Promise Map shows every criterion coloured by its status",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+          "startLine": 38,
+          "endLine": 49,
+          "assertionLines": [
+            43,
+            44,
+            46,
+            47
+          ]
+        },
+        {
+          "key": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
+          "name": "REQ-5.3 clicking a criterion opens its evidence",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+          "startLine": 51,
+          "endLine": 63,
+          "assertionLines": [
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
       "code": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-5.3 the Promise Map shows every criterion coloured by its status\" passed with 4 real assertions",
+          "at": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:38"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-5.3 clicking a criterion opens its evidence\" passed with 4 real assertions",
+          "at": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:51"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence (no mutation report given)"
+        }
+      ],
       "touched": false,
       "touchReasons": [],
       "blocking": false
@@ -2289,12 +2380,29 @@
         }
       },
       {
+        "id": "test:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+        "type": "test",
+        "label": "JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+        "data": {
+          "file": "packages/engine/test/parseJunit.test.ts",
+          "line": 65
+        }
+      },
+      {
+        "id": "result:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
         "id": "test:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML",
         "type": "test",
         "label": "JUnit parser > REQ-1.3 stops with a clear error on a file that is not JUnit XML",
         "data": {
           "file": "packages/engine/test/parseJunit.test.ts",
-          "line": 65
+          "line": 72
         }
       },
       {
@@ -2610,6 +2718,40 @@
       },
       {
         "id": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 flags Python tests by their assert statements",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "test",
+        "label": "assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "data": {
+          "file": "packages/engine/test/assertions.test.ts",
+          "line": 89
+        }
+      },
+      {
+        "id": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "type": "test",
+        "label": "assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "data": {
+          "file": "packages/engine/test/assertions.test.ts",
+          "line": 112
+        }
+      },
+      {
+        "id": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
         "type": "result",
         "label": "passed",
         "data": {
@@ -3147,9 +3289,43 @@
         "id": "crit:REQ-5.3",
         "type": "criterion",
         "label": "REQ-5.3",
-        "status": "untested",
+        "status": "verified",
         "data": {
           "text": "WHEN a user opens the dashboard, THE SYSTEM SHALL show the Promise Map coloured by status and open a criterion's evidence on click."
+        }
+      },
+      {
+        "id": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
+        "type": "test",
+        "label": "REQ-5.3 the Promise Map shows every criterion coloured by its status",
+        "data": {
+          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+          "line": 38
+        }
+      },
+      {
+        "id": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
+        "type": "test",
+        "label": "REQ-5.3 clicking a criterion opens its evidence",
+        "data": {
+          "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+          "line": 51
+        }
+      },
+      {
+        "id": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
         }
       },
       {
@@ -3278,6 +3454,16 @@
       {
         "from": "test:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 gives each test a stable key and reads nested suites",
         "to": "result:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 gives each test a stable key and reads nested suites",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "test:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
+        "to": "result:packages/engine/test/parseJunit.test.ts::JUnit parser > REQ-1.3 reads node:test XML, which puts test cases straight under testsuites",
         "type": "result"
       },
       {
@@ -3463,6 +3649,26 @@
       {
         "from": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 flags Python tests by their assert statements",
         "to": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 flags Python tests by their assert statements",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.1",
+        "to": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "to": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.1",
+        "to": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "to": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
         "type": "result"
       },
       {
@@ -3771,6 +3977,26 @@
         "type": "has"
       },
       {
+        "from": "crit:REQ-5.3",
+        "to": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
+        "to": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 the Promise Map shows every criterion coloured by its status",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-5.3",
+        "to": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
+        "to": "result:/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs::REQ-5.3 clicking a criterion opens its evidence",
+        "type": "result"
+      },
+      {
         "from": "req:REQ-6",
         "to": "crit:REQ-6.1",
         "type": "has"
@@ -3790,5 +4016,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 118
+  "durationMs": 136
 }
