@@ -150,7 +150,7 @@ export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL 
     const body = JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA, temperature: 0, maxOutputTokens: 8000 },
+      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA, temperature: 0, maxOutputTokens: 8000, thinkingConfig: { thinkingLevel: 'low' } },
     });
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {

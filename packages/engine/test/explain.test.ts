@@ -210,7 +210,7 @@ describe('AI explainer request', () => {
       expect(waits).toEqual([30_000]);
       expect(seen[1]!.url).toBe('/v1beta/models/gemini-test:generateContent');
       expect(seen[1]!.key).toBe('free-key');
-      expect(seen[1]!.body.generationConfig).toMatchObject({ responseMimeType: 'application/json', temperature: 0 });
+      expect(seen[1]!.body.generationConfig).toMatchObject({ responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingLevel: 'low' } });
       expect(seen[1]!.body.generationConfig.responseJsonSchema.required).toContain('clauses');
       expect(seen[1]!.body.contents[0].parts[0].text).toBe('Promise REQ-1.2: x');
     } finally {
