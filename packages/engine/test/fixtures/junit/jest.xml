@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="4" failures="1" errors="0" time="0.303">
+  <testsuite name="Cart" errors="0" failures="1" skipped="1" timestamp="2026-12-10T16:04:32" time="0.193" tests="4">
+    <testcase classname="Cart REQ_2_1 adds an item" name="Cart REQ_2_1 adds an item" time="0.002" file="__tests__/cart.test.js">
+    </testcase>
+    <testcase classname="Cart stock REQ-2.2 refuses more than the stock" name="Cart stock REQ-2.2 refuses more than the stock" time="0.002" file="__tests__/cart.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+    at Object.toBe (__tests__/cart.test.js:4:76)</failure>
+    </testcase>
+    <testcase classname="Cart REQ-2.3 skipped one" name="Cart REQ-2.3 skipped one" time="0" file="__tests__/cart.test.js">
+      <skipped/>
+    </testcase>
+    <testcase classname=" untagged top level" name=" untagged top level" time="0" file="__tests__/cart.test.js">
+    </testcase>
+  </testsuite>
+</testsuites>
