@@ -1,6 +1,6 @@
 {
   "schema": "traceloop/bench@1",
-  "generatedAt": "2026-12-10T16:50:09.375Z",
+  "generatedAt": "2026-12-10T16:52:09.824Z",
   "metrics": [
     {
       "name": "Weak-test catch rate",
@@ -71,10 +71,10 @@
       "name": "Link suggestion precision",
       "measuredOn": "6 untagged tests",
       "target": "At least 4 of 6 correct",
-      "hit": 0,
+      "hit": 6,
       "of": 6,
-      "pass": false,
-      "value": "0 of 6"
+      "pass": true,
+      "value": "6 of 6"
     },
     {
       "name": "AI citations that check out",
@@ -89,10 +89,10 @@
       "name": "Run time",
       "measuredOn": "Trap repo",
       "target": "TraceLoop under 30 s; mutation under 5 min",
-      "hit": 32,
-      "of": 18332,
+      "hit": 66,
+      "of": 27360,
       "pass": true,
-      "value": "TraceLoop 0.03 s; mutation 18.3 s"
+      "value": "TraceLoop 0.07 s; mutation 27.4 s"
     }
   ],
   "cases": [
@@ -387,43 +387,43 @@
       "metric": "link",
       "id": "the account unlocks once the lock period is over",
       "expected": "REQ-1.4",
-      "got": "no suggestion",
-      "ok": false
+      "got": "REQ-1.4 (30%)",
+      "ok": true
     },
     {
       "metric": "link",
       "id": "a 7 character password cannot be registered",
       "expected": "REQ-1.5",
-      "got": "no suggestion",
-      "ok": false
+      "got": "REQ-1.5 (43%)",
+      "ok": true
     },
     {
       "metric": "link",
       "id": "stock goes down again when the same item is added twice",
       "expected": "REQ-2.1",
-      "got": "no suggestion",
-      "ok": false
+      "got": "REQ-2.1 (76%)",
+      "ok": true
     },
     {
       "metric": "link",
       "id": "a large order ships free",
       "expected": "REQ-2.4",
-      "got": "no suggestion",
-      "ok": false
+      "got": "REQ-2.4 (91%)",
+      "ok": true
     },
     {
       "metric": "link",
       "id": "search ignores upper and lower case",
       "expected": "REQ-3.2",
-      "got": "no suggestion",
-      "ok": false
+      "got": "REQ-3.2 (84%)",
+      "ok": true
     },
     {
       "metric": "link",
       "id": "an 81 character title cannot be saved",
       "expected": "REQ-3.1",
-      "got": "no suggestion",
-      "ok": false
+      "got": "REQ-3.1 (45%)",
+      "ok": true
     }
   ],
   "ai": {
