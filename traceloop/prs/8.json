@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T16:58:33.188Z",
+  "generatedAt": "2026-12-10T17:02:29.365Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "0192b3ff8096b622f1211b985d6db337688fe1e2",
+    "sha": "536aff78492bc7ff4fb253fc8d0be3d2cb8a0616",
     "ref": "refs/pull/8/merge",
     "branch": "claude/project-thread-xbzh19",
     "pr": 8,
@@ -24,7 +24,7 @@
       "untested": 0,
       "reverify": 0
     },
-    "touched": 1
+    "touched": 2
   },
   "gate": {
     "passed": true,
@@ -961,6 +961,31 @@
           "assertionLines": [
             80
           ]
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+          "name": "assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 89,
+          "endLine": 110,
+          "assertionLines": [
+            105
+          ]
+        },
+        {
+          "key": "packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+          "name": "assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/assertions.test.ts",
+          "startLine": 112,
+          "endLine": 146,
+          "assertionLines": [
+            139,
+            145
+          ]
         }
       ],
       "code": [],
@@ -994,14 +1019,31 @@
           "at": "packages/engine/test/assertions.test.ts:61"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real\" passed with 1 real assertion",
+          "at": "packages/engine/test/assertions.test.ts:89"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers\" passed with 2 real assertions",
+          "at": "packages/engine/test/assertions.test.ts:112"
+        },
+        {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real\" changed",
+        "test \"assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers\" changed"
+      ],
       "blocking": false
     },
     {
@@ -2684,6 +2726,40 @@
         }
       },
       {
+        "id": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "test",
+        "label": "assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "data": {
+          "file": "packages/engine/test/assertions.test.ts",
+          "line": 89
+        }
+      },
+      {
+        "id": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "type": "test",
+        "label": "assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "data": {
+          "file": "packages/engine/test/assertions.test.ts",
+          "line": 112
+        }
+      },
+      {
+        "id": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
         "id": "crit:REQ-3.2",
         "type": "criterion",
         "label": "REQ-3.2",
@@ -3577,6 +3653,26 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-3.1",
+        "to": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "to": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st[\"throws\"]) as real",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.1",
+        "to": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "to": "result:packages/engine/test/assertions.test.ts::assertion check > REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers",
+        "type": "result"
+      },
+      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.2",
         "type": "has"
@@ -3921,5 +4017,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 153
+  "durationMs": 73
 }
