@@ -1,6 +1,6 @@
 {
   "schema": "traceloop/bench@1",
-  "generatedAt": "2026-12-10T16:22:08.928Z",
+  "generatedAt": "2026-12-10T16:22:35.827Z",
   "metrics": [
     {
       "name": "Weak-test catch rate",
@@ -25,19 +25,19 @@
       "name": "Drift catch rate",
       "measuredOn": "6 meaning changes",
       "target": "6 of 6",
-      "hit": 0,
+      "hit": 6,
       "of": 6,
-      "pass": false,
-      "value": "0 of 6"
+      "pass": true,
+      "value": "6 of 6"
     },
     {
       "name": "Right stale-line pointer",
       "measuredOn": "6 meaning changes",
       "target": "At least 5 of 6",
-      "hit": 0,
+      "hit": 6,
       "of": 6,
-      "pass": false,
-      "value": "0 of 6"
+      "pass": true,
+      "value": "6 of 6"
     },
     {
       "name": "Harmless edits ignored",
@@ -89,10 +89,10 @@
       "name": "Run time",
       "measuredOn": "Trap repo",
       "target": "TraceLoop under 30 s; mutation under 5 min",
-      "hit": 30,
+      "hit": 37,
       "of": 0,
       "pass": true,
-      "value": "TraceLoop 0.03 s; mutation not run"
+      "value": "TraceLoop 0.04 s; mutation not run"
     }
   ],
   "cases": [
@@ -240,85 +240,85 @@
       "metric": "drift",
       "id": "D1 REQ-1.2 (number)",
       "expected": "reverify, 5 → 3",
-      "got": "verified",
-      "ok": false
+      "got": "reverify, 5 → 3",
+      "ok": true
     },
     {
       "metric": "stale-line",
       "id": "D1 REQ-1.2",
       "expected": "test/login.test.ts:28",
-      "got": "none",
-      "ok": false
+      "got": "test/login.test.ts:28, test/login.test.ts:26",
+      "ok": true
     },
     {
       "metric": "drift",
       "id": "D2 REQ-1.4 (unit)",
       "expected": "reverify, minutes → hours",
-      "got": "verified",
-      "ok": false
+      "got": "reverify, minute → hour",
+      "ok": true
     },
     {
       "metric": "stale-line",
       "id": "D2 REQ-1.4",
       "expected": "test/login.test.ts:51",
-      "got": "none",
-      "ok": false
+      "got": "test/login.test.ts:51, test/login.test.ts:53, test/login.test.ts:48",
+      "ok": true
     },
     {
       "metric": "drift",
       "id": "D3 REQ-3.3 (negation)",
       "expected": "reverify, added \"not\"",
-      "got": "verified",
-      "ok": false
+      "got": "reverify, added \"not\"",
+      "ok": true
     },
     {
       "metric": "stale-line",
       "id": "D3 REQ-3.3",
       "expected": "test/notes.test.ts:28",
-      "got": "none",
-      "ok": false
+      "got": "test/notes.test.ts:28, test/notes.test.ts:29, test/notes.test.ts:30, test/notes.test.ts:31",
+      "ok": true
     },
     {
       "metric": "drift",
       "id": "D4 REQ-2.1 (modal)",
       "expected": "reverify, shall → should",
-      "got": "verified",
-      "ok": false
+      "got": "reverify, shall → should",
+      "ok": true
     },
     {
       "metric": "stale-line",
       "id": "D4 REQ-2.1",
       "expected": "test/cart.test.ts:13",
-      "got": "none",
-      "ok": false
+      "got": "test/cart.test.ts:12, test/cart.test.ts:13, test/cart.test.ts:14",
+      "ok": true
     },
     {
       "metric": "drift",
       "id": "D5 REQ-2.4 (comparator)",
       "expected": "reverify, more than → at least",
-      "got": "verified",
-      "ok": false
+      "got": "reverify, more than → at least",
+      "ok": true
     },
     {
       "metric": "stale-line",
       "id": "D5 REQ-2.4",
       "expected": "test/cart.test.ts:33",
-      "got": "none",
-      "ok": false
+      "got": "test/cart.test.ts:33, test/cart.test.ts:31",
+      "ok": true
     },
     {
       "metric": "drift",
       "id": "D6 REQ-2.3 (condition)",
       "expected": "reverify, new condition",
-      "got": "verified",
-      "ok": false
+      "got": "reverify, new wording \"and the user is signed in\"",
+      "ok": true
     },
     {
       "metric": "stale-line",
       "id": "D6 REQ-2.3",
       "expected": "test/cart.test.ts:28",
-      "got": "none",
-      "ok": false
+      "got": "test/cart.test.ts:28",
+      "ok": true
     },
     {
       "metric": "harmless",
