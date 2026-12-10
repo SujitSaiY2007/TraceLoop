@@ -1,0 +1,14 @@
+{
+  "name": "@traceloop/action",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub glue for TraceLoop: runs the engine, keeps one PR comment, sets the check, saves the report.",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.js --legal-comments=none --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\""
+  },
+  "dependencies": {
+    "@traceloop/engine": "0.1.0"
+  }
+}

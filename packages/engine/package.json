@@ -1,0 +1,19 @@
+{
+  "name": "@traceloop/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TraceLoop's pure logic: parse, match, check evidence, detect drift, give statuses. No GitHub code, no network except the optional AI call.",
+  "main": "src/index.ts",
+  "bin": {
+    "traceloop": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/cli.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\""
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "typescript": "~6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

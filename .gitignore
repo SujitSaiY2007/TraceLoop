@@ -1,0 +1,14 @@
+node_modules/
+reports/
+!examples/trap-repo/reports/.gitkeep
+coverage/
+.stryker-tmp/
+*.log
+.DS_Store
+packages/engine/dist/
+packages/dashboard/dist/
+packages/dashboard/test-results/
+packages/dashboard/playwright-report/
+traceloop-report.json
+traceloop-comment.md
+.env
