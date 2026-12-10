@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T17:34:58.148Z",
+  "generatedAt": "2026-12-10T18:07:57.459Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "14d56b38af269b98e3a6832dd046977168f5e31c",
+    "sha": "3875798675cef4dbbe0e40949519bdf32cf0033e",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "30552a63efe112f7176f61bf8a11bf1865c7e022"
+    "baseSha": "14d56b38af269b98e3a6832dd046977168f5e31c"
   },
   "summary": {
     "total": 26,
@@ -23,7 +23,7 @@
       "untested": 0,
       "reverify": 0
     },
-    "touched": 1
+    "touched": 2
   },
   "gate": {
     "passed": true,
@@ -36,12 +36,13 @@
     "reason": "no mutation evidence: no mutation report given"
   },
   "ai": {
-    "enabled": false,
-    "reason": "no API key, so the AI explainer was skipped",
+    "enabled": true,
+    "model": "gemini-3.8-flash",
     "answers": 0,
     "fromCache": 0,
     "citations": 0,
-    "citationsOk": 0
+    "citationsOk": 0,
+    "reason": "AI calls failed for 3 promise(s): REQ-1.1: Gemini did not answer within 90 s"
   },
   "requirements": [
     {
@@ -1349,6 +1350,19 @@
             244,
             245
           ]
+        },
+        {
+          "key": "packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+          "name": "AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/explain.test.ts",
+          "startLine": 265,
+          "endLine": 287,
+          "assertionLines": [
+            282,
+            283
+          ]
         }
       ],
       "code": [],
@@ -1403,6 +1417,13 @@
           "at": "packages/engine/test/explain.test.ts:237"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s\" passed with 2 real assertions",
+          "at": "packages/engine/test/explain.test.ts:265"
+        },
+        {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
@@ -1412,8 +1433,7 @@
       "touched": true,
       "touchReasons": [
         "test \"AI explainer request > REQ-3.5 sends a JSON-schema request to the free Gemini API, retries once after a 429\" changed",
-        "test \"AI explainer request > REQ-3.5 Gemini safety blocks are a refusal, not an error\" changed",
-        "test \"AI explainer request > REQ-3.5 free-tier pacing waits between new calls but not before the first or for cached ones\" changed"
+        "test \"AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s\" changed"
       ],
       "blocking": false
     },
@@ -1584,6 +1604,23 @@
             140,
             142
           ]
+        },
+        {
+          "key": "packages/engine/test/explain.test.ts::AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
+          "name": "AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "packages/engine/test/explain.test.ts",
+          "startLine": 248,
+          "endLine": 263,
+          "assertionLines": [
+            253,
+            254,
+            255,
+            260,
+            261,
+            262
+          ]
         }
       ],
       "code": [],
@@ -1610,14 +1647,23 @@
           "at": "packages/engine/test/explain.test.ts:137"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call\" passed with 6 real assertions",
+          "at": "packages/engine/test/explain.test.ts:248"
+        },
+        {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call\" changed"
+      ],
       "blocking": false
     },
     {
@@ -3031,6 +3077,23 @@
         }
       },
       {
+        "id": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "test",
+        "label": "AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "data": {
+          "file": "packages/engine/test/explain.test.ts",
+          "line": 265
+        }
+      },
+      {
+        "id": "result:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
         "id": "crit:REQ-3.6",
         "type": "criterion",
         "label": "REQ-3.6",
@@ -3144,6 +3207,23 @@
       },
       {
         "id": "result:packages/engine/test/explain.test.ts::AI explainer > REQ-3.7 a failed or refused call leaves the deterministic status alone",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
+        "type": "test",
+        "label": "AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
+        "data": {
+          "file": "packages/engine/test/explain.test.ts",
+          "line": 248
+        }
+      },
+      {
+        "id": "result:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
         "type": "result",
         "label": "passed",
         "data": {
@@ -3909,6 +3989,16 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-3.5",
+        "to": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "to": "result:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "result"
+      },
+      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.6",
         "type": "has"
@@ -3976,6 +4066,16 @@
       {
         "from": "test:packages/engine/test/explain.test.ts::AI explainer > REQ-3.7 a failed or refused call leaves the deterministic status alone",
         "to": "result:packages/engine/test/explain.test.ts::AI explainer > REQ-3.7 a failed or refused call leaves the deterministic status alone",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.7",
+        "to": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
+        "to": "result:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call",
         "type": "result"
       },
       {
@@ -4162,6 +4262,9 @@
   },
   "suggestions": [],
   "unlinkedTests": 1,
-  "warnings": [],
-  "durationMs": 50
+  "warnings": [
+    "AI calls failed for 3 promise(s): REQ-1.1: Gemini did not answer within 90 s",
+    "AI explainer stopped: the model is rate-limited or overloaded; the rest wait for the next run"
+  ],
+  "durationMs": 96
 }
