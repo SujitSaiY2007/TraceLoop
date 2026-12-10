@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T18:02:26.908Z",
+  "generatedAt": "2026-12-10T18:07:32.852Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "e95e8bb2850bdc4655532bed7b87b7e52af49ffb",
+    "sha": "68c141b743b61744689438f680681a754e524160",
     "ref": "refs/pull/10/merge",
     "branch": "claude/project-thread-xbzh19",
     "pr": 10,
@@ -43,7 +43,7 @@
     "fromCache": 0,
     "citations": 0,
     "citationsOk": 0,
-    "reason": "AI calls failed for 2 promise(s): REQ-3.5: Gemini did not answer within 90 s"
+    "reason": "AI calls failed for 2 promise(s): REQ-3.5: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   },
   "requirements": [
     {
@@ -1433,6 +1433,7 @@
       ],
       "touched": true,
       "touchReasons": [
+        "test \"AI explainer request > REQ-3.5 sends a JSON-schema request to the free Gemini API, retries once after a 429\" changed",
         "test \"AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s\" changed"
       ],
       "blocking": false
@@ -4263,7 +4264,8 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [
-    "AI calls failed for 2 promise(s): REQ-3.5: Gemini did not answer within 90 s"
+    "AI calls failed for 2 promise(s): REQ-3.5: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "AI explainer stopped: the model is rate-limited or overloaded; the rest wait for the next run"
   ],
-  "durationMs": 98
+  "durationMs": 208
 }
