@@ -25,4 +25,5 @@ the answer is shown as unverified. AI never sets or clears a blocking status.
 - Only promises the deterministic checks call Verified are sent, and on a PR only the touched ones; at most 20 new answers per run.
 - TraceLoop checks every citation: the line must be inside a linked test and be one of its real assertions. An answer with any bad citation is shown as "not used" and changes nothing.
 - Answers are cached by a hash of model, instructions and prompt in `<name>/ai-cache.json` on the data branch, so an unchanged promise and test are never asked twice.
-- Without `llm-api-key` the step is skipped quietly. The request shape is tested against a local fake server; a live run needs Michael's key in the `LLM_API_KEY` secret.
+- Without `llm-api-key` the step is skipped quietly. The request shape is tested against a local fake server; a live run needs a key in the `GEMINI_API_KEY` secret.
+- Provider (updated 10 Dec): the default is the Gemini API free tier (`gemini-3.8-flash`, structured JSON output), because the project must cost nothing. GitHub Models was considered (it would have used the built-in `GITHUB_TOKEN`) but GitHub retired it on 30 July 2026. Anthropic stays selectable with `llm-provider: anthropic`. Free-tier limits are handled by pacing calls 7 s apart, one retry after a 429, the 20-call cap, and the answer cache.

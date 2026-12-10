@@ -17,6 +17,10 @@ export interface BenchOptions {
   mutation: boolean;
   /** When given, the AI explainer runs on the baseline (advice only). */
   ask?: AskFn;
+  /** Wait between AI calls (free tiers limit requests per minute). */
+  minIntervalMs?: number;
+  /** Model name, for the answer cache and the report. */
+  model?: string;
   log?: (line: string) => void;
 }
 
@@ -108,7 +112,7 @@ export async function runBench(options: BenchOptions): Promise<{ result: BenchRe
     const traceloopMs = Date.now() - t0;
     if (options.ask) {
       log('baseline: asking the AI explainer (advice only)');
-      await explainReport(baseline, { ask: options.ask, readFile: diskReader(baseDir) });
+      await explainReport(baseline, { ask: options.ask, model: options.model, minIntervalMs: options.minIntervalMs, readFile: diskReader(baseDir) });
     }
 
     const runs: BenchRuns = { baseline, drift: {}, harmless: {}, staleCode: {}, unrelated: {}, traceloopMs };

@@ -9,7 +9,7 @@ import { renderBench, renderBenchMarkdown } from './bench.js';
 import { runBench } from './benchRunner.js';
 import { renderDemoSummary, runDemos } from './demoRunner.js';
 import { runCheck } from './check.js';
-import { anthropicAsk, explainReport, type AiCache } from './explain.js';
+import { explainReport, makeAsk, type AiCache } from './explain.js';
 import { diskReader, expandGlobs } from './files.js';
 import { renderMarkdown, renderTable } from './render.js';
 
@@ -26,12 +26,19 @@ Options for check:
   --markdown <file>       write the PR comment as Markdown
   --fail-on-gate          exit 1 when the merge check fails
   --ai-cache <file>       AI answers cache (read and updated). The AI explainer runs
-                          only when ANTHROPIC_API_KEY or LLM_API_KEY is set.
-  --ai-model <id>         model for the AI explainer (default claude-opus-5-5)
+                          only when GEMINI_API_KEY (free) or ANTHROPIC_API_KEY is set.
+  --ai-model <id>         model for the AI explainer (default gemini-3.8-flash; claude-opus-5-5 with ANTHROPIC_API_KEY)
 
   traceloop bench --trap examples/trap-repo [--no-mutation] [--json bench.json] [--markdown bench.md]
   traceloop demo  --trap examples/trap-repo --out docs/demo [--no-mutation]
 `;
+
+/** GEMINI_API_KEY (free tier) first, then ANTHROPIC_API_KEY. */
+function llmFromEnv(model?: string) {
+  if (process.env.GEMINI_API_KEY) return makeAsk('gemini', process.env.GEMINI_API_KEY, model);
+  if (process.env.ANTHROPIC_API_KEY) return makeAsk('anthropic', process.env.ANTHROPIC_API_KEY, model, process.env.ANTHROPIC_BASE_URL);
+  return undefined;
+}
 
 function fail(message: string): never {
   process.stderr.write(`traceloop: ${message}\n`);
@@ -86,7 +93,7 @@ async function main(argv: string[]) {
     } catch (err) {
       fail((err as Error).message);
     }
-    const apiKey = process.env.LLM_API_KEY || process.env.ANTHROPIC_API_KEY;
+    const llm = llmFromEnv(values['ai-model']);
     let cache: AiCache = {};
     if (values['ai-cache']) {
       try {
@@ -96,12 +103,11 @@ async function main(argv: string[]) {
       }
     }
     await explainReport(report, {
-      ...(apiKey ? { ask: anthropicAsk(apiKey, values['ai-model'], process.env.ANTHROPIC_BASE_URL) } : {}),
-      ...(values['ai-model'] ? { model: values['ai-model'] } : {}),
+      ...(llm ? { ask: llm.ask, model: llm.model, minIntervalMs: llm.minIntervalMs } : {}),
       readFile: diskReader(root),
       cache,
     });
-    if (apiKey && values['ai-cache']) write(values['ai-cache'], `${JSON.stringify(cache, null, 2)}\n`);
+    if (llm && values['ai-cache']) write(values['ai-cache'], `${JSON.stringify(cache, null, 2)}\n`);
     process.stdout.write(`${renderTable(report)}\n`);
     if (values.json) write(values.json, `${JSON.stringify(report, null, 2)}\n`);
     if (values.markdown) write(values.markdown, `${renderMarkdown(report)}\n`);
@@ -118,12 +124,11 @@ async function main(argv: string[]) {
         markdown: { type: 'string' },
       },
     });
+    const benchLlm = llmFromEnv();
     const { result } = await runBench({
       trapDir: values.trap!,
       mutation: !values['no-mutation'],
-      ...(process.env.LLM_API_KEY || process.env.ANTHROPIC_API_KEY
-        ? { ask: anthropicAsk((process.env.LLM_API_KEY || process.env.ANTHROPIC_API_KEY)!, undefined, process.env.ANTHROPIC_BASE_URL) }
-        : {}),
+      ...(benchLlm ? { ask: benchLlm.ask, model: benchLlm.model, minIntervalMs: benchLlm.minIntervalMs } : {}),
       log: (line) => process.stderr.write(`  ${line}\n`),
     });
     process.stdout.write(`${renderBench(result)}\n`);

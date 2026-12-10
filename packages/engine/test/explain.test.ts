@@ -179,4 +179,69 @@ describe('AI explainer request', () => {
       server.close();
     }
   });
+
+  test('REQ-3.5 sends a JSON-schema request to the free Gemini API, retries once after a 429', async () => {
+    const { createServer } = await import('node:http');
+    const seen: { url?: string; key?: string; body: Record<string, any> }[] = [];
+    let first = true;
+    const server = createServer((req, res) => {
+      let raw = '';
+      req.on('data', (d) => (raw += d));
+      req.on('end', () => {
+        seen.push({ url: req.url, key: req.headers['x-goog-api-key'] as string, body: JSON.parse(raw) });
+        res.setHeader('content-type', 'application/json');
+        if (first) {
+          first = false;
+          res.statusCode = 429;
+          res.end(JSON.stringify({ error: { message: 'quota' } }));
+          return;
+        }
+        res.end(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(ANSWERS['REQ-1.2']) }] } }] }));
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      const { geminiAsk } = await import('../src/index.js');
+      const waits: number[] = [];
+      const ask = geminiAsk('free-key', 'gemini-test', `http://127.0.0.1:${port}`, async (ms) => { waits.push(ms); });
+      expect(await ask('Promise REQ-1.2: x')).toEqual({ answer: ANSWERS['REQ-1.2'] });
+      expect(seen).toHaveLength(2);
+      expect(waits).toEqual([30_000]);
+      expect(seen[1]!.url).toBe('/v1beta/models/gemini-test:generateContent');
+      expect(seen[1]!.key).toBe('free-key');
+      expect(seen[1]!.body.generationConfig).toMatchObject({ responseMimeType: 'application/json', temperature: 0 });
+      expect(seen[1]!.body.generationConfig.responseJsonSchema.required).toContain('clauses');
+      expect(seen[1]!.body.contents[0].parts[0].text).toBe('Promise REQ-1.2: x');
+    } finally {
+      server.close();
+    }
+  });
+
+  test('REQ-3.5 Gemini safety blocks are a refusal, not an error', async () => {
+    const { createServer } = await import('node:http');
+    const server = createServer((_req, res) => {
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ candidates: [{ finishReason: 'SAFETY' }] }));
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      const { geminiAsk } = await import('../src/index.js');
+      expect(await geminiAsk('k', undefined, `http://127.0.0.1:${port}`)('Promise REQ-1.1: x')).toEqual({ refused: 'declined (SAFETY)' });
+    } finally {
+      server.close();
+    }
+  });
+
+  test('REQ-3.5 free-tier pacing waits between new calls but not before the first or for cached ones', async () => {
+    const waits: number[] = [];
+    const calls: string[] = [];
+    await explainReport(baseReport(), { ask: fakeAsk(calls), readFile, minIntervalMs: 7000, sleep: async (ms) => { waits.push(ms); } });
+    expect(calls).toHaveLength(2);
+    expect(waits).toEqual([7000]);
+    const { makeAsk } = await import('../src/index.js');
+    expect(makeAsk('gemini', 'k')).toMatchObject({ model: 'gemini-3.8-flash', minIntervalMs: 7000 });
+    expect(makeAsk('anthropic', 'k')).toMatchObject({ model: 'claude-opus-5-5', minIntervalMs: 0 });
+  });
 });

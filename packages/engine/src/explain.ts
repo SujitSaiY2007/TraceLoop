@@ -16,6 +16,9 @@ import { decideStatus } from './status.js';
 import type { CriterionResult, Evidence, Report } from './types.js';
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
+/** Free tier in Google AI Studio (no card needed). Override with llm-model. */
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+export type LlmProvider = 'gemini' | 'anthropic';
 
 export interface ClauseAnswer {
   /** A short part of the promise, in its own words. */
@@ -56,6 +59,9 @@ export interface ExplainOptions {
   touchedOnly?: boolean;
   blockOnWeak?: boolean;
   now?: Date;
+  /** Wait at least this long between new model calls, to stay inside free-tier rate limits. */
+  minIntervalMs?: number;
+  sleep?: (ms: number) => Promise<void>;
 }
 
 export interface CitationCheck {
@@ -128,6 +134,60 @@ export function anthropicAsk(apiKey: string, model = DEFAULT_MODEL, baseURL?: st
       return { error: (err as Error).message };
     }
   };
+}
+
+/**
+ * Gemini through its REST API (free tier in Google AI Studio). JSON schema
+ * output via generationConfig. One retry after a 429 (rate limit).
+ */
+export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL = 'https://generativelanguage.googleapis.com', sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))): AskFn {
+  return async (prompt) => {
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: SCHEMA, temperature: 0, maxOutputTokens: 8000 },
+    });
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetch(`${baseURL}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+          body,
+        });
+        if (res.status === 429 && attempt === 1) {
+          await sleep(30_000);
+          continue;
+        }
+        const data = (await res.json()) as {
+          error?: { message?: string };
+          promptFeedback?: { blockReason?: string };
+          candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[];
+        };
+        if (!res.ok) return { error: `Gemini ${res.status}: ${data.error?.message ?? 'request failed'}` };
+        if (data.promptFeedback?.blockReason) return { refused: `blocked (${data.promptFeedback.blockReason})` };
+        const cand = data.candidates?.[0];
+        if (!cand) return { error: 'Gemini returned no answer' };
+        if (cand.finishReason === 'SAFETY' || cand.finishReason === 'RECITATION') return { refused: `declined (${cand.finishReason})` };
+        if (cand.finishReason === 'MAX_TOKENS') return { error: 'the answer was cut off (max tokens)' };
+        const text = (cand.content?.parts ?? []).map((p) => p.text ?? '').join('');
+        return { answer: parseAnswer(text) };
+      } catch (err) {
+        return { error: (err as Error).message };
+      }
+    }
+    return { error: 'Gemini rate limit (429) after a retry' };
+  };
+}
+
+/** Picks the provider. Gemini is the default because its tier is free. */
+export function makeAsk(provider: LlmProvider, apiKey: string, model?: string, baseURL?: string): { ask: AskFn; model: string; minIntervalMs: number } {
+  if (provider === 'anthropic') {
+    const m = model || DEFAULT_MODEL;
+    return { ask: anthropicAsk(apiKey, m, baseURL), model: m, minIntervalMs: 0 };
+  }
+  const m = model || DEFAULT_GEMINI_MODEL;
+  // Free-tier limits are about 10 requests a minute; one call every 7 s stays under them.
+  return { ask: geminiAsk(apiKey, m, baseURL), model: m, minIntervalMs: 7000 };
 }
 
 /** Parse and shape-check the model's JSON. Throws on anything unexpected. */
@@ -239,6 +299,7 @@ export async function explainReport(report: Report, options: ExplainOptions): Pr
       ai.fromCache++;
     } else {
       if (sent >= limit) continue;
+      if (sent > 0 && options.minIntervalMs) await (options.sleep ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms))))(options.minIntervalMs);
       sent++;
       const result = await options.ask(prompt);
       if ('refused' in result) {
