@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T17:59:00.558Z",
+  "generatedAt": "2026-12-10T18:02:26.908Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "30b5dbd5738e30695b1933ea2c61088282ab068f",
+    "sha": "e95e8bb2850bdc4655532bed7b87b7e52af49ffb",
     "ref": "refs/pull/10/merge",
     "branch": "claude/project-thread-xbzh19",
     "pr": 10,
@@ -24,7 +24,7 @@
       "untested": 0,
       "reverify": 0
     },
-    "touched": 1
+    "touched": 2
   },
   "gate": {
     "passed": true,
@@ -43,7 +43,7 @@
     "fromCache": 0,
     "citations": 0,
     "citationsOk": 0,
-    "reason": "AI calls failed for 1 promise(s): REQ-3.7: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "reason": "AI calls failed for 2 promise(s): REQ-3.5: Gemini did not answer within 90 s"
   },
   "requirements": [
     {
@@ -1351,6 +1351,19 @@
             244,
             245
           ]
+        },
+        {
+          "key": "packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+          "name": "AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "packages/engine/test/explain.test.ts",
+          "startLine": 265,
+          "endLine": 287,
+          "assertionLines": [
+            282,
+            283
+          ]
         }
       ],
       "code": [],
@@ -1405,14 +1418,23 @@
           "at": "packages/engine/test/explain.test.ts:237"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s\" passed with 2 real assertions",
+          "at": "packages/engine/test/explain.test.ts:265"
+        },
+        {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s\" changed"
+      ],
       "blocking": false
     },
     {
@@ -3055,6 +3077,23 @@
         }
       },
       {
+        "id": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "test",
+        "label": "AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "data": {
+          "file": "packages/engine/test/explain.test.ts",
+          "line": 265
+        }
+      },
+      {
+        "id": "result:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
         "id": "crit:REQ-3.6",
         "type": "criterion",
         "label": "REQ-3.6",
@@ -3950,6 +3989,16 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-3.5",
+        "to": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "to": "result:packages/engine/test/explain.test.ts::AI explainer request > REQ-3.5 Gemini \"high demand\" (503) is retried once after 15 s",
+        "type": "result"
+      },
+      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.6",
         "type": "has"
@@ -4214,7 +4263,7 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [
-    "AI calls failed for 1 promise(s): REQ-3.7: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "AI calls failed for 2 promise(s): REQ-3.5: Gemini did not answer within 90 s"
   ],
-  "durationMs": 55
+  "durationMs": 98
 }
