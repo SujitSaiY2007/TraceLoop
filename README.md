@@ -73,7 +73,7 @@ Three rules hold everywhere:
      - run: npx stryker run --incremental --reporters json   # optional: mutation evidence (JS/TS)
        continue-on-error: true
      - uses: SujitSaiY2007/TraceLoop@main
-       if: always()
+       if: ${{ !cancelled() }}
        with:
          junit: reports/junit.xml
          mutation: reports/mutation/mutation.json        # optional

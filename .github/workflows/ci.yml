@@ -43,7 +43,7 @@ jobs:
         run: node packages/engine/dist/cli.js bench --trap examples/trap-repo --json reports/bench.json --markdown reports/bench.md
       - name: TraceLoop checks TraceLoop
         uses: ./                  # other repos: SujitSaiY2007/TraceLoop@v1
-        if: always()              # report even when tests fail
+        if: ${{ !cancelled() }}   # report even when tests fail, but not for a cancelled run
         with:
           llm-api-key: ${{ secrets.LLM_API_KEY }}   # optional: AI explainer (advice only)
           dashboard-url: https://sujitsaiy2007.github.io/TraceLoop/
