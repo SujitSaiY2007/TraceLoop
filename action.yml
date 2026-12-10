@@ -42,11 +42,14 @@ inputs:
   dashboard-url:
     description: Link to the Promise Map, shown in the comment.
     default: ''
+  llm-provider:
+    description: AI explainer provider, gemini (free tier from Google AI Studio) or anthropic.
+    default: gemini
   llm-api-key:
-    description: Optional Anthropic API key for the AI explainer. Without it the AI step is skipped quietly.
+    description: Optional API key for the AI explainer provider. Without it the AI step is skipped quietly.
     default: ''
   llm-model:
-    description: Model for the AI explainer.
+    description: Model for the AI explainer (default gemini-3.8-flash for gemini, claude-opus-5-5 for anthropic).
     default: ''
   github-token:
     description: Token for the PR comment and the data branch.

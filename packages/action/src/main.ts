@@ -5,10 +5,11 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import {
-  anthropicAsk,
   diskReader,
   expandGlobs,
   explainReport,
+  makeAsk,
+  type LlmProvider,
   type AiCache,
   parseUnifiedDiff,
   rebaseChanges,
@@ -122,9 +123,10 @@ async function run(): Promise<void> {
     }
   }
   const before = new Set(Object.keys(aiCache));
+  const provider = (getInput('llm-provider', 'gemini') === 'anthropic' ? 'anthropic' : 'gemini') as LlmProvider;
+  const llm = apiKey ? makeAsk(provider, apiKey, getInput('llm-model') || undefined) : undefined;
   await explainReport(report, {
-    ...(apiKey ? { ask: anthropicAsk(apiKey, getInput('llm-model') || undefined) } : {}),
-    ...(getInput('llm-model') ? { model: getInput('llm-model') } : {}),
+    ...(llm ? { ask: llm.ask, model: llm.model, minIntervalMs: llm.minIntervalMs } : {}),
     readFile: reader,
     cache: aiCache,
     blockOnWeak,

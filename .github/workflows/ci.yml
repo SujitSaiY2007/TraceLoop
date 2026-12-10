@@ -45,7 +45,8 @@ jobs:
         uses: ./                  # other repos: SujitSaiY2007/TraceLoop@v1
         if: ${{ !cancelled() }}   # report even when tests fail, but not for a cancelled run
         with:
-          llm-api-key: ${{ secrets.LLM_API_KEY }}   # optional: AI explainer (advice only)
+          llm-provider: gemini                          # free tier from Google AI Studio
+          llm-api-key: ${{ secrets.GEMINI_API_KEY }}   # optional: AI explainer (advice only)
           dashboard-url: https://sujitsaiy2007.github.io/TraceLoop/
           requirements: requirements.md
           junit: reports/junit/*.xml

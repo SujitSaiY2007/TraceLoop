@@ -9,6 +9,7 @@ on:
   push:
     branches: [main]
     paths: ['examples/trap-repo/**']
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -51,7 +52,8 @@ jobs:
         continue-on-error: true
       - uses: ./
         with:
-          llm-api-key: ${{ secrets.LLM_API_KEY }}   # optional: AI explainer (advice only)
+          llm-provider: gemini                          # free tier from Google AI Studio
+          llm-api-key: ${{ secrets.GEMINI_API_KEY }}   # optional: AI explainer (advice only)
           dashboard-url: https://sujitsaiy2007.github.io/TraceLoop/?project=trap-repo
           mutation: reports/mutation/mutation.json
           working-directory: examples/trap-repo

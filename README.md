@@ -77,10 +77,11 @@ Three rules hold everywhere:
        with:
          junit: reports/junit.xml
          mutation: reports/mutation/mutation.json        # optional
-         llm-api-key: ${{ secrets.LLM_API_KEY }}         # optional: AI explainer
+         llm-provider: gemini                             # free tier (or anthropic)
+         llm-api-key: ${{ secrets.GEMINI_API_KEY }}       # optional: AI explainer
    ```
 
-   Inputs: `requirements`, `junit` (glob), `mutation`, `working-directory`, `name`, `title`, `block-on-weak`, `comment`, `save-report`, `data-branch`, `bench`, `dashboard-url`, `llm-api-key`, `llm-model` (default `claude-opus-5-5`), `github-token`. See [action.yml](action.yml).
+   Inputs: `requirements`, `junit` (glob), `mutation`, `working-directory`, `name`, `title`, `block-on-weak`, `comment`, `save-report`, `data-branch`, `bench`, `dashboard-url`, `llm-provider` (`gemini` default, or `anthropic`), `llm-api-key`, `llm-model` (default `gemini-3.8-flash`, or `claude-opus-5-5` for anthropic), `github-token`. See [action.yml](action.yml).
 
 For Stryker, use `coverageAnalysis: "perTest"` and `disableBail: true`, so TraceLoop can tell which promise's tests caught each mutant ([ADR 0004](docs/adr/0004-read-stryker-report.md)).
 
@@ -110,7 +111,7 @@ The one miss is REQ-3.6, a test that checks the wrong function. That is the case
 
 - Mutation evidence is JS/TS only.
 - Mutating TraceLoop's own engine takes more than 10 minutes, so it is manual (`npm run mutation:self`). The self-check therefore reports "no mutation evidence".
-- The AI path is tested against a fake model and a fake HTTP server. A live run needs an `LLM_API_KEY` secret.
+- The AI path is tested against a fake model and a fake HTTP server. A live run needs a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) (no card) saved as the `GEMINI_API_KEY` repo secret. Free-tier calls are paced 7 s apart and capped at 20 per run, and answers are cached on the data branch, so reruns cost no calls.
 - node:test JUnit output has no file path, so those tests' assertions are "not analysed".
 
 ## Dashboard
