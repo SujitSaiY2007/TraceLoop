@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T17:03:54.307Z",
+  "generatedAt": "2026-12-10T17:04:29.575Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "cea42db6226fb6e5707040a91df05eb48d300268",
+    "sha": "aa4e083318ff1555af1a10fde4a081ac6eb80df5",
     "ref": "refs/pull/8/merge",
     "branch": "claude/project-thread-xbzh19",
     "pr": 8,
@@ -3916,5 +3916,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 115
+  "durationMs": 138
 }
