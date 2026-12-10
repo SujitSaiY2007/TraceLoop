@@ -1,0 +1,434 @@
+{
+  "schema": "traceloop/bench@1",
+  "generatedAt": "2026-12-10T16:47:12.890Z",
+  "metrics": [
+    {
+      "name": "Weak-test catch rate",
+      "measuredOn": "10 weak tests",
+      "target": "At least 8 of 10",
+      "hit": 9,
+      "of": 10,
+      "pass": true,
+      "value": "9 of 10"
+    },
+    {
+      "name": "False Weak on good tests",
+      "measuredOn": "10 good tests",
+      "target": "At most 1 of 10",
+      "hit": 0,
+      "of": 10,
+      "pass": true,
+      "value": "0 of 10",
+      "lowerIsBetter": true
+    },
+    {
+      "name": "Drift catch rate",
+      "measuredOn": "6 meaning changes",
+      "target": "6 of 6",
+      "hit": 6,
+      "of": 6,
+      "pass": true,
+      "value": "6 of 6"
+    },
+    {
+      "name": "Right stale-line pointer",
+      "measuredOn": "6 meaning changes",
+      "target": "At least 5 of 6",
+      "hit": 6,
+      "of": 6,
+      "pass": true,
+      "value": "6 of 6"
+    },
+    {
+      "name": "Harmless edits ignored",
+      "measuredOn": "3 controls",
+      "target": "3 of 3",
+      "hit": 3,
+      "of": 3,
+      "pass": true,
+      "value": "3 of 3"
+    },
+    {
+      "name": "Stale-code catch rate",
+      "measuredOn": "3 code changes",
+      "target": "At least 2 of 3",
+      "hit": 3,
+      "of": 3,
+      "pass": true,
+      "value": "3 of 3"
+    },
+    {
+      "name": "Fair gate false blocks",
+      "measuredOn": "3 unrelated PRs",
+      "target": "0 of 3",
+      "hit": 0,
+      "of": 3,
+      "pass": true,
+      "value": "0 of 3",
+      "lowerIsBetter": true
+    },
+    {
+      "name": "Link suggestion precision",
+      "measuredOn": "6 untagged tests",
+      "target": "At least 4 of 6 correct",
+      "hit": 6,
+      "of": 6,
+      "pass": true,
+      "value": "6 of 6"
+    },
+    {
+      "name": "AI citations that check out",
+      "measuredOn": "Every AI answer in the run",
+      "target": "Report the share",
+      "hit": 0,
+      "of": 0,
+      "pass": true,
+      "value": "AI not run (no key)"
+    },
+    {
+      "name": "Run time",
+      "measuredOn": "Trap repo",
+      "target": "TraceLoop under 30 s; mutation under 5 min",
+      "hit": 36,
+      "of": 9492,
+      "pass": true,
+      "value": "TraceLoop 0.04 s; mutation 9.5 s"
+    }
+  ],
+  "cases": [
+    {
+      "metric": "weak",
+      "id": "REQ-1.3 (checks-status-not-message)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-1.5 (wrong-boundary)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-1.6 (always-passes)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-2.5 (no-assertion)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-2.6 (mock-called-not-result)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-2.7 (copied-constant)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-3.4 (swallowed-error)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-3.5 (empty-snapshot)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-3.6 (wrong-function)",
+      "expected": "weak",
+      "got": "verified",
+      "ok": false
+    },
+    {
+      "metric": "weak",
+      "id": "REQ-3.7 (skipped-test)",
+      "expected": "weak",
+      "got": "weak",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-1.1",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-1.2",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-1.4",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-2.1",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-2.2",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-2.3",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-2.4",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-3.1",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-3.2",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "good",
+      "id": "REQ-3.3",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "drift",
+      "id": "D1 REQ-1.2 (number)",
+      "expected": "reverify, 5 → 3",
+      "got": "reverify, 5 → 3",
+      "ok": true
+    },
+    {
+      "metric": "stale-line",
+      "id": "D1 REQ-1.2",
+      "expected": "test/login.test.ts:28",
+      "got": "test/login.test.ts:28, test/login.test.ts:26",
+      "ok": true
+    },
+    {
+      "metric": "drift",
+      "id": "D2 REQ-1.4 (unit)",
+      "expected": "reverify, minutes → hours",
+      "got": "reverify, minute → hour",
+      "ok": true
+    },
+    {
+      "metric": "stale-line",
+      "id": "D2 REQ-1.4",
+      "expected": "test/login.test.ts:51",
+      "got": "test/login.test.ts:51, test/login.test.ts:53, test/login.test.ts:48",
+      "ok": true
+    },
+    {
+      "metric": "drift",
+      "id": "D3 REQ-3.3 (negation)",
+      "expected": "reverify, added \"not\"",
+      "got": "reverify, added \"not\"",
+      "ok": true
+    },
+    {
+      "metric": "stale-line",
+      "id": "D3 REQ-3.3",
+      "expected": "test/notes.test.ts:28",
+      "got": "test/notes.test.ts:28, test/notes.test.ts:29, test/notes.test.ts:30, test/notes.test.ts:31, test/notes.test.ts:32",
+      "ok": true
+    },
+    {
+      "metric": "drift",
+      "id": "D4 REQ-2.1 (modal)",
+      "expected": "reverify, shall → should",
+      "got": "reverify, shall → should",
+      "ok": true
+    },
+    {
+      "metric": "stale-line",
+      "id": "D4 REQ-2.1",
+      "expected": "test/cart.test.ts:13",
+      "got": "test/cart.test.ts:12, test/cart.test.ts:13, test/cart.test.ts:14",
+      "ok": true
+    },
+    {
+      "metric": "drift",
+      "id": "D5 REQ-2.4 (comparator)",
+      "expected": "reverify, more than → at least",
+      "got": "reverify, more than → at least",
+      "ok": true
+    },
+    {
+      "metric": "stale-line",
+      "id": "D5 REQ-2.4",
+      "expected": "test/cart.test.ts:33",
+      "got": "test/cart.test.ts:33, test/cart.test.ts:31",
+      "ok": true
+    },
+    {
+      "metric": "drift",
+      "id": "D6 REQ-2.3 (condition)",
+      "expected": "reverify, new condition",
+      "got": "reverify, new wording \"and the user is signed in\"",
+      "ok": true
+    },
+    {
+      "metric": "stale-line",
+      "id": "D6 REQ-2.3",
+      "expected": "test/cart.test.ts:28",
+      "got": "test/cart.test.ts:28",
+      "ok": true
+    },
+    {
+      "metric": "harmless",
+      "id": "H1 REQ-2.2 (spacing)",
+      "expected": "not reverify",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "harmless",
+      "id": "H2 REQ-3.1 (punctuation)",
+      "expected": "not reverify",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "harmless",
+      "id": "H3 REQ-2.3 (typo)",
+      "expected": "not reverify",
+      "got": "verified",
+      "ok": true
+    },
+    {
+      "metric": "stale-code",
+      "id": "C1 REQ-1.2",
+      "expected": "weak (stale evidence)",
+      "got": "weak (stale evidence)",
+      "ok": true
+    },
+    {
+      "metric": "stale-code",
+      "id": "C2 REQ-2.4",
+      "expected": "weak (stale evidence)",
+      "got": "weak (stale evidence)",
+      "ok": true
+    },
+    {
+      "metric": "stale-code",
+      "id": "C3 REQ-3.2",
+      "expected": "weak (stale evidence)",
+      "got": "weak (stale evidence)",
+      "ok": true
+    },
+    {
+      "metric": "fair-gate",
+      "id": "U1 (docs only)",
+      "expected": "check passes",
+      "got": "passes",
+      "ok": true
+    },
+    {
+      "metric": "fair-gate",
+      "id": "U2 (new helper that no test or promise uses yet)",
+      "expected": "check passes",
+      "got": "passes",
+      "ok": true
+    },
+    {
+      "metric": "fair-gate",
+      "id": "U3 (edits an untagged test only)",
+      "expected": "check passes",
+      "got": "passes",
+      "ok": true
+    },
+    {
+      "metric": "link",
+      "id": "the account unlocks once the lock period is over",
+      "expected": "REQ-1.4",
+      "got": "REQ-1.4 (30%)",
+      "ok": true
+    },
+    {
+      "metric": "link",
+      "id": "a 7 character password cannot be registered",
+      "expected": "REQ-1.5",
+      "got": "REQ-1.5 (43%)",
+      "ok": true
+    },
+    {
+      "metric": "link",
+      "id": "stock goes down again when the same item is added twice",
+      "expected": "REQ-2.1",
+      "got": "REQ-2.1 (76%)",
+      "ok": true
+    },
+    {
+      "metric": "link",
+      "id": "a large order ships free",
+      "expected": "REQ-2.4",
+      "got": "REQ-2.4 (91%)",
+      "ok": true
+    },
+    {
+      "metric": "link",
+      "id": "search ignores upper and lower case",
+      "expected": "REQ-3.2",
+      "got": "REQ-3.2 (84%)",
+      "ok": true
+    },
+    {
+      "metric": "link",
+      "id": "an 81 character title cannot be saved",
+      "expected": "REQ-3.1",
+      "got": "REQ-3.1 (45%)",
+      "ok": true
+    }
+  ],
+  "ai": {
+    "answers": 0,
+    "citations": 0,
+    "citationsOk": 0
+  }
+}

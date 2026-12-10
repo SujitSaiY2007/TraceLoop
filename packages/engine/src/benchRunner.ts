@@ -20,7 +20,7 @@ export interface BenchOptions {
   log?: (line: string) => void;
 }
 
-function findNodeModules(from: string): string {
+export function findNodeModules(from: string): string {
   let dir = resolve(from);
   for (;;) {
     if (existsSync(join(dir, 'node_modules', '.bin', 'vitest'))) return join(dir, 'node_modules');
@@ -30,7 +30,7 @@ function findNodeModules(from: string): string {
   }
 }
 
-function applyEdit(dir: string, edit: Edit) {
+export function applyEdit(dir: string, edit: Edit) {
   const path = join(dir, edit.file);
   const text = readFileSync(path, 'utf8');
   const count = text.split(edit.find).length - 1;

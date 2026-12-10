@@ -72,7 +72,7 @@ export function renderTable(report: Report): string {
     '',
     report.mutation.available
       ? `Mutation evidence: ${report.mutation.killed} of ${report.mutation.mutants} mutants caught (${report.mutation.score}%)`
-      : `No mutation evidence: ${report.mutation.reason}`,
+      : `${report.mutation.reason ?? 'No mutation evidence'}`.replace(/^no mutation evidence/, 'No mutation evidence'),
     `Check: ${report.gate.passed ? 'passed' : `failed (${report.gate.blocking.map((b) => b.id).join(', ')})`}`,
   ];
   for (const w of report.warnings) out.push(`Warning: ${w}`);
@@ -145,7 +145,7 @@ export function renderMarkdown(report: Report, options: MarkdownOptions = {}): s
   if (report.suggestions.length > 0) {
     out.push('<details><summary>Link suggestions (never applied automatically)</summary>', '');
     for (const sg of report.suggestions.slice(0, 10)) {
-      out.push(`- "${sg.test}" runs ${Math.round(sg.overlap * 100)}% the same code as **${sg.criterion}**. Add \`${sg.criterion}\` to its name if it proves that promise.`);
+      out.push(`- "${sg.test}" catches the same code changes as the tests of **${sg.criterion}** (${Math.round(sg.overlap * 100)}% overlap). Add \`${sg.criterion}\` to its name if it proves that promise.`);
     }
     out.push('', '</details>', '');
   }

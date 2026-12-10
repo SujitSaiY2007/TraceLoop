@@ -1,0 +1,58 @@
+name: dashboard
+# Builds the Promise Map dashboard from the traceloop-data branch after every CI
+# run on main, keeps the build as a downloadable artifact and, when GitHub Pages
+# is switched on (Settings > Pages > Source: GitHub Actions), publishes it.
+on:
+  workflow_run:
+    workflows: [ci, trap-demo]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Read the reports from the data branch
+        run: |
+          git fetch --depth=1 origin traceloop-data:traceloop-data || exit 0
+          git worktree add --detach "$RUNNER_TEMP/data" traceloop-data
+      - name: Build the dashboard
+        working-directory: packages/dashboard
+        run: |
+          rm -rf public/data
+          if [ -d "$RUNNER_TEMP/data" ]; then node scripts/collect-data.mjs --from "$RUNNER_TEMP/data" --out public/data; fi
+          npx vite build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: traceloop-dashboard
+          path: packages/dashboard/dist
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: packages/dashboard/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true       # Pages may be off (private repo on a free plan)
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

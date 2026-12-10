@@ -84,4 +84,64 @@ class TestLogin:
       ['test_REQ_1_skipped', 'skipped-in-source', 'TestLogin'],
     ]);
   });
+
+  // Cases found by external validation (bench/external/README.md).
+  test('REQ-3.1 reads tape assertions (t.equal, st.deepEqual, st["throws"]) as real', () => {
+    const js = `var test = require('tape');
+test('parses', function (t) {
+  t.deepEqual(parse(['-x']), { x: true });
+  t.end();
+});
+test('nested', function (t) {
+  t.test('inner', function (st) {
+    st['throws'](function () { parse(null); }, TypeError);
+    st.end();
+  });
+  t.end();
+});
+test('nothing', function (t) { parse([]); t.end(); });
+`;
+    const found = analyseJsFile(js, 'test/parse.js');
+    expect(found.map((t) => [t.title, t.check.problem])).toEqual([
+      ['parses', undefined],
+      ['nested', undefined],
+      ['nothing', 'no-assertions'],
+    ]);
+  });
+
+  test('REQ-3.1 reads Python tests with multi-line signatures, with-assertRaises and asserting helpers', () => {
+    const py = `import pytest
+
+def assert_close(a, b):
+    assert abs(a - b) < 1
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [(1, "1")],
+)
+def test_format(
+    value: int, expected: str
+) -> None:
+    assert fmt(value) == expected
+
+def test_helper():
+    assert_close(f(1), 2)
+
+class T(unittest.TestCase):
+    def test_raises(self):
+        with self.assertRaises(TypeError):
+            f(None)
+
+def test_benchmark(benchmark):
+    benchmark(f, 1)
+`;
+    const found = analysePyFile(py);
+    expect(found.map((t) => [t.title, t.check.problem])).toEqual([
+      ['test_format', undefined],
+      ['test_helper', undefined],
+      ['test_raises', undefined],
+      ['test_benchmark', 'no-assertions'],
+    ]);
+    expect(found[0]!.startLine).toBe(6);
+  });
 });

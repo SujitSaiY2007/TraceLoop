@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { renderBench, renderBenchMarkdown } from './bench.js';
 import { runBench } from './benchRunner.js';
+import { renderDemoSummary, runDemos } from './demoRunner.js';
 import { runCheck } from './check.js';
 import { anthropicAsk, explainReport, type AiCache } from './explain.js';
 import { diskReader, expandGlobs } from './files.js';
@@ -29,6 +30,7 @@ Options for check:
   --ai-model <id>         model for the AI explainer (default claude-opus-5-5)
 
   traceloop bench --trap examples/trap-repo [--no-mutation] [--json bench.json] [--markdown bench.md]
+  traceloop demo  --trap examples/trap-repo --out docs/demo [--no-mutation]
 `;
 
 function fail(message: string): never {
@@ -127,6 +129,20 @@ async function main(argv: string[]) {
     process.stdout.write(`${renderBench(result)}\n`);
     if (values.json) write(values.json, `${JSON.stringify(result, null, 2)}\n`);
     if (values.markdown) write(values.markdown, `${renderBenchMarkdown(result)}\n`);
+    return;
+  }
+  if (command === 'demo') {
+    const { values } = parseArgs({
+      args: rest,
+      options: { trap: { type: 'string', default: 'examples/trap-repo' }, out: { type: 'string', default: 'docs/demo' }, 'no-mutation': { type: 'boolean', default: false } },
+    });
+    const results = runDemos({ trapDir: values.trap!, mutation: !values['no-mutation'], log: (l) => process.stderr.write(`  ${l}\n`) });
+    for (const r of results) {
+      write(resolve(values.out!, r.spec.file.replace('.yml', '.md')), `${r.markdown}\n`);
+      write(resolve(values.out!, r.spec.file.replace('.yml', '.json')), `${JSON.stringify(r.report, null, 2)}\n`);
+    }
+    write(resolve(values.out!, 'README.md'), `${renderDemoSummary(results)}\n`);
+    if (results.some((r) => !r.matches)) process.exit(1);
     return;
   }
   fail(`unknown command "${command}". Run traceloop --help.`);

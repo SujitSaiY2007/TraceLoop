@@ -96,7 +96,9 @@ export function parseJunit(xml: string, source = 'junit.xml'): TestResult[] {
   if (suites.length === 0 && !doc.testsuites) {
     throw new JunitError(`${source}: no <testsuites> or <testsuite> element found`);
   }
-  for (const suite of suites) visitSuite(suite);
+  // Visiting the root also picks up <testcase> elements written straight under
+  // <testsuites>, as node:test's junit reporter does.
+  visitSuite(root);
   return results;
 }
 
