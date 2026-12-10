@@ -18,3 +18,11 @@ the answer is shown as unverified. AI never sets or clears a blocking status.
 - The gate behaves the same with or without an API key.
 - The benchmark reports every catch rate twice (with and without AI), so the value
   the AI adds is measured, not claimed.
+
+## Update (PR 7): how it is built
+
+- Model: `claude-opus-5-5` through the official `@anthropic-ai/sdk`, one request per promise, JSON schema output (`output_config.format`), effort `medium`. Server-side refusal fallback is on (`fallbacks: "default"`); a refusal or an error leaves the deterministic status alone.
+- Only promises the deterministic checks call Verified are sent, and on a PR only the touched ones; at most 20 new answers per run.
+- TraceLoop checks every citation: the line must be inside a linked test and be one of its real assertions. An answer with any bad citation is shown as "not used" and changes nothing.
+- Answers are cached by a hash of model, instructions and prompt in `<name>/ai-cache.json` on the data branch, so an unchanged promise and test are never asked twice.
+- Without `llm-api-key` the step is skipped quietly. The request shape is tested against a local fake server; a live run needs Michael's key in the `LLM_API_KEY` secret.

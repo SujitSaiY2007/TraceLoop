@@ -5,6 +5,7 @@
 //   <name>/prs/<number>.json       newest report for each PR
 //   <name>/index.json              one line per run, for the dashboard's history
 //   <name>/bench.json              latest benchmark, when one is given
+//   <name>/ai-cache.json           AI answers keyed by a hash of model + prompt (REQ-3.7)
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,6 +33,8 @@ export interface SaveOptions {
   report: Report;
   onDefaultBranch: boolean;
   bench?: unknown;
+  /** AI answers keyed by prompt hash; merged into <name>/ai-cache.json. */
+  aiCache?: Record<string, unknown>;
   log?: (line: string) => void;
 }
 
@@ -66,6 +69,11 @@ export function writeReportFiles(dir: string, options: Omit<SaveOptions, 'cwd' |
   if (options.onDefaultBranch) put('latest.json', report);
   if (report.run.pr !== undefined) put(`prs/${report.run.pr}.json`, report);
   if (options.bench !== undefined) put('bench.json', options.bench);
+  if (options.aiCache && Object.keys(options.aiCache).length > 0) {
+    const cachePath = join(root, 'ai-cache.json');
+    const old = existsSync(cachePath) ? (JSON.parse(readFileSync(cachePath, 'utf8')) as Record<string, unknown>) : {};
+    put('ai-cache.json', { ...old, ...options.aiCache });
+  }
 
   const indexPath = join(root, 'index.json');
   const history: HistoryEntry[] = existsSync(indexPath) ? (JSON.parse(readFileSync(indexPath, 'utf8')) as HistoryEntry[]) : [];

@@ -13,3 +13,5 @@ export * from './gate.js';
 export * from './bench.js';
 export * from './drift.js';
 export * from './mutation.js';
+export * from './explain.js';
+export * from './graph.js';

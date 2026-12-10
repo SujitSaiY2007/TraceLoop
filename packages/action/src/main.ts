@@ -5,8 +5,11 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import {
+  anthropicAsk,
   diskReader,
   expandGlobs,
+  explainReport,
+  type AiCache,
   parseUnifiedDiff,
   rebaseChanges,
   renderMarkdown,
@@ -84,14 +87,16 @@ async function run(): Promise<void> {
     }
   }
 
+  const reader = diskReader(projectDir);
+  const blockOnWeak = getBoolean('block-on-weak', false);
   const report = runCheck({
     requirements: { path: requirementsPath, text: readFileSync(join(projectDir, requirementsPath), 'utf8') },
     junit: junitFiles.map((path) => ({ path, text: readFileSync(join(projectDir, path), 'utf8') })),
-    readFile: diskReader(projectDir),
+    readFile: reader,
     ...(mutation ? { mutation } : {}),
     ...(baseRequirements ? { baseRequirements } : {}),
     changes,
-    blockOnWeak: getBoolean('block-on-weak', false),
+    blockOnWeak,
     run: {
       ...(event.repo ? { repo: event.repo } : {}),
       sha: head,
@@ -102,6 +107,29 @@ async function run(): Promise<void> {
       ...(event.baseSha ? { baseSha: event.baseSha } : {}),
     },
   });
+
+  // AI explainer (advice only). Skipped quietly without a key (REQ-3.7).
+  const apiKey = getInput('llm-api-key');
+  const aiCache: AiCache = {};
+  if (apiKey) {
+    const cached = readDataFile(workspace, dataBranch, `${name}/ai-cache.json`);
+    if (cached) {
+      try {
+        Object.assign(aiCache, JSON.parse(cached) as AiCache);
+      } catch {
+        info('ai-cache.json is not valid JSON; starting a new cache');
+      }
+    }
+  }
+  const before = new Set(Object.keys(aiCache));
+  await explainReport(report, {
+    ...(apiKey ? { ask: anthropicAsk(apiKey, getInput('llm-model') || undefined) } : {}),
+    ...(getInput('llm-model') ? { model: getInput('llm-model') } : {}),
+    readFile: reader,
+    cache: aiCache,
+    blockOnWeak,
+  });
+  const newAnswers = Object.fromEntries(Object.entries(aiCache).filter(([k]) => !before.has(k)));
 
   info(renderTable(report));
   const dashboardUrl = getInput('dashboard-url');
@@ -140,7 +168,7 @@ async function run(): Promise<void> {
           info(`No benchmark at ${benchPath}`);
         }
       }
-      saveReport({ cwd: workspace, dataBranch, name, report, onDefaultBranch: onDefault, ...(bench !== undefined ? { bench } : {}), log: info });
+      saveReport({ cwd: workspace, dataBranch, name, report, onDefaultBranch: onDefault, ...(bench !== undefined ? { bench } : {}), aiCache: newAnswers, log: info });
     } catch (err) {
       warning(`Could not save the report to ${dataBranch}: ${(err as Error).message}. Grant "contents: write" in the workflow.`);
     }

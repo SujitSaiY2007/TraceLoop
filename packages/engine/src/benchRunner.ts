@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseLabels, scoreBench, type BenchResult, type BenchRuns, type Edit } from './bench.js';
 import { runCheck } from './check.js';
+import { explainReport, type AskFn } from './explain.js';
 import { diskReader } from './files.js';
 import { parseUnifiedDiff, type Changes } from './gate.js';
 import type { Report } from './types.js';
@@ -14,6 +15,8 @@ import type { Report } from './types.js';
 export interface BenchOptions {
   trapDir: string;
   mutation: boolean;
+  /** When given, the AI explainer runs on the baseline (advice only). */
+  ask?: AskFn;
   log?: (line: string) => void;
 }
 
@@ -103,6 +106,10 @@ export async function runBench(options: BenchOptions): Promise<{ result: BenchRe
     const t0 = Date.now();
     const baseline = check(baseDir, baseJunit, baseMutation, baseRequirements);
     const traceloopMs = Date.now() - t0;
+    if (options.ask) {
+      log('baseline: asking the AI explainer (advice only)');
+      await explainReport(baseline, { ask: options.ask, readFile: diskReader(baseDir) });
+    }
 
     const runs: BenchRuns = { baseline, drift: {}, harmless: {}, staleCode: {}, unrelated: {}, traceloopMs };
     if (mutationMs !== undefined) runs.mutationMs = mutationMs;
