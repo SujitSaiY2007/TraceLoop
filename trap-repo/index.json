@@ -1,0 +1,20 @@
+[
+  {
+    "file": "reports/2026-12-10T16-19-48-880Z-332b499.json",
+    "generatedAt": "2026-12-10T16:19:48.880Z",
+    "kept": 14,
+    "total": 23,
+    "byStatus": {
+      "verified": 14,
+      "weak": 6,
+      "failing": 0,
+      "untested": 3,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "332b499cb379994a099dd76e04aa223cb500110a",
+    "branch": "claude/project-thread-xbzh19",
+    "pr": 4,
+    "event": "pull_request"
+  }
+]
