@@ -10,7 +10,7 @@ const doc = parseRequirements(`## REQ-4 Drift
 const t = (name: string, classname = 'test/x.test.ts'): TestResult => ({ key: `${classname}::${name}`, name, classname, outcome: 'passed', source: 'junit.xml' });
 
 describe('matcher', () => {
-  test('REQ-1.4 links a test whose name or class name holds REQ-4.1 or REQ_4_1', () => {
+  test('REQ-1.4 links a test by the ID in its name or class name, dotted or underscored', () => {
     const tests = [
       t('REQ-4.1 dotted form'),
       t('test_REQ_4_1_underscore_form', 'tests.test_drift'),
