@@ -1,23 +1,23 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T18:05:42.517Z",
+  "generatedAt": "2026-12-10T18:19:49.571Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "3875798675cef4dbbe0e40949519bdf32cf0033e",
+    "sha": "33bd66b181010b863d38417804a6fc9aeed5dd8d",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "workflow_dispatch"
   },
   "summary": {
     "total": 23,
-    "kept": 11,
+    "kept": 9,
     "byStatus": {
-      "verified": 11,
-      "weak": 9,
+      "verified": 9,
+      "weak": 11,
       "failing": 0,
       "untested": 3,
       "reverify": 0
@@ -41,6 +41,10 @@
         "status": "weak"
       },
       {
+        "id": "REQ-2.4",
+        "status": "weak"
+      },
+      {
         "id": "REQ-2.5",
         "status": "weak"
       },
@@ -58,6 +62,10 @@
       },
       {
         "id": "REQ-3.5",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-3.6",
         "status": "weak"
       },
       {
@@ -89,12 +97,11 @@
   },
   "ai": {
     "enabled": true,
-    "model": "gemini-3.8-flash",
-    "answers": 0,
+    "model": "gemini-3.5-flash-lite",
+    "answers": 11,
     "fromCache": 0,
-    "citations": 0,
-    "citationsOk": 0,
-    "reason": "AI calls failed for 2 promise(s): REQ-1.1: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "citations": 25,
+    "citationsOk": 24
   },
   "requirements": [
     {
@@ -244,6 +251,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 16 of the 35 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "when a user signs in with the right password",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 22
+                  }
+                ],
+                "note": "Line 22 invokes signIn with the correct credentials and checks the resulting object contains the token."
+              },
+              {
+                "clause": "the system shall return a session token",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 22
+                  }
+                ],
+                "note": "Line 22 asserts that the return value includes the session token."
+              }
+            ],
+            "summary": "The test proves the promise by checking that signing in with the right password returns a session token.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -361,6 +403,49 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 29 of the 46 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user fails to sign in 5 times in a row",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 29
+                  },
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 30
+                  },
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 32
+                  }
+                ],
+                "note": "The test performs 5 failed sign-in attempts sequentially."
+              },
+              {
+                "clause": "THE SYSTEM SHALL lock the account",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 33
+                  }
+                ],
+                "note": "The test checks that the account is locked after the fifth attempt."
+              }
+            ],
+            "summary": "The test successfully proves the promise by checking that the account is locked after 5 failed sign-in attempts.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -591,6 +676,47 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 23 of the 43 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "AI answer not used: its citations did not check out (test/login.test.ts:50 is not an assertion)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "When an account is locked",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 50
+                  }
+                ],
+                "note": "Triggered by failing sign-ins."
+              },
+              {
+                "clause": "keep it locked for 15 minutes",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 52
+                  },
+                  {
+                    "file": "test/login.test.ts",
+                    "line": 54
+                  }
+                ],
+                "note": "Checked at 14 minutes (still locked) and 15 minutes (unlocked)."
+              }
+            ],
+            "summary": "The test thoroughly checks that a locked account stays locked for 15 minutes and unlocks afterwards.",
+            "citationsOk": false,
+            "citationProblems": [
+              "test/login.test.ts:50 is not an assertion"
+            ]
+          }
         }
       ],
       "touched": false,
@@ -881,6 +1007,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 18 of the 20 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user adds an item to the cart",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 12
+                  }
+                ],
+                "note": "Line 12 tests adding an item to the cart."
+              },
+              {
+                "clause": "THE SYSTEM SHALL reduce the stock by the quantity added",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 13
+                  }
+                ],
+                "note": "Line 13 verifies that the available stock is reduced by the quantity added."
+              }
+            ],
+            "summary": "The test successfully proves the promise by checking that adding an item to the cart reduces its stock by the correct quantity.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -965,6 +1126,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 16 of the 21 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user adds more of an item than is in stock",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 19
+                  }
+                ],
+                "note": "Line 19 attempts to add an amount exceeding stock."
+              },
+              {
+                "clause": "THE SYSTEM SHALL refuse with the message \"Not enough stock\"",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 19
+                  }
+                ],
+                "note": "Line 19 asserts the exact refusal object and message."
+              }
+            ],
+            "summary": "The test successfully proves all clauses of the promise regarding adding more items than available in stock.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -1054,6 +1250,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 14 of the 22 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN the cart is shown",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 28
+                  }
+                ],
+                "note": "Line 28 calls cart.total() which calculates and shows the cart total."
+              },
+              {
+                "clause": "THE SYSTEM SHALL show a total equal to the sum of price times quantity",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 28
+                  }
+                ],
+                "note": "Line 28 asserts that the total equals the sum of price times quantity for the added items."
+              }
+            ],
+            "summary": "The test thoroughly checks that the cart total equals the sum of price times quantity for multiple items.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -1091,9 +1322,9 @@
           "value": "item"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "\"WHEN a cart holds more than 10 items\" is only partly checked: Line 34 checks exactly 10 items (not more than 10), while line 36 checks 11 items."
       ],
       "tests": [
         {
@@ -1162,6 +1393,46 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 17 of the 26 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "message": "\"WHEN a cart holds more than 10 items\" is only partly checked: Line 34 checks exactly 10 items (not more than 10), while line 36 checks 11 items.",
+          "at": "test/cart.test.ts:34",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a cart holds more than 10 items",
+                "checked": "partly",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 34
+                  },
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 36
+                  }
+                ],
+                "note": "Line 34 checks exactly 10 items (not more than 10), while line 36 checks 11 items."
+              },
+              {
+                "clause": "THE SYSTEM SHALL charge no shipping",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/cart.test.ts",
+                    "line": 36
+                  }
+                ],
+                "note": "Line 36 asserts that the shipping cost is 0 when the cart holds more than 10 items."
+              }
+            ],
+            "summary": "The test partially proves the promise by checking carts with 10 and 11 items, though it also checks the shipping cost when at the limit rather than exclusively above it.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -1551,6 +1822,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 5 of the 18 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user creates a note with a title longer than 80 characters",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 11
+                  }
+                ],
+                "note": "Line 11 checks creating a note with 81 characters throws an error."
+              },
+              {
+                "clause": "THE SYSTEM SHALL reject the note",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 11
+                  }
+                ],
+                "note": "Line 11 expects the creation to throw an error, rejecting the note."
+              }
+            ],
+            "summary": "The test partially proves the promise because it checks rejection for 81 characters but also tests 80 characters which is not part of the rejection promise.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -1626,6 +1932,52 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 5 of the 21 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (3 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user searches",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 20
+                  }
+                ],
+                "note": "Line 20 calls book.search('Lab') to perform the search."
+              },
+              {
+                "clause": "THE SYSTEM SHALL return every note whose title contains the query",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 20
+                  }
+                ],
+                "note": "Line 20 asserts that the correct notes containing the query are returned."
+              },
+              {
+                "clause": "ignoring case",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 20
+                  }
+                ],
+                "note": "Line 20 uses a query 'Lab' with a capital L to match both lowercase 'lab' and uppercase 'LAB' in titles."
+              }
+            ],
+            "summary": "The test successfully checks all clauses of the promise by searching with mixed case and asserting that all matching notes are returned.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -1712,6 +2064,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 14 of the 30 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user searches",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 28
+                  }
+                ],
+                "note": "Line 28 executes search and asserts the result contains the archived note."
+              },
+              {
+                "clause": "THE SYSTEM SHALL include archived notes in the results",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "test/notes.test.ts",
+                    "line": 28
+                  }
+                ],
+                "note": "Line 28 directly checks that the search results contain the archived note ID."
+              }
+            ],
+            "summary": "The test partially proves the promise by checking that archived notes appear in search results, while also asserting unrelated properties.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -1890,9 +2277,9 @@
           "value": "when"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "\"WHEN a user pins a note\" is not checked: The test does not pin any note or test the pinning action."
       ],
       "tests": [
         {
@@ -1931,6 +2318,31 @@
           "severity": "info",
           "deterministic": true,
           "message": "its tests caught 5 of the 5 mutants they ran"
+        },
+        {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "message": "\"WHEN a user pins a note\" is not checked: The test does not pin any note or test the pinning action.",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user pins a note",
+                "checked": "no",
+                "citations": [],
+                "note": "The test does not pin any note or test the pinning action."
+              },
+              {
+                "clause": "THE SYSTEM SHALL list it before every unpinned note",
+                "checked": "no",
+                "citations": [],
+                "note": "The test only asserts sorting by date (createdAt) and does not check if pinned notes appear before unpinned notes."
+              }
+            ],
+            "summary": "The test does not prove the promise because it only tests sorting by date rather than pin status.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -2657,7 +3069,7 @@
         "id": "crit:REQ-2.4",
         "type": "criterion",
         "label": "REQ-2.4",
-        "status": "verified",
+        "status": "weak",
         "data": {
           "text": "WHEN a cart holds more than 10 items, THE SYSTEM SHALL charge no shipping."
         }
@@ -2729,6 +3141,17 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-2.4:2",
+        "type": "evidence",
+        "label": "\"WHEN a cart holds more than 10 items\" is only partly checked: Line 34 checks exactly 10 items (not more than 10), while line 36 checks 11 items.",
+        "data": {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "at": "test/cart.test.ts:34"
         }
       },
       {
@@ -3362,7 +3785,7 @@
         "id": "crit:REQ-3.6",
         "type": "criterion",
         "label": "REQ-3.6",
-        "status": "verified",
+        "status": "weak",
         "data": {
           "text": "WHEN a user pins a note, THE SYSTEM SHALL list it before every unpinned note."
         }
@@ -3405,6 +3828,16 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-3.6:2",
+        "type": "evidence",
+        "label": "\"WHEN a user pins a note\" is not checked: The test does not pin any note or test the pinning action.",
+        "data": {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false
         }
       },
       {
@@ -3749,6 +4182,11 @@
         "type": "evidence"
       },
       {
+        "from": "crit:REQ-2.4",
+        "to": "ev:REQ-2.4:2",
+        "type": "evidence"
+      },
+      {
         "from": "req:REQ-2",
         "to": "crit:REQ-2.5",
         "type": "has"
@@ -4004,6 +4442,11 @@
         "type": "evidence"
       },
       {
+        "from": "crit:REQ-3.6",
+        "to": "ev:REQ-3.6:2",
+        "type": "evidence"
+      },
+      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.7",
         "type": "has"
@@ -4106,9 +4549,6 @@
     }
   ],
   "unlinkedTests": 6,
-  "warnings": [
-    "AI calls failed for 2 promise(s): REQ-1.1: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "AI explainer stopped: the model is rate-limited or overloaded; the rest wait for the next run"
-  ],
-  "durationMs": 43
+  "warnings": [],
+  "durationMs": 67
 }
