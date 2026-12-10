@@ -160,8 +160,9 @@ export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL 
           body,
           signal: AbortSignal.timeout(timeoutMs),
         });
-        if (res.status === 429 && attempt === 1) {
-          await sleep(30_000);
+        // 429 = rate limit, 500/503 = model overloaded ("high demand"): wait and try once more.
+        if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt === 1) {
+          await sleep(res.status === 429 ? 30_000 : 15_000);
           continue;
         }
         const data = (await res.json()) as {
@@ -321,9 +322,9 @@ export async function explainReport(report: Report, options: ExplainOptions): Pr
       const t0 = clock();
       const result = await options.ask(prompt);
       log(`AI ${c.id}: ${'answer' in result ? 'answered' : 'refused' in result ? `no answer (${result.refused})` : `error (${result.error})`} in ${((clock() - t0) / 1000).toFixed(1)} s`);
-      if ('error' in result && /429|rate limit|quota/i.test(result.error)) {
+      if ('error' in result && /429|503|rate limit|quota|high demand|overloaded/i.test(result.error)) {
         rateLimited++;
-        if (rateLimited >= 2) stopped = 'AI explainer stopped: the model is rate-limited (free-tier quota); the rest wait for the next run';
+        if (rateLimited >= 2) stopped = 'AI explainer stopped: the model is rate-limited or overloaded; the rest wait for the next run';
       }
       if ('refused' in result) {
         c.evidence.push({ kind: 'ai', severity: 'info', deterministic: false, message: `AI gave no answer: ${result.refused}` });

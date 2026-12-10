@@ -261,4 +261,28 @@ describe('AI explainer request', () => {
     expect(r.warnings.join(' ')).toContain('rate-limited');
     expect(r.criteria.every((c) => c.status === 'verified')).toBe(true);
   });
+
+  test('REQ-3.5 Gemini "high demand" (503) is retried once after 15 s', async () => {
+    const { createServer } = await import('node:http');
+    let n = 0;
+    const server = createServer((_req, res) => {
+      res.setHeader('content-type', 'application/json');
+      if (n++ === 0) {
+        res.statusCode = 503;
+        res.end(JSON.stringify({ error: { message: 'This model is currently experiencing high demand.' } }));
+        return;
+      }
+      res.end(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(ANSWERS['REQ-1.1']) }] } }] }));
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const port = (server.address() as { port: number }).port;
+    try {
+      const { geminiAsk } = await import('../src/index.js');
+      const waits: number[] = [];
+      expect(await geminiAsk('k', undefined, `http://127.0.0.1:${port}`, async (ms) => { waits.push(ms); })('Promise REQ-1.1: x')).toEqual({ answer: ANSWERS['REQ-1.1'] });
+      expect(waits).toEqual([15_000]);
+    } finally {
+      server.close();
+    }
+  });
 });
