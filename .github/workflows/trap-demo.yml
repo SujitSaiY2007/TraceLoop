@@ -1,0 +1,49 @@
+name: trap-demo
+# Runs TraceLoop on the trap repo whenever a PR changes it. The 4 scripted demo
+# PRs (examples/trap-repo/prs) keep ordinary CI green; this job is where
+# TraceLoop is not.
+on:
+  pull_request:
+    paths: ['examples/trap-repo/**']
+  push:
+    branches: [main]
+    paths: ['examples/trap-repo/**']
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: trap-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ordinary-ci:
+    name: Ordinary CI (trap repo tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test -w trap-repo
+
+  traceloop:
+    name: TraceLoop (trap repo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run test:junit -w trap-repo
+        continue-on-error: true
+      - uses: ./
+        with:
+          working-directory: examples/trap-repo
+          name: trap-repo
+          title: TraceLoop · trap repo
+          requirements: requirements.md
+          junit: reports/junit.xml
+          block-on-weak: 'true'

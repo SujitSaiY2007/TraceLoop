@@ -3,6 +3,7 @@
 
 import { analyseJsFile, analysePyFile, findTest, languageOf, type LocatedTest } from './assertions.js';
 import type { FileReader } from './files.js';
+import { decideGate, touchReasons, type Changes } from './gate.js';
 import { matchTests } from './match.js';
 import { moduleCandidates, parseJunit } from './parseJunit.js';
 import { parseRequirements } from './parseRequirements.js';
@@ -28,6 +29,14 @@ export interface CheckOptions {
   readFile: FileReader;
   run?: RunInfo;
   now?: Date;
+  /** requirements.md on the base branch (or in the last report), for drift and the gate. */
+  baseRequirements?: { path: string; text: string };
+  /** Lines changed by the PR, relative to the project root. */
+  changes?: Changes;
+  /** Stryker's mutation.json (JS and TS only). */
+  mutation?: { path: string; text: string };
+  /** Block the merge on deterministic Weak for touched promises (default: false). */
+  blockOnWeak?: boolean;
 }
 
 export interface LocatedResult {
@@ -168,6 +177,24 @@ export function runCheck(options: CheckOptions): Report {
     };
   });
 
+  if (options.changes) {
+    let baseWording: Map<string, string> | undefined;
+    if (options.baseRequirements) {
+      try {
+        const base = parseRequirements(options.baseRequirements.text, options.baseRequirements.path);
+        baseWording = new Map(base.criteria.map((c) => [c.id, c.text]));
+      } catch (err) {
+        warnings.push(`base requirements could not be read: ${(err as Error).message}`);
+      }
+    }
+    const ctx = { changes: options.changes, requirementsPath: options.requirements.path, ...(baseWording ? { baseWording } : {}) };
+    for (const c of criteria) {
+      c.touchReasons = touchReasons(c, ctx);
+      c.touched = c.touchReasons.length > 0;
+    }
+  }
+  const gate = decideGate(criteria, options.blockOnWeak ?? false);
+
   const byStatus = emptyCounts();
   for (const c of criteria) byStatus[c.status]++;
 
@@ -176,8 +203,8 @@ export function runCheck(options: CheckOptions): Report {
     generatedAt: (options.now ?? new Date()).toISOString(),
     tool: { name: 'traceloop', version: VERSION },
     run: options.run ?? {},
-    summary: { total: criteria.length, kept: byStatus.verified, byStatus, touched: 0 },
-    gate: { passed: true, blocking: [], notBlocking: [], blockOnWeak: false },
+    summary: { total: criteria.length, kept: byStatus.verified, byStatus, touched: criteria.filter((c) => c.touched).length },
+    gate,
     mutation: { available: false, reason: 'no mutation report given' },
     ai: { enabled: false, reason: 'not configured', answers: 0, fromCache: 0, citations: 0, citationsOk: 0 },
     requirements: doc.requirements.map((r) => ({ id: r.id, title: r.title, ...(r.why ? { why: r.why } : {}), criteria: r.criteria.map((c) => c.id) })),

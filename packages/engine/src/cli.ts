@@ -5,6 +5,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { renderBench, renderBenchMarkdown } from './bench.js';
+import { runBench } from './benchRunner.js';
 import { runCheck } from './check.js';
 import { diskReader, expandGlobs } from './files.js';
 import { renderMarkdown, renderTable } from './render.js';
@@ -19,6 +21,8 @@ Options for check:
   --json <file>           write report.json
   --markdown <file>       write the PR comment as Markdown
   --fail-on-gate          exit 1 when the merge check fails
+
+  traceloop bench --trap examples/trap-repo [--no-mutation] [--json bench.json] [--markdown bench.md]
 `;
 
 function fail(message: string): never {
@@ -72,6 +76,26 @@ async function main(argv: string[]) {
     if (values.json) write(values.json, `${JSON.stringify(report, null, 2)}\n`);
     if (values.markdown) write(values.markdown, `${renderMarkdown(report)}\n`);
     if (values['fail-on-gate'] && !report.gate.passed) process.exit(1);
+    return;
+  }
+  if (command === 'bench') {
+    const { values } = parseArgs({
+      args: rest,
+      options: {
+        trap: { type: 'string', default: 'examples/trap-repo' },
+        'no-mutation': { type: 'boolean', default: false },
+        json: { type: 'string' },
+        markdown: { type: 'string' },
+      },
+    });
+    const { result } = await runBench({
+      trapDir: values.trap!,
+      mutation: !values['no-mutation'],
+      log: (line) => process.stderr.write(`  ${line}\n`),
+    });
+    process.stdout.write(`${renderBench(result)}\n`);
+    if (values.json) write(values.json, `${JSON.stringify(result, null, 2)}\n`);
+    if (values.markdown) write(values.markdown, `${renderBenchMarkdown(result)}\n`);
     return;
   }
   fail(`unknown command "${command}". Run traceloop --help.`);
