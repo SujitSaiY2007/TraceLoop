@@ -103,14 +103,27 @@ function readExpectChain(call: ts.CallExpression): ExpectChain | undefined {
 
 const BARE_ASSERT_FNS = new Set(['assert', 'strictEqual', 'deepStrictEqual', 'deepEqual', 'notStrictEqual', 'notDeepStrictEqual', 'throws', 'rejects', 'doesNotThrow']);
 const AVA_ASSERTIONS = new Set(['is', 'not', 'deepEqual', 'notDeepEqual', 'truthy', 'falsy', 'true', 'false', 'throws', 'throwsAsync', 'regex', 'like', 'assert']);
+// tape and node-tap, found by external validation on minimist and qs (bench/external).
+const TAPE_ASSERTIONS = new Set([
+  'equal', 'equals', 'isEqual', 'strictEqual', 'strictEquals', 'deepEqual', 'deepEquals', 'isEquivalent', 'same', 'deepLooseEqual', 'looseEqual',
+  'notEqual', 'notEquals', 'notDeepEqual', 'notSame', 'notStrictEqual', 'ok', 'notOk', 'error', 'ifError', 'ifErr', 'throws', 'doesNotThrow',
+  'match', 'doesNotMatch', 'rejects', 'doesNotReject', 'has', 'notHas', 'type',
+]);
+const TEST_CONTEXT_NAMES = new Set(['t', 'st', 'tt', 't2', 'tap']);
 
-/** node:assert (assert(x), assert.equal, strictEqual) and ava (t.is). */
+/** node:assert (assert(x), assert.equal, strictEqual), ava (t.is) and tape / node-tap (t.equal, st.deepEqual). */
 function isAssertModuleCall(call: ts.CallExpression): boolean {
   const e = call.expression;
   if (ts.isIdentifier(e)) return BARE_ASSERT_FNS.has(e.text);
   if (ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression)) {
     if (e.expression.text === 'assert') return true;
-    if (e.expression.text === 't') return AVA_ASSERTIONS.has(e.name.text);
+    if (TEST_CONTEXT_NAMES.has(e.expression.text)) return AVA_ASSERTIONS.has(e.name.text) || TAPE_ASSERTIONS.has(e.name.text);
+  }
+  // st['throws'](...), as qs writes it.
+  if (ts.isElementAccessExpression(e) && ts.isIdentifier(e.expression) && ts.isStringLiteral(e.argumentExpression)) {
+    const method = e.argumentExpression.text;
+    if (TEST_CONTEXT_NAMES.has(e.expression.text)) return AVA_ASSERTIONS.has(method) || TAPE_ASSERTIONS.has(method);
+    if (e.expression.text === 'assert') return true;
   }
   return false;
 }
@@ -305,9 +318,30 @@ export function analyseJsFile(source: string, file: string): LocatedTest[] {
   return out;
 }
 
+/** Non-test functions in the file whose bodies assert, such as assert_equal_datetime(). */
+function assertingPyHelpers(lines: string[]): Set<string> {
+  const out = new Set<string>();
+  for (let i = 0; i < lines.length; i++) {
+    const def = /^(\s*)(?:async\s+)?def\s+(\w+)\s*\(/.exec(lines[i]!);
+    if (!def || def[2]!.startsWith('test')) continue;
+    const indent = def[1]!.length;
+    for (let j = i + 1; j < lines.length; j++) {
+      const l = lines[j]!;
+      if (l.trim() === '') continue;
+      if (/^(\s*)/.exec(l)![1]!.length <= indent && !/^\s*[)\]]/.test(l)) break;
+      if (/^\s*assert\s|^\s*(?:with\s+)?(?:self\.assert\w+|pytest\.raises)/.test(l)) {
+        out.add(def[2]!);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
 /** Every test function in a Python file (pytest or unittest style). */
 export function analysePyFile(source: string): (LocatedTest & { className?: string })[] {
   const lines = source.split(/\r?\n/);
+  const pyHelpers = assertingPyHelpers(lines);
   const out: (LocatedTest & { className?: string })[] = [];
   let className: string | undefined;
   let classIndent = -1;
@@ -325,12 +359,32 @@ export function analysePyFile(source: string): (LocatedTest & { className?: stri
     if (className && indent <= classIndent) className = undefined;
     let start = i;
     let skipped = false;
-    for (let j = i - 1; j >= 0 && /^\s*@/.test(lines[j]!); j--) {
-      start = j;
-      if (/@(pytest\.mark\.skip|unittest\.skip|pytest\.mark\.xfail)/.test(lines[j]!)) skipped = true;
+    // Decorators, including ones whose arguments run over several lines.
+    for (let j = i - 1; j >= 0; j--) {
+      const l = lines[j]!;
+      if (l.trim() === '') break;
+      const lead = /^(\s*)/.exec(l)![1]!.length;
+      if (lead === indent && l.trim().startsWith('@')) {
+        start = j;
+        if (/@(pytest\.mark\.skip|unittest\.skip|pytest\.mark\.xfail)/.test(l)) skipped = true;
+        continue;
+      }
+      if (lead > indent || /^\s*[)\]}]/.test(l)) continue;
+      break;
     }
-    let end = i;
-    for (let j = i + 1; j < lines.length; j++) {
+    // The signature may run over several lines: the body starts after the line that closes it.
+    let sigEnd = i;
+    let depth = 0;
+    for (let j = i; j < lines.length; j++) {
+      for (const ch of lines[j]!.replace(/#.*$/, '')) {
+        if (ch === '(' || ch === '[' || ch === '{') depth++;
+        else if (ch === ')' || ch === ']' || ch === '}') depth--;
+      }
+      sigEnd = j;
+      if (depth <= 0 && /:\s*(#.*)?$/.test(lines[j]!)) break;
+    }
+    let end = sigEnd;
+    for (let j = sigEnd + 1; j < lines.length; j++) {
       const l = lines[j]!;
       if (l.trim() === '' || l.trim().startsWith('#')) continue;
       if (/^(\s*)/.exec(l)![1]!.length <= indent) break;
@@ -339,11 +393,15 @@ export function analysePyFile(source: string): (LocatedTest & { className?: stri
     const assertions: AssertionInfo[] = [];
     let real = 0;
     const calls = new Set<string>();
-    for (let j = i + 1; j <= end; j++) {
+    for (let j = sigEnd + 1; j <= end; j++) {
       const l = lines[j]!.trim();
       for (const m of l.matchAll(/(?:\.|\b)(\w+)\s*\(/g)) calls.add(m[1]!);
       const a = /^assert\s+(.+?)(?:,\s*['"].*)?$/.exec(l);
-      const method = /^self\.(assert\w+|fail\w*)\s*\(/.exec(l) ?? /^(?:with\s+)?pytest\.(raises|warns|approx)\b/.exec(l);
+      const helper = /^(?:\w+\s*=\s*)?(\w+)\s*\(/.exec(l);
+      const method =
+        /^(?:with\s+)?self\.(assert\w+|fail\w*)\s*\(/.exec(l) ??
+        /^(?:with\s+)?pytest\.(raises|warns|approx)\b/.exec(l) ??
+        (helper && pyHelpers.has(helper[1]!) ? helper : null);
       if (a) {
         const expr = a[1]!.trim();
         const info: AssertionInfo = { line: j + 1, text: l.slice(0, 160) };
