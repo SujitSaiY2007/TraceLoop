@@ -145,7 +145,7 @@ export function renderMarkdown(report: Report, options: MarkdownOptions = {}): s
   if (report.suggestions.length > 0) {
     out.push('<details><summary>Link suggestions (never applied automatically)</summary>', '');
     for (const sg of report.suggestions.slice(0, 10)) {
-      out.push(`- "${sg.test}" runs ${Math.round(sg.overlap * 100)}% the same code as **${sg.criterion}**. Add \`${sg.criterion}\` to its name if it proves that promise.`);
+      out.push(`- "${sg.test}" catches the same code changes as the tests of **${sg.criterion}** (${Math.round(sg.overlap * 100)}% overlap). Add \`${sg.criterion}\` to its name if it proves that promise.`);
     }
     out.push('', '</details>', '');
   }
