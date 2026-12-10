@@ -20,3 +20,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:junit
+      - name: Trap repo tests (ordinary CI stays green on purpose)
+        run: npm test -w trap-repo

@@ -1,0 +1,20 @@
+# Demo 4: an unrelated module is edited while old promises elsewhere are untested.
+title: "Show a word count on notes"
+story: >
+  A new helper and its test. The sharing promises (REQ-4) still have no tests,
+  but this PR does not touch them, so the fair gate lets it through and lists
+  the old debt without blocking.
+edits:
+  - file: src/notes.ts
+    find: "export function exportMarkdown("
+    replace: "export function wordCount(note: Note): number {\n  return note.body.split(/\\s+/).filter(Boolean).length;\n}\n\nexport function exportMarkdown("
+  - file: test/notes.test.ts
+    find: "import { NoteBook, exportMarkdown, sortByDate, type Note } from '../src/notes.js';"
+    replace: "import { NoteBook, exportMarkdown, sortByDate, wordCount, type Note } from '../src/notes.js';"
+  - file: test/notes.test.ts
+    find: "// Untagged tests: no criterion ID."
+    replace: "test('word count ignores extra spaces', () => {\n  const book = setup();\n  expect(wordCount(book.create('Plan', '  read   chapter 3 '))).toBe(3);\n});\n\n// Untagged tests: no criterion ID."
+ordinaryCi: green
+expect:
+  check: passed
+  notBlocking: [REQ-4.1, REQ-4.2, REQ-4.3]
