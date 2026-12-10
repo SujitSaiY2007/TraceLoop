@@ -22,3 +22,7 @@ jobs:
       - run: npm run test:junit
       - name: Trap repo tests (ordinary CI stays green on purpose)
         run: npm test -w trap-repo
+      - name: TraceLoop on itself (command line, until the Action lands)
+        run: |
+          npm run build -w @traceloop/engine
+          node packages/engine/dist/cli.js check --requirements requirements.md --junit reports/junit/engine.xml
