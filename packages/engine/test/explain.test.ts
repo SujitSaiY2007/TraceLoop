@@ -244,4 +244,21 @@ describe('AI explainer request', () => {
     expect(makeAsk('gemini', 'k')).toMatchObject({ model: 'gemini-3.8-flash', minIntervalMs: 7000 });
     expect(makeAsk('anthropic', 'k')).toMatchObject({ model: 'claude-opus-5-5', minIntervalMs: 0 });
   });
+
+  test('REQ-3.7 the AI step stops early on a time budget or repeated rate limits, and logs each call', async () => {
+    let now = 0;
+    const lines: string[] = [];
+    const slow: AskFn = async (prompt) => { now += 300_000; return fakeAsk([])(prompt); };
+    const timed = await explainReport(baseReport(), { ask: slow, readFile, clock: () => now, log: (l) => lines.push(l) });
+    expect(timed.ai.answers).toBe(1);
+    expect(timed.warnings.join(' ')).toContain('stopped after 240 s');
+    expect(lines[0]).toMatch(/^AI REQ-1\.1: answered in 300\.0 s$/);
+
+    const calls: string[] = [];
+    const limited: AskFn = async (prompt) => { calls.push(prompt); return { error: 'rate limit (429) after a retry' }; };
+    const r = await explainReport(baseReport(), { ask: limited, readFile });
+    expect(calls).toHaveLength(2);
+    expect(r.warnings.join(' ')).toContain('rate-limited');
+    expect(r.criteria.every((c) => c.status === 'verified')).toBe(true);
+  });
 });

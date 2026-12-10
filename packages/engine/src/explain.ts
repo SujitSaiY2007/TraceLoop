@@ -62,6 +62,11 @@ export interface ExplainOptions {
   /** Wait at least this long between new model calls, to stay inside free-tier rate limits. */
   minIntervalMs?: number;
   sleep?: (ms: number) => Promise<void>;
+  /** Stop starting new calls after this long (default 4 minutes), so the AI step can never hold up CI. */
+  budgetMs?: number;
+  /** Clock for the budget (tests). */
+  clock?: () => number;
+  log?: (line: string) => void;
 }
 
 export interface CitationCheck {
@@ -140,7 +145,7 @@ export function anthropicAsk(apiKey: string, model = DEFAULT_MODEL, baseURL?: st
  * Gemini through its REST API (free tier in Google AI Studio). JSON schema
  * output via generationConfig. One retry after a 429 (rate limit).
  */
-export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL = 'https://generativelanguage.googleapis.com', sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))): AskFn {
+export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL = 'https://generativelanguage.googleapis.com', sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)), timeoutMs = 90_000): AskFn {
   return async (prompt) => {
     const body = JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
@@ -153,6 +158,7 @@ export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL 
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
           body,
+          signal: AbortSignal.timeout(timeoutMs),
         });
         if (res.status === 429 && attempt === 1) {
           await sleep(30_000);
@@ -172,10 +178,11 @@ export function geminiAsk(apiKey: string, model = DEFAULT_GEMINI_MODEL, baseURL 
         const text = (cand.content?.parts ?? []).map((p) => p.text ?? '').join('');
         return { answer: parseAnswer(text) };
       } catch (err) {
-        return { error: (err as Error).message };
+        const e = err as Error;
+        return { error: e.name === 'TimeoutError' ? `Gemini did not answer within ${timeoutMs / 1000} s` : e.message };
       }
     }
-    return { error: 'Gemini rate limit (429) after a retry' };
+    return { error: 'rate limit (429) after a retry' };
   };
 }
 
@@ -287,6 +294,12 @@ export async function explainReport(report: Report, options: ExplainOptions): Pr
   const ai = { enabled: true, model, answers: 0, fromCache: 0, citations: 0, citationsOk: 0 } as Report['ai'];
   const errors: string[] = [];
   let sent = 0;
+  const clock = options.clock ?? Date.now;
+  const started = clock();
+  const budgetMs = options.budgetMs ?? 240_000;
+  const log = options.log ?? (() => {});
+  let stopped: string | undefined;
+  let rateLimited = 0;
 
   for (const c of report.criteria) {
     if (c.status !== 'verified') continue;
@@ -298,10 +311,20 @@ export async function explainReport(report: Report, options: ExplainOptions): Pr
     if (answer) {
       ai.fromCache++;
     } else {
-      if (sent >= limit) continue;
+      if (sent >= limit || stopped) continue;
+      if (clock() - started > budgetMs) {
+        stopped = `AI explainer stopped after ${Math.round(budgetMs / 1000)} s; the rest wait for the next run`;
+        continue;
+      }
       if (sent > 0 && options.minIntervalMs) await (options.sleep ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms))))(options.minIntervalMs);
       sent++;
+      const t0 = clock();
       const result = await options.ask(prompt);
+      log(`AI ${c.id}: ${'answer' in result ? 'answered' : 'refused' in result ? `no answer (${result.refused})` : `error (${result.error})`} in ${((clock() - t0) / 1000).toFixed(1)} s`);
+      if ('error' in result && /429|rate limit|quota/i.test(result.error)) {
+        rateLimited++;
+        if (rateLimited >= 2) stopped = 'AI explainer stopped: the model is rate-limited (free-tier quota); the rest wait for the next run';
+      }
       if ('refused' in result) {
         c.evidence.push({ kind: 'ai', severity: 'info', deterministic: false, message: `AI gave no answer: ${result.refused}` });
         continue;
@@ -352,6 +375,8 @@ export async function explainReport(report: Report, options: ExplainOptions): Pr
     ai.reason = `AI calls failed for ${errors.length} promise(s): ${errors[0]}`;
     report.warnings.push(ai.reason);
   }
+  if (stopped) report.warnings.push(stopped);
+  log(`AI explainer: ${ai.answers} answers (${ai.fromCache} cached), ${sent} calls, ${errors.length} errors${stopped ? `; ${stopped}` : ''}`);
   if (sent >= limit) report.warnings.push(`AI explainer stopped after ${limit} new answers; the rest wait for the next run`);
   report.ai = ai;
 
