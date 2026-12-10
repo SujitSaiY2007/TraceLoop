@@ -5,24 +5,41 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write        # save reports to the traceloop-data branch
+  pull-requests: write   # keep the one TraceLoop comment up to date
+
+concurrency:
+  group: traceloop-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    name: Build and test
+    name: TraceLoop
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # full history, so TraceLoop can see what the PR changed
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run test:junit
+      - name: Unit tests (every test names the promise it proves)
+        run: npm run test:junit
+      - name: The committed Action bundle matches the source
+        run: |
+          npm run build
+          git diff --exit-code --stat packages/action/dist || (echo "::error::packages/action/dist is stale. Run npm run build and commit it." && exit 1)
       - name: Trap repo tests (ordinary CI stays green on purpose)
         run: npm test -w trap-repo
-      - name: TraceLoop on itself (command line, until the Action lands)
-        run: |
-          npm run build -w @traceloop/engine
-          node packages/engine/dist/cli.js check --requirements requirements.md --junit reports/junit/engine.xml
+      - name: Benchmark against the trap repo's labels
+        run: node packages/engine/dist/cli.js bench --trap examples/trap-repo --no-mutation --json reports/bench.json --markdown reports/bench.md
+      - name: TraceLoop checks TraceLoop
+        uses: ./                  # other repos: SujitSaiY2007/TraceLoop@v1
+        if: always()              # report even when tests fail
+        with:
+          requirements: requirements.md
+          junit: reports/junit/*.xml
+          bench: reports/bench.json

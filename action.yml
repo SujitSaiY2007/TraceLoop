@@ -1,0 +1,67 @@
+name: TraceLoop
+description: Proves, from real test runs, that every acceptance criterion in requirements.md is kept. Deterministic checks decide; AI only explains.
+author: SujitSaiY2007
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  requirements:
+    description: Path to requirements.md, relative to working-directory.
+    default: requirements.md
+  junit:
+    description: JUnit XML file(s) from the test step. Comma-separated paths or globs, relative to working-directory.
+    default: junit.xml
+  mutation:
+    description: Optional Stryker mutation.json (JS and TS). Without it TraceLoop says "no mutation evidence".
+    default: ''
+  working-directory:
+    description: Project folder that test file paths are relative to.
+    default: .
+  name:
+    description: Report name. Keeps one comment and one data folder per name, so a repo can check more than one project.
+    default: traceloop
+  title:
+    description: Heading of the PR comment.
+    default: ''
+  block-on-weak:
+    description: Also fail the check when a touched promise is Weak for a deterministic reason (AI never blocks).
+    default: 'false'
+  comment:
+    description: Post or update the PR comment.
+    default: 'true'
+  save-report:
+    description: Save the report as JSON on the data branch.
+    default: 'true'
+  data-branch:
+    description: Branch that stores reports. It is never merged.
+    default: traceloop-data
+  bench:
+    description: Optional benchmark JSON (from traceloop bench) to save next to the report.
+    default: ''
+  dashboard-url:
+    description: Link to the Promise Map, shown in the comment.
+    default: ''
+  llm-api-key:
+    description: Optional Anthropic API key for the AI explainer. Without it the AI step is skipped quietly.
+    default: ''
+  llm-model:
+    description: Model for the AI explainer.
+    default: ''
+  github-token:
+    description: Token for the PR comment and the data branch.
+    default: ${{ github.token }}
+
+outputs:
+  kept:
+    description: Number of Verified promises.
+  total:
+    description: Number of promises.
+  passed:
+    description: Whether the merge check passed.
+  report:
+    description: Path of report.json.
+
+runs:
+  using: node24
+  main: packages/action/dist/index.js

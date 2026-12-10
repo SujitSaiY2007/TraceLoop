@@ -9,3 +9,5 @@ export * from './status.js';
 export * from './check.js';
 export * from './render.js';
 export * from './files.js';
+export * from './gate.js';
+export * from './bench.js';

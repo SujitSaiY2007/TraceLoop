@@ -14,7 +14,7 @@ const banner = [
 
 const targets = {
   engine: { entryPoints: ['packages/engine/src/cli.ts'], outfile: 'packages/engine/dist/cli.js', target: 'node22' },
-  action: { entryPoints: ['packages/action/src/main.ts'], outfile: 'packages/action/dist/index.js', target: 'node24' },
+  action: { entryPoints: ['packages/action/src/main.ts'], outfile: 'packages/action/dist/index.js', target: 'node24', minify: true },
 };
 
 for (const name of process.argv.slice(2)) {
