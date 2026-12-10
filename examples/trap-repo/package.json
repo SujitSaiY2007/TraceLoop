@@ -1,0 +1,12 @@
+{
+  "name": "trap-repo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Campus Notes: a small app with planted test traps. labels.yml holds the right answer for every trap.",
+  "scripts": {
+    "test": "vitest run",
+    "test:junit": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml",
+    "mutation": "stryker run"
+  }
+}

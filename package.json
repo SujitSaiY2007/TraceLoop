@@ -6,7 +6,8 @@
   "license": "MIT",
   "workspaces": [
     "packages/engine",
-    "packages/action"
+    "packages/action",
+    "examples/trap-repo"
   ],
   "engines": {
     "node": ">=22"
@@ -20,6 +21,8 @@
     "traceloop": "node packages/engine/dist/cli.js"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/node": "^24.19.5",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
