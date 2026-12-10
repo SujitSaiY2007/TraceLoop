@@ -28,7 +28,7 @@ function escapeRe(text: string): string {
 export function findIds(text: string, prefixes: Iterable<string>, known: ReadonlySet<string>): string[] {
   const list = [...prefixes];
   if (list.length === 0) return [];
-  const re = new RegExp(`(?<![A-Za-z0-9])(${list.map(escapeRe).join('|')})[-_](\\d+(?:[._]\\d+)+)(?![0-9])`, 'gi');
+  const re = new RegExp(`(?:(?<![A-Za-z0-9])|(?<=[Tt]est))(${list.map(escapeRe).join('|')})[-_](\\d+(?:[._]\\d+)+)(?![0-9])`, 'gi');
   const found: string[] = [];
   for (const m of text.matchAll(re)) {
     const parts = m[2]!.split(/[._]/);
