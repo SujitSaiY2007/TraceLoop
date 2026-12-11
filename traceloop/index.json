@@ -404,5 +404,23 @@
     "sha": "33bd66b181010b863d38417804a6fc9aeed5dd8d",
     "branch": "main",
     "event": "push"
+  },
+  {
+    "file": "reports/2026-12-11T04-48-20-545Z-9f098e2.json",
+    "generatedAt": "2026-12-11T04:48:20.545Z",
+    "kept": 26,
+    "total": 26,
+    "byStatus": {
+      "verified": 26,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "9f098e2e4461f566aa21bf9efa669984b34a84a4",
+    "branch": "demo/2-requirement-changed",
+    "pr": 13,
+    "event": "pull_request"
   }
 ]
