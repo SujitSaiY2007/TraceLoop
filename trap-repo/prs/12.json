@@ -1,25 +1,25 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-11T04:47:53.432Z",
+  "generatedAt": "2026-12-11T04:54:53.900Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "d7a27302f8ad9aaa116fc35a3e0a038cf4849660",
+    "sha": "1b69b377959184ba7c22cbf861697c214a4f205b",
     "ref": "refs/pull/12/merge",
     "branch": "demo/1-always-passing-test",
     "pr": 12,
     "event": "pull_request",
-    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
+    "baseSha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0"
   },
   "summary": {
     "total": 23,
-    "kept": 8,
+    "kept": 9,
     "byStatus": {
-      "verified": 8,
-      "weak": 12,
+      "verified": 9,
+      "weak": 11,
       "failing": 0,
       "untested": 3,
       "reverify": 0
@@ -36,10 +36,6 @@
       }
     ],
     "notBlocking": [
-      {
-        "id": "REQ-1.1",
-        "status": "weak"
-      },
       {
         "id": "REQ-1.3",
         "status": "weak"
@@ -180,9 +176,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -258,17 +254,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 23 of the 35 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/login.ts:77",
-          "message": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "message": "its tests caught 16 of the 35 mutants they ran"
         }
       ],
       "touched": false,
@@ -301,7 +287,7 @@
       "status": "weak",
       "reasons": [
         "\"REQ-1.2 locks the account after 5 failed sign-ins in a row\" only trivial assertions (only checks that a value exists)",
-        "its tests ran 41 mutants and caught none of them (for example 'Wrong email or password' → \"\" at src/login.ts:46 survived)"
+        "its tests ran 41 mutants and caught none of them (for example { ok: false, status: 401, message: 'Wro… → {} at src/login.ts:46 survived)"
       ],
       "tests": [
         {
@@ -382,7 +368,7 @@
           "severity": "problem",
           "deterministic": true,
           "at": "src/login.ts:46",
-          "message": "its tests ran 41 mutants and caught none of them (for example 'Wrong email or password' → \"\" at src/login.ts:46 survived)"
+          "message": "its tests ran 41 mutants and caught none of them (for example { ok: false, status: 401, message: 'Wro… → {} at src/login.ts:46 survived)"
         }
       ],
       "touched": true,
@@ -418,8 +404,7 @@
       "status": "weak",
       "reasons": [
         "mutant at src/login.ts:42 survived: 'Account locked' → \"\"",
-        "mutant at src/login.ts:65 survived: account.failedAttempts >= MAX_FAILED_AT… → true",
-        "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH"
+        "mutant at src/login.ts:65 survived: account.failedAttempts >= MAX_FAILED_AT… → true"
       ],
       "tests": [
         {
@@ -497,7 +482,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 30 of the 47 mutants they ran"
+          "message": "its tests caught 23 of the 47 mutants they ran"
         },
         {
           "kind": "mutant-survived",
@@ -517,16 +502,6 @@
           "message": "mutant at src/login.ts:65 survived: account.failedAttempts >= MAX_FAILED_AT… → true",
           "data": {
             "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/login.ts:77",
-          "message": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
           }
         }
       ],
@@ -559,8 +534,7 @@
       ],
       "status": "weak",
       "reasons": [
-        "mutant at src/login.ts:65 survived: account.failedAttempts >= MAX_FAILED_AT… → true",
-        "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH"
+        "mutant at src/login.ts:65 survived: account.failedAttempts >= MAX_FAILED_AT… → true"
       ],
       "tests": [
         {
@@ -638,7 +612,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 30 of the 43 mutants they ran"
+          "message": "its tests caught 23 of the 43 mutants they ran"
         },
         {
           "kind": "mutant-survived",
@@ -648,16 +622,6 @@
           "message": "mutant at src/login.ts:65 survived: account.failedAttempts >= MAX_FAILED_AT… → true",
           "data": {
             "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/login.ts:77",
-          "message": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
           }
         }
       ],
@@ -737,7 +701,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 5 of the 8 mutants they ran"
+          "message": "its tests caught 1 of the 8 mutants they ran"
         },
         {
           "kind": "mutant-survived",
@@ -776,7 +740,7 @@
       "status": "weak",
       "reasons": [
         "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)",
-        "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH"
+        "its tests ran 42 mutants and caught none of them (for example { ok: false, status: 401, message: 'Wro… → {} at src/login.ts:46 survived)"
       ],
       "tests": [
         {
@@ -854,17 +818,14 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 7 of the 42 mutants they ran"
+          "message": "its tests caught 0 of the 42 mutants they ran"
         },
         {
-          "kind": "mutant-survived",
+          "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/login.ts:77",
-          "message": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "at": "src/login.ts:46",
+          "message": "its tests ran 42 mutants and caught none of them (for example { ok: false, status: 401, message: 'Wro… → {} at src/login.ts:46 survived)"
         }
       ],
       "touched": false,
@@ -1257,7 +1218,7 @@
       "status": "weak",
       "reasons": [
         "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
-        "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
+        "its tests ran 23 mutants and caught none of them (for example this.available(sku) + qty → this.available(sku) - qty at src/cart.ts:32 survived)"
       ],
       "tests": [
         {
@@ -1322,8 +1283,8 @@
           "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/cart.ts:31",
-          "message": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
+          "at": "src/cart.ts:32",
+          "message": "its tests ran 23 mutants and caught none of them (for example this.available(sku) + qty → this.available(sku) - qty at src/cart.ts:32 survived)"
         }
       ],
       "touched": false,
@@ -2187,7 +2148,7 @@
         "id": "crit:REQ-1.1",
         "type": "criterion",
         "label": "REQ-1.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a user signs in with the right password, THE SYSTEM SHALL return a session token."
         }
@@ -2262,22 +2223,11 @@
       {
         "id": "ev:REQ-1.1:1",
         "type": "evidence",
-        "label": "its tests caught 23 of the 35 mutants they ran",
+        "label": "its tests caught 16 of the 35 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-1.1:2",
-        "type": "evidence",
-        "label": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/login.ts:77"
         }
       },
       {
@@ -2330,7 +2280,7 @@
       {
         "id": "ev:REQ-1.2:2",
         "type": "evidence",
-        "label": "its tests ran 41 mutants and caught none of them (for example 'Wrong email or password' → \"\" at src/login.ts:46 survived)",
+        "label": "its tests ran 41 mutants and caught none of them (for example { ok: false, status: 401, message: 'Wro… → {} at src/login.ts:46 survived)",
         "data": {
           "kind": "mutants-unchecked",
           "severity": "problem",
@@ -2367,7 +2317,7 @@
       {
         "id": "ev:REQ-1.3:1",
         "type": "evidence",
-        "label": "its tests caught 30 of the 47 mutants they ran",
+        "label": "its tests caught 23 of the 47 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2394,17 +2344,6 @@
           "severity": "problem",
           "deterministic": true,
           "at": "src/login.ts:65"
-        }
-      },
-      {
-        "id": "ev:REQ-1.3:4",
-        "type": "evidence",
-        "label": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/login.ts:77"
         }
       },
       {
@@ -2436,7 +2375,7 @@
       {
         "id": "ev:REQ-1.4:1",
         "type": "evidence",
-        "label": "its tests caught 30 of the 43 mutants they ran",
+        "label": "its tests caught 23 of the 43 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2452,17 +2391,6 @@
           "severity": "problem",
           "deterministic": true,
           "at": "src/login.ts:65"
-        }
-      },
-      {
-        "id": "ev:REQ-1.4:3",
-        "type": "evidence",
-        "label": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/login.ts:77"
         }
       },
       {
@@ -2511,7 +2439,7 @@
       {
         "id": "ev:REQ-1.5:1",
         "type": "evidence",
-        "label": "its tests caught 5 of the 8 mutants they ran",
+        "label": "its tests caught 1 of the 8 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2569,7 +2497,7 @@
       {
         "id": "ev:REQ-1.6:1",
         "type": "evidence",
-        "label": "its tests caught 7 of the 42 mutants they ran",
+        "label": "its tests caught 0 of the 42 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -2579,12 +2507,12 @@
       {
         "id": "ev:REQ-1.6:2",
         "type": "evidence",
-        "label": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
+        "label": "its tests ran 42 mutants and caught none of them (for example { ok: false, status: 401, message: 'Wro… → {} at src/login.ts:46 survived)",
         "data": {
-          "kind": "mutant-survived",
+          "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/login.ts:77"
+          "at": "src/login.ts:46"
         }
       },
       {
@@ -2966,12 +2894,12 @@
       {
         "id": "ev:REQ-2.5:2",
         "type": "evidence",
-        "label": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)",
+        "label": "its tests ran 23 mutants and caught none of them (for example this.available(sku) + qty → this.available(sku) - qty at src/cart.ts:32 survived)",
         "data": {
           "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/cart.ts:31"
+          "at": "src/cart.ts:32"
         }
       },
       {
@@ -3652,11 +3580,6 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-1.1",
-        "to": "ev:REQ-1.1:2",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-1",
         "to": "crit:REQ-1.2",
         "type": "has"
@@ -3727,11 +3650,6 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-1.3",
-        "to": "ev:REQ-1.3:4",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-1",
         "to": "crit:REQ-1.4",
         "type": "has"
@@ -3759,11 +3677,6 @@
       {
         "from": "crit:REQ-1.4",
         "to": "ev:REQ-1.4:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.4",
-        "to": "ev:REQ-1.4:3",
         "type": "evidence"
       },
       {
@@ -4255,30 +4168,16 @@
     {
       "test": "the account unlocks once the lock period is over",
       "testFile": "test/login.test.ts",
-      "criterion": "REQ-1.6",
-      "overlap": 0.83,
-      "sharedLines": 4
-    },
-    {
-      "test": "the account unlocks once the lock period is over",
-      "testFile": "test/login.test.ts",
-      "criterion": "REQ-1.5",
-      "overlap": 0.52,
-      "sharedLines": 3
-    },
-    {
-      "test": "a 7 character password cannot be registered",
-      "testFile": "test/login.test.ts",
-      "criterion": "REQ-1.6",
-      "overlap": 0.66,
-      "sharedLines": 4
+      "criterion": "REQ-1.4",
+      "overlap": 0.29,
+      "sharedLines": 2
     },
     {
       "test": "a 7 character password cannot be registered",
       "testFile": "test/login.test.ts",
       "criterion": "REQ-1.5",
-      "overlap": 0.59,
-      "sharedLines": 3
+      "overlap": 0.43,
+      "sharedLines": 1
     },
     {
       "test": "search ignores upper and lower case",
@@ -4304,5 +4203,5 @@
   ],
   "unlinkedTests": 6,
   "warnings": [],
-  "durationMs": 69
+  "durationMs": 91
 }
