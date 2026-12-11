@@ -120,5 +120,23 @@
     "sha": "33bd66b181010b863d38417804a6fc9aeed5dd8d",
     "branch": "main",
     "event": "workflow_dispatch"
+  },
+  {
+    "file": "reports/2026-12-11T04-47-50-513Z-9f098e2.json",
+    "generatedAt": "2026-12-11T04:47:50.513Z",
+    "kept": 10,
+    "total": 23,
+    "byStatus": {
+      "verified": 10,
+      "weak": 9,
+      "failing": 0,
+      "untested": 3,
+      "reverify": 1
+    },
+    "gatePassed": false,
+    "sha": "9f098e2e4461f566aa21bf9efa669984b34a84a4",
+    "branch": "demo/2-requirement-changed",
+    "pr": 13,
+    "event": "pull_request"
   }
 ]
