@@ -532,6 +532,24 @@
     "event": "pull_request"
   },
   {
+    "file": "reports/2026-12-11T04-55-06-770Z-1cbee30.json",
+    "generatedAt": "2026-12-11T04:55:06.770Z",
+    "kept": 26,
+    "total": 26,
+    "byStatus": {
+      "verified": 26,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "1cbee3094f5070a3a75bc0169fe76ba02277f6d3",
+    "branch": "demo/2-requirement-changed",
+    "pr": 13,
+    "event": "pull_request"
+  },
+  {
     "file": "reports/2026-12-11T04-55-08-039Z-8904b85.json",
     "generatedAt": "2026-12-11T04:55:08.039Z",
     "kept": 26,
