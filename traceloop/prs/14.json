@@ -1,18 +1,18 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-11T04:48:33.910Z",
+  "generatedAt": "2026-12-11T04:55:08.039Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "6612550aa2db41759b442aa93ebf478d12cfd663",
+    "sha": "8904b85fa69aca50253d18f59dc678bcdff0a951",
     "ref": "refs/pull/14/merge",
     "branch": "demo/3-code-changed-tests-not",
     "pr": 14,
     "event": "pull_request",
-    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
+    "baseSha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0"
   },
   "summary": {
     "total": 26,
@@ -4306,5 +4306,5 @@
   "suggestions": [],
   "unlinkedTests": 1,
   "warnings": [],
-  "durationMs": 78
+  "durationMs": 104
 }
