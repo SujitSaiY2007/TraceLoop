@@ -1,29 +1,29 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-10T18:21:51.871Z",
+  "generatedAt": "2026-12-11T04:56:26.817Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "33bd66b181010b863d38417804a6fc9aeed5dd8d",
+    "sha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "3875798675cef4dbbe0e40949519bdf32cf0033e"
+    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
   },
   "summary": {
     "total": 26,
-    "kept": 22,
+    "kept": 20,
     "byStatus": {
-      "verified": 22,
-      "weak": 4,
+      "verified": 20,
+      "weak": 6,
       "failing": 0,
       "untested": 0,
       "reverify": 0
     },
-    "touched": 1
+    "touched": 0
   },
   "gate": {
     "passed": true,
@@ -44,6 +44,14 @@
       {
         "id": "REQ-3.6",
         "status": "weak"
+      },
+      {
+        "id": "REQ-4.6",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-6.1",
+        "status": "weak"
       }
     ],
     "blockOnWeak": false
@@ -55,10 +63,10 @@
   "ai": {
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
-    "answers": 17,
-    "fromCache": 1,
-    "citations": 76,
-    "citationsOk": 74
+    "answers": 26,
+    "fromCache": 17,
+    "citations": 135,
+    "citationsOk": 128
   },
   "requirements": [
     {
@@ -2132,11 +2140,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"AI explainer request > REQ-3.5 free-tier pacing waits between new calls but not before the first or for cached ones\" changed",
-        "test \"AI explainer request > REQ-3.5 a daily Gemini quota is reported at once, without the 30 s retry\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2624,6 +2629,94 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (5 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN an edit only changes spacing",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 60
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 61
+                  }
+                ],
+                "note": "Checked via loop iteration with spacing change."
+              },
+              {
+                "clause": "case",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 60
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 61
+                  }
+                ],
+                "note": "Checked via loop iteration with case change."
+              },
+              {
+                "clause": "punctuation",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 60
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 61
+                  }
+                ],
+                "note": "Checked via loop iteration with punctuation change."
+              },
+              {
+                "clause": "or fixes 1 misspelt word",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 60
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 61
+                  }
+                ],
+                "note": "Checked via loop iteration with a misspelling fix."
+              },
+              {
+                "clause": "THE SYSTEM SHALL not mark the criterion Re-verify",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 60
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 61
+                  }
+                ],
+                "note": "Verified that status remains 'verified' and drift state is harmless or undefined."
+              }
+            ],
+            "summary": "The test partially proves the promise by checking spacing, case, punctuation, and a typo, but checks a different helper function for negative cases.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -2686,6 +2779,81 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a criterion's meaning changes",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 71
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 72
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 73
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 74
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 75
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 76
+                  }
+                ],
+                "note": "Assertions verify that changes in wording are detected."
+              },
+              {
+                "clause": "THE SYSTEM SHALL name the change, for example '5 -> 3'",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 71
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 72
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 73
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 74
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 75
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 76
+                  }
+                ],
+                "note": "Assertions verify specific expected change labels, including '5 → 3'."
+              }
+            ],
+            "summary": "The test thoroughly checks all clauses of the promise by asserting various wording changes including numerical ones.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -2741,6 +2909,56 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "AI answer not used: its citations did not check out (packages/engine/test/drift.test.ts:80 is not an assertion)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a criterion's meaning changes",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 80
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 91
+                  }
+                ],
+                "note": "Both lines simulate a change in a criterion's meaning via replacement."
+              },
+              {
+                "clause": "THE SYSTEM SHALL list every linked-test line that still holds the old value",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 82
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 86
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 92
+                  }
+                ],
+                "note": "Assertions check that the expected stale lines and messages are returned."
+              }
+            ],
+            "summary": "The test partially checks the promise by asserting stale lines for some criteria changes, but does not cover all possible scenarios of semantic drift.",
+            "citationsOk": false,
+            "citationProblems": [
+              "packages/engine/test/drift.test.ts:80 is not an assertion",
+              "packages/engine/test/drift.test.ts:91 is not an assertion"
+            ]
+          }
         }
       ],
       "touched": false,
@@ -2803,6 +3021,67 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (4 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a linked test changed in the same pull request",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 101
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 108
+                  }
+                ],
+                "note": "Checked via checking cleared status on line 101 and the negative case where the test change is missing from the PR diff on line 108."
+              },
+              {
+                "clause": "passes",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 111
+                  }
+                ],
+                "note": "Checked via line 111 where a failing test results in a failing status rather than cleared/verified."
+              },
+              {
+                "clause": "no longer holds the old value",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 106
+                  }
+                ],
+                "note": "Checked via line 106 where a test still holding the old value keeps the reverify status."
+              },
+              {
+                "clause": "THE SYSTEM SHALL clear Re-verify",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 101
+                  }
+                ],
+                "note": "Checked directly on line 101 verifying that cleared is true."
+              }
+            ],
+            "summary": "The test thoroughly checks all clauses of REQ-4.5 including the conditions for clearing Re-verify and the negative cases.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -2824,9 +3103,9 @@
           "value": "when"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "\"THE SYSTEM SHALL mark the criterion Weak with stale evidence\" is only partly checked: Checks stale evidence and touched=true, but tests criterion REQ-1.1 instead of verifying the Weak status explicitly."
       ],
       "tests": [
         {
@@ -2858,6 +3137,57 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "message": "\"THE SYSTEM SHALL mark the criterion Weak with stale evidence\" is only partly checked: Checks stale evidence and touched=true, but tests criterion REQ-1.1 instead of verifying the Weak status explicitly.",
+          "at": "packages/engine/test/mutation.test.ts:116",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN code behind a criterion changed",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/mutation.test.ts",
+                    "line": 116
+                  }
+                ],
+                "note": "Checked via assertion on stale-code evidence."
+              },
+              {
+                "clause": "and a mutant on a changed line survived",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/mutation.test.ts",
+                    "line": 118
+                  }
+                ],
+                "note": "Checked via message containing mutant survival details."
+              },
+              {
+                "clause": "THE SYSTEM SHALL mark the criterion Weak with stale evidence",
+                "checked": "partly",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/mutation.test.ts",
+                    "line": 116
+                  },
+                  {
+                    "file": "packages/engine/test/mutation.test.ts",
+                    "line": 120
+                  }
+                ],
+                "note": "Checks stale evidence and touched=true, but tests criterion REQ-1.1 instead of verifying the Weak status explicitly."
+              }
+            ],
+            "summary": "The test partially checks the promise by verifying stale evidence and touched status, but asserts on criterion REQ-1.1 instead of the one corresponding to the changed code.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -2915,6 +3245,43 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "AI answer not used: its citations did not check out (packages/engine/test/graph.test.ts:57 is not an assertion)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN TraceLoop writes a report",
+                "checked": "partly",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/graph.test.ts",
+                    "line": 57
+                  }
+                ],
+                "note": "The test calls check() which implies report generation/checking, but doesn't explicitly test the TraceLoop writing mechanism."
+              },
+              {
+                "clause": "THE SYSTEM SHALL save the evidence graph of requirements, criteria, tests, code lines, results and evidence",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/graph.test.ts",
+                    "line": 59
+                  }
+                ],
+                "note": "The assertion checks that all specified node types are present in the graph."
+              }
+            ],
+            "summary": "The tests largely check that the evidence graph contains all expected node types, valid edges, and node properties when a report is generated.",
+            "citationsOk": false,
+            "citationProblems": [
+              "packages/engine/test/graph.test.ts:57 is not an assertion"
+            ]
+          }
         }
       ],
       "touched": false,
@@ -3008,6 +3375,41 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN an untagged test covers code lines that belong to a criterion",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/graph.test.ts",
+                    "line": 75
+                  }
+                ],
+                "note": "Line 75 checks that the correct criterion is suggested for the untagged test."
+              },
+              {
+                "clause": "THE SYSTEM SHALL suggest a link to that criterion",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/graph.test.ts",
+                    "line": 75
+                  }
+                ],
+                "note": "Line 75 asserts the suggestion matches the expected criterion."
+              }
+            ],
+            "summary": "The tests thoroughly check the link suggestions for untagged tests covering criterion code, negative cases, and missing mutation reports.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -3086,6 +3488,79 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "AI answer not used: its citations did not check out (/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:40 is not an assertion)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a user opens the dashboard",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 40
+                  },
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 53
+                  }
+                ],
+                "note": "Both tests navigate to the dashboard root URL."
+              },
+              {
+                "clause": "THE SYSTEM SHALL show the Promise Map coloured by status",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 43
+                  },
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 44
+                  },
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 46
+                  }
+                ],
+                "note": "Assertions verify tile statuses and computed background colours."
+              },
+              {
+                "clause": "and open a criterion's evidence on click",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 58
+                  },
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 59
+                  },
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 60
+                  },
+                  {
+                    "file": "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs",
+                    "line": 61
+                  }
+                ],
+                "note": "Assertions confirm the evidence panel is displayed with the correct criterion details after clicking a tile."
+              }
+            ],
+            "summary": "The tests verify that the dashboard shows the Promise Map coloured by status and opens a criterion's evidence on click.",
+            "citationsOk": false,
+            "citationProblems": [
+              "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:40 is not an assertion",
+              "/home/runner/work/TraceLoop/TraceLoop/packages/dashboard/test/dashboard.test.mjs:53 is not an assertion"
+            ]
+          }
         }
       ],
       "touched": false,
@@ -3111,9 +3586,9 @@
           "value": "when"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "\"traceloop bench runs\" is not checked: The test calls scoreBench and renderBench directly instead of running the traceloop bench command."
       ],
       "tests": [
         {
@@ -3153,6 +3628,79 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "message": "\"traceloop bench runs\" is not checked: The test calls scoreBench and renderBench directly instead of running the traceloop bench command.",
+          "data": {
+            "clauses": [
+              {
+                "clause": "traceloop bench runs",
+                "checked": "no",
+                "citations": [],
+                "note": "The test calls scoreBench and renderBench directly instead of running the traceloop bench command."
+              },
+              {
+                "clause": "score TraceLoop against labels.yml",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 56
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 57
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 58
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 59
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 60
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 61
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 62
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 63
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 64
+                  }
+                ],
+                "note": "Assertions verify that individual metrics are correctly scored from the runs data."
+              },
+              {
+                "clause": "print every metric",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 67
+                  }
+                ],
+                "note": "An assertion checks that the rendered output contains every metric name."
+              }
+            ],
+            "summary": "The test partially proves the promise by scoring metrics and rendering them, but it calls scoreBench and renderBench directly rather than executing the traceloop bench CLI command.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -4268,7 +4816,7 @@
         "id": "crit:REQ-4.6",
         "type": "criterion",
         "label": "REQ-4.6",
-        "status": "verified",
+        "status": "weak",
         "data": {
           "text": "WHEN code behind a criterion changed and a mutant on a changed line survived, THE SYSTEM SHALL mark the criterion Weak with stale evidence."
         }
@@ -4288,6 +4836,17 @@
         "label": "passed",
         "data": {
           "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-4.6:2",
+        "type": "evidence",
+        "label": "\"THE SYSTEM SHALL mark the criterion Weak with stale evidence\" is only partly checked: Checks stale evidence and touched=true, but tests criterion REQ-1.1 instead of verifying the Weak status explicitly.",
+        "data": {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "at": "packages/engine/test/mutation.test.ts:116"
         }
       },
       {
@@ -4433,7 +4992,7 @@
         "id": "crit:REQ-6.1",
         "type": "criterion",
         "label": "REQ-6.1",
-        "status": "verified",
+        "status": "weak",
         "data": {
           "text": "WHEN `traceloop bench` runs, THE SYSTEM SHALL score TraceLoop against labels.yml and print every metric."
         }
@@ -4453,6 +5012,16 @@
         "label": "passed",
         "data": {
           "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-6.1:2",
+        "type": "evidence",
+        "label": "\"traceloop bench runs\" is not checked: The test calls scoreBench and renderBench directly instead of running the traceloop bench command.",
+        "data": {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false
         }
       }
     ],
@@ -5098,6 +5667,11 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-4.6",
+        "to": "ev:REQ-4.6:2",
+        "type": "evidence"
+      },
+      {
         "from": "req:REQ-5",
         "to": "crit:REQ-5.1",
         "type": "has"
@@ -5186,13 +5760,16 @@
         "from": "test:packages/engine/test/bench.test.ts::benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately",
         "to": "result:packages/engine/test/bench.test.ts::benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately",
         "type": "result"
+      },
+      {
+        "from": "crit:REQ-6.1",
+        "to": "ev:REQ-6.1:2",
+        "type": "evidence"
       }
     ]
   },
   "suggestions": [],
   "unlinkedTests": 1,
-  "warnings": [
-    "AI explainer stopped after 240 s; the rest wait for the next run"
-  ],
-  "durationMs": 270
+  "warnings": [],
+  "durationMs": 85
 }
