@@ -9,7 +9,7 @@ detectors existed.
 Why: stop password guessing without locking out real students for long.
 
 - REQ-1.1 WHEN a user signs in with the right password, THE SYSTEM SHALL return a session token.
-- REQ-1.2 WHEN a user fails to sign in 5 times in a row, THE SYSTEM SHALL lock the account.
+- REQ-1.2 WHEN a user fails to sign in 3 times in a row, THE SYSTEM SHALL lock the account.
 - REQ-1.3 WHEN a locked account tries to sign in, THE SYSTEM SHALL refuse with status 423 and the message "Account locked".
 - REQ-1.4 WHEN an account is locked, THE SYSTEM SHALL keep it locked for 15 minutes.
 - REQ-1.5 WHEN a user registers with a password shorter than 8 characters, THE SYSTEM SHALL reject the password.
