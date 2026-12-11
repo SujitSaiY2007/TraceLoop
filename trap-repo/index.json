@@ -156,5 +156,23 @@
     "branch": "demo/4-unrelated-change",
     "pr": 15,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-11T04-47-53-432Z-d7a2730.json",
+    "generatedAt": "2026-12-11T04:47:53.432Z",
+    "kept": 8,
+    "total": 23,
+    "byStatus": {
+      "verified": 8,
+      "weak": 12,
+      "failing": 0,
+      "untested": 3,
+      "reverify": 0
+    },
+    "gatePassed": false,
+    "sha": "d7a27302f8ad9aaa116fc35a3e0a038cf4849660",
+    "branch": "demo/1-always-passing-test",
+    "pr": 12,
+    "event": "pull_request"
   }
 ]
