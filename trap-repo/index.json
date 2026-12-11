@@ -192,5 +192,23 @@
     "branch": "demo/3-code-changed-tests-not",
     "pr": 14,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-11T04-54-47-953Z-1cbee30.json",
+    "generatedAt": "2026-12-11T04:54:47.953Z",
+    "kept": 10,
+    "total": 23,
+    "byStatus": {
+      "verified": 10,
+      "weak": 9,
+      "failing": 0,
+      "untested": 3,
+      "reverify": 1
+    },
+    "gatePassed": false,
+    "sha": "1cbee3094f5070a3a75bc0169fe76ba02277f6d3",
+    "branch": "demo/2-requirement-changed",
+    "pr": 13,
+    "event": "pull_request"
   }
 ]
