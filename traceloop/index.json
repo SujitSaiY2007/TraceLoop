@@ -476,5 +476,23 @@
     "branch": "demo/4-unrelated-change",
     "pr": 15,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-11T04-53-52-333Z-f537ed2.json",
+    "generatedAt": "2026-12-11T04:53:52.333Z",
+    "kept": 26,
+    "total": 26,
+    "byStatus": {
+      "verified": 26,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "f537ed2a6857d311303362cccc144887b4e93c26",
+    "branch": "claude/project-thread-xbzh19",
+    "pr": 16,
+    "event": "pull_request"
   }
 ]
