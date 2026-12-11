@@ -1,0 +1,4207 @@
+{
+  "schema": "traceloop/report@1",
+  "generatedAt": "2026-12-11T04:48:01.391Z",
+  "tool": {
+    "name": "traceloop",
+    "version": "0.1.0"
+  },
+  "run": {
+    "repo": "SujitSaiY2007/TraceLoop",
+    "sha": "6612550aa2db41759b442aa93ebf478d12cfd663",
+    "ref": "refs/pull/14/merge",
+    "branch": "demo/3-code-changed-tests-not",
+    "pr": 14,
+    "event": "pull_request",
+    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
+  },
+  "summary": {
+    "total": 23,
+    "kept": 9,
+    "byStatus": {
+      "verified": 9,
+      "weak": 11,
+      "failing": 0,
+      "untested": 3,
+      "reverify": 0
+    },
+    "touched": 4
+  },
+  "gate": {
+    "passed": false,
+    "blocking": [
+      {
+        "id": "REQ-1.2",
+        "status": "weak",
+        "reason": "Weak, and this repo blocks on deterministic Weak"
+      },
+      {
+        "id": "REQ-1.3",
+        "status": "weak",
+        "reason": "Weak, and this repo blocks on deterministic Weak"
+      },
+      {
+        "id": "REQ-1.4",
+        "status": "weak",
+        "reason": "Weak, and this repo blocks on deterministic Weak"
+      },
+      {
+        "id": "REQ-1.6",
+        "status": "weak",
+        "reason": "Weak, and this repo blocks on deterministic Weak"
+      }
+    ],
+    "notBlocking": [
+      {
+        "id": "REQ-1.5",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-2.5",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-2.6",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-2.7",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-3.4",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-3.5",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-3.7",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-4.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.3",
+        "status": "untested"
+      }
+    ],
+    "blockOnWeak": true
+  },
+  "mutation": {
+    "available": true,
+    "mutants": 190,
+    "killed": 132,
+    "survived": 38,
+    "noCoverage": 16,
+    "score": 71
+  },
+  "ai": {
+    "enabled": true,
+    "model": "gemini-3.5-flash-lite",
+    "answers": 0,
+    "fromCache": 0,
+    "citations": 0,
+    "citationsOk": 0
+  },
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "title": "Sign in and account lockout",
+      "why": "stop password guessing without locking out real students for long.",
+      "criteria": [
+        "REQ-1.1",
+        "REQ-1.2",
+        "REQ-1.3",
+        "REQ-1.4",
+        "REQ-1.5",
+        "REQ-1.6"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "title": "Cart and stock",
+      "why": "students must never buy stock the store does not have.",
+      "criteria": [
+        "REQ-2.1",
+        "REQ-2.2",
+        "REQ-2.3",
+        "REQ-2.4",
+        "REQ-2.5",
+        "REQ-2.6",
+        "REQ-2.7"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "title": "Notes",
+      "why": "notes are the reason students open the app.",
+      "criteria": [
+        "REQ-3.1",
+        "REQ-3.2",
+        "REQ-3.3",
+        "REQ-3.4",
+        "REQ-3.5",
+        "REQ-3.6",
+        "REQ-3.7"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "title": "Sharing",
+      "why": "study groups share notes. Not built yet, so these promises have no tests.",
+      "criteria": [
+        "REQ-4.1",
+        "REQ-4.2",
+        "REQ-4.3"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "REQ-1.1",
+      "requirementId": "REQ-1",
+      "text": "WHEN a user signs in with the right password, THE SYSTEM SHALL return a session token.",
+      "line": 11,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+          "name": "REQ-1.1 signing in with the right password returns a session token",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/login.test.ts",
+          "startLine": 20,
+          "endLine": 24,
+          "assertionLines": [
+            22,
+            23
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.1 signing in with the right password returns a session token\" passed with 2 real assertions",
+          "at": "test/login.test.ts:20"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 16 of the 35 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.2",
+      "requirementId": "REQ-1",
+      "text": "WHEN a user fails to sign in 5 times in a row, THE SYSTEM SHALL lock the account.",
+      "line": 12,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "5"
+        },
+        {
+          "kind": "unit",
+          "value": "time"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)"
+      ],
+      "tests": [
+        {
+          "key": "test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+          "name": "REQ-1.2 locks the account after 5 failed sign-ins in a row",
+          "outcome": "passed",
+          "assertions": 6,
+          "file": "test/login.test.ts",
+          "startLine": 26,
+          "endLine": 37,
+          "assertionLines": [
+            29,
+            31,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            58,
+            59,
+            60,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.2 locks the account after 5 failed sign-ins in a row\" passed with 6 real assertions",
+          "at": "test/login.test.ts:26"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 33 of the 51 mutants they ran"
+        },
+        {
+          "kind": "stale-code",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:65",
+          "message": "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
+      "blocking": true,
+      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+    },
+    {
+      "id": "REQ-1.3",
+      "requirementId": "REQ-1",
+      "text": "WHEN a locked account tries to sign in, THE SYSTEM SHALL refuse with status 423 and the message \"Account locked\".",
+      "line": 13,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Account locked"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "423"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "mutant at src/login.ts:42 survived: 'Account locked' → \"\"",
+        "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)"
+      ],
+      "tests": [
+        {
+          "key": "test/login.test.ts::REQ-1.3 a locked account is refused",
+          "name": "REQ-1.3 a locked account is refused",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/login.test.ts",
+          "startLine": 40,
+          "endLine": 46,
+          "assertionLines": [
+            44,
+            45
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.3 a locked account is refused\" passed with 2 real assertions",
+          "at": "test/login.test.ts:40"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 25 of the 52 mutants they ran"
+        },
+        {
+          "kind": "mutant-survived",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:42",
+          "message": "mutant at src/login.ts:42 survived: 'Account locked' → \"\"",
+          "data": {
+            "mutator": "StringLiteral"
+          }
+        },
+        {
+          "kind": "stale-code",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:65",
+          "message": "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
+      "blocking": true,
+      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+    },
+    {
+      "id": "REQ-1.4",
+      "requirementId": "REQ-1",
+      "text": "WHEN an account is locked, THE SYSTEM SHALL keep it locked for 15 minutes.",
+      "line": 14,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "15"
+        },
+        {
+          "kind": "unit",
+          "value": "minute"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)"
+      ],
+      "tests": [
+        {
+          "key": "test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+          "name": "REQ-1.4 a locked account stays locked for 15 minutes",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/login.test.ts",
+          "startLine": 48,
+          "endLine": 55,
+          "assertionLines": [
+            52,
+            54
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.4 a locked account stays locked for 15 minutes\" passed with 2 real assertions",
+          "at": "test/login.test.ts:48"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 25 of the 48 mutants they ran"
+        },
+        {
+          "kind": "stale-code",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:65",
+          "message": "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
+      "blocking": true,
+      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+    },
+    {
+      "id": "REQ-1.5",
+      "requirementId": "REQ-1",
+      "text": "WHEN a user registers with a password shorter than 8 characters, THE SYSTEM SHALL reject the password.",
+      "line": 15,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "shorter than"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "8"
+        },
+        {
+          "kind": "unit",
+          "value": "character"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH"
+      ],
+      "tests": [
+        {
+          "key": "test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+          "name": "REQ-1.5 rejects a password shorter than 8 characters",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/login.test.ts",
+          "startLine": 58,
+          "endLine": 61,
+          "assertionLines": [
+            59,
+            60
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.5 rejects a password shorter than 8 characters\" passed with 2 real assertions",
+          "at": "test/login.test.ts:58"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 1 of the 8 mutants they ran"
+        },
+        {
+          "kind": "mutant-survived",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:77",
+          "message": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
+          "data": {
+            "mutator": "EqualityOperator"
+          }
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.6",
+      "requirementId": "REQ-1",
+      "text": "WHEN a user signs in successfully, THE SYSTEM SHALL reset the count of failed attempts to 0.",
+      "line": 16,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "0"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)",
+        "its tests ran 44 mutants and caught none of them (for example recordSuccess(account); → ; at src/login.ts:48 survived)"
+      ],
+      "tests": [
+        {
+          "key": "test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+          "name": "REQ-1.6 a successful sign-in resets the failed attempts",
+          "outcome": "passed",
+          "assertions": 0,
+          "file": "test/login.test.ts",
+          "startLine": 64,
+          "endLine": 69
+        }
+      ],
+      "code": [
+        {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "trivial-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/login.test.ts:68",
+          "message": "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 0 of the 44 mutants they ran"
+        },
+        {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:48",
+          "message": "its tests ran 44 mutants and caught none of them (for example recordSuccess(account); → ; at src/login.ts:48 survived)"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "code it runs changed (src/login.ts)"
+      ],
+      "blocking": true,
+      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+    },
+    {
+      "id": "REQ-2.1",
+      "requirementId": "REQ-2",
+      "text": "WHEN a user adds an item to the cart, THE SYSTEM SHALL reduce the stock by the quantity added.",
+      "line": 21,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+          "name": "REQ-2.1 adding an item reduces its stock by the quantity added",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/cart.test.ts",
+          "startLine": 10,
+          "endLine": 15,
+          "assertionLines": [
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.1 adding an item reduces its stock by the quantity added\" passed with 3 real assertions",
+          "at": "test/cart.test.ts:10"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 18 of the 20 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.2",
+      "requirementId": "REQ-2",
+      "text": "WHEN a user adds more of an item than is in stock, THE SYSTEM SHALL refuse with the message \"Not enough stock\".",
+      "line": 22,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Not enough stock"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+          "name": "REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/cart.test.ts",
+          "startLine": 17,
+          "endLine": 22,
+          "assertionLines": [
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.2 adding more than the stock is refused with \"Not enough stock\"\" passed with 3 real assertions",
+          "at": "test/cart.test.ts:17"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 16 of the 21 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.3",
+      "requirementId": "REQ-2",
+      "text": "WHEN the cart is shown, THE SYSTEM SHALL show a total equal to the sum of price times quantty.",
+      "line": 23,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "equal to"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+          "name": "REQ-2.3 the total is the sum of price times quantity",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/cart.test.ts",
+          "startLine": 24,
+          "endLine": 29,
+          "assertionLines": [
+            28
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.3 the total is the sum of price times quantity\" passed with 1 real assertion",
+          "at": "test/cart.test.ts:24"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 14 of the 22 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.4",
+      "requirementId": "REQ-2",
+      "text": "WHEN a cart holds more than 10 items, THE SYSTEM SHALL charge no shipping.",
+      "line": 24,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "10"
+        },
+        {
+          "kind": "unit",
+          "value": "item"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+          "name": "REQ-2.4 a cart with more than 10 items ships free",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/cart.test.ts",
+          "startLine": 31,
+          "endLine": 37,
+          "assertionLines": [
+            34,
+            36
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.4 a cart with more than 10 items ships free\" passed with 2 real assertions",
+          "at": "test/cart.test.ts:31"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 17 of the 26 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.5",
+      "requirementId": "REQ-2",
+      "text": "WHEN a user removes an item from the cart, THE SYSTEM SHALL put its quantity back in stock.",
+      "line": 25,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
+        "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+          "name": "REQ-2.5 removing an item puts its quantity back in stock",
+          "outcome": "passed",
+          "assertions": 0,
+          "file": "test/cart.test.ts",
+          "startLine": 40,
+          "endLine": 44
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "no-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "message": "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
+          "at": "test/cart.test.ts:40"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 0 of the 23 mutants they ran"
+        },
+        {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/cart.ts:31",
+          "message": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.6",
+      "requirementId": "REQ-2",
+      "text": "WHEN a user checks out, THE SYSTEM SHALL email a confirmation that states the amount due.",
+      "line": 26,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "\"REQ-2.6 checking out emails a confirmation with the amount due\" only checks that a mock was called, never what it was called with or what came back"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+          "name": "REQ-2.6 checking out emails a confirmation with the amount due",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/cart.test.ts",
+          "startLine": 47,
+          "endLine": 53,
+          "assertionLines": [
+            52
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            89,
+            90,
+            91,
+            93,
+            94,
+            95,
+            96,
+            97,
+            100,
+            101,
+            102
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "trivial-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/cart.test.ts:52",
+          "message": "\"REQ-2.6 checking out emails a confirmation with the amount due\" only checks that a mock was called, never what it was called with or what came back"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 1 of the 40 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.7",
+      "requirementId": "REQ-2",
+      "text": "WHEN a user enters the code \"STUDENT10\", THE SYSTEM SHALL take 10% off the cart total.",
+      "line": 27,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "STUDENT10"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "10"
+        },
+        {
+          "kind": "unit",
+          "value": "percent"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)"
+      ],
+      "tests": [
+        {
+          "key": "test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+          "name": "REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/cart.test.ts",
+          "startLine": 56,
+          "endLine": 61,
+          "assertionLines": [
+            60
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.7 the code STUDENT10 takes 10% off the cart total\" passed with 1 real assertion",
+          "at": "test/cart.test.ts:56"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 0 of the 22 mutants they ran"
+        },
+        {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/cart.ts:80",
+          "message": "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.1",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user creates a note with a title longer than 80 characters, THE SYSTEM SHALL reject the note.",
+      "line": 32,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "longer than"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "80"
+        },
+        {
+          "kind": "unit",
+          "value": "character"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+          "name": "REQ-3.1 a title longer than 80 characters is rejected",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/notes.test.ts",
+          "startLine": 9,
+          "endLine": 13,
+          "assertionLines": [
+            11,
+            12
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.1 a title longer than 80 characters is rejected\" passed with 2 real assertions",
+          "at": "test/notes.test.ts:9"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 5 of the 18 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.2",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user searches, THE SYSTEM SHALL return every note whose title contains the query, ignoring case.",
+      "line": 33,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+          "name": "REQ-3.2 search returns every note whose title contains the query, ignoring case",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/notes.test.ts",
+          "startLine": 15,
+          "endLine": 21,
+          "assertionLines": [
+            20
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.2 search returns every note whose title contains the query, ignoring case\" passed with 1 real assertion",
+          "at": "test/notes.test.ts:15"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 5 of the 21 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.3",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user searches, THE SYSTEM SHALL include archived notes in the results.",
+      "line": 34,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.3 search includes archived notes",
+          "name": "REQ-3.3 search includes archived notes",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "test/notes.test.ts",
+          "startLine": 23,
+          "endLine": 33,
+          "assertionLines": [
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.3 search includes archived notes\" passed with 5 real assertions",
+          "at": "test/notes.test.ts:23"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 14 of the 30 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.4",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user deletes a note, THE SYSTEM SHALL remove it so it can no longer be opened.",
+      "line": 35,
+      "meaning": [
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "modal",
+          "value": "can"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "\"REQ-3.4 a deleted note can no longer be opened\" can never fail: every assertion sits in a try whose catch swallows the failure"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+          "name": "REQ-3.4 a deleted note can no longer be opened",
+          "outcome": "passed",
+          "assertions": 0,
+          "file": "test/notes.test.ts",
+          "startLine": 36,
+          "endLine": 45
+        }
+      ],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "swallowed-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/notes.test.ts:41",
+          "message": "\"REQ-3.4 a deleted note can no longer be opened\" can never fail: every assertion sits in a try whose catch swallows the failure"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 1 of the 24 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.5",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user exports a note, THE SYSTEM SHALL produce Markdown with the note title as the first heading.",
+      "line": 36,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "\"REQ-3.5 exports a note as Markdown with its title as the first heading\" only trivial assertions (snapshot of an empty value)"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+          "name": "REQ-3.5 exports a note as Markdown with its title as the first heading",
+          "outcome": "passed",
+          "assertions": 0,
+          "file": "test/notes.test.ts",
+          "startLine": 48,
+          "endLine": 53
+        }
+      ],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            68,
+            69,
+            70
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "trivial-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/notes.test.ts:52",
+          "message": "\"REQ-3.5 exports a note as Markdown with its title as the first heading\" only trivial assertions (snapshot of an empty value)"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 2 of the 17 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.6",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user pins a note, THE SYSTEM SHALL list it before every unpinned note.",
+      "line": 37,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "before"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+          "name": "REQ-3.6 a pinned note is listed before unpinned notes",
+          "outcome": "passed",
+          "assertions": 1,
+          "file": "test/notes.test.ts",
+          "startLine": 56,
+          "endLine": 60,
+          "assertionLines": [
+            59
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/notes.ts",
+          "lines": [
+            64,
+            65,
+            66
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-3.6 a pinned note is listed before unpinned notes\" passed with 1 real assertion",
+          "at": "test/notes.test.ts:56"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 5 of the 5 mutants they ran"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.7",
+      "requirementId": "REQ-3",
+      "text": "WHEN a user saves a note body longer than 10000 characters, THE SYSTEM SHALL reject the note.",
+      "line": 38,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "longer than"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "10000"
+        },
+        {
+          "kind": "unit",
+          "value": "character"
+        }
+      ],
+      "status": "weak",
+      "reasons": [
+        "\"REQ-3.7 a note body longer than 10000 characters is rejected\" is skipped, so it proves nothing"
+      ],
+      "tests": [
+        {
+          "key": "test/notes.test.ts::REQ-3.7 a note body longer than 10000 characters is rejected",
+          "name": "REQ-3.7 a note body longer than 10000 characters is rejected",
+          "outcome": "skipped",
+          "assertions": 1,
+          "file": "test/notes.test.ts",
+          "startLine": 63,
+          "endLine": 66,
+          "assertionLines": [
+            65
+          ]
+        }
+      ],
+      "code": [],
+      "evidence": [
+        {
+          "kind": "test-skipped",
+          "severity": "problem",
+          "deterministic": true,
+          "message": "\"REQ-3.7 a note body longer than 10000 characters is rejected\" is skipped, so it proves nothing",
+          "at": "test/notes.test.ts:63"
+        },
+        {
+          "kind": "no-mutation-evidence",
+          "severity": "info",
+          "deterministic": true,
+          "message": "no mutation evidence: no mutant ran under its tests"
+        }
+      ],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.1",
+      "requirementId": "REQ-4",
+      "text": "WHEN a user shares a note, THE SYSTEM SHALL create a read-only link.",
+      "line": 43,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "condition",
+          "value": "only"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.2",
+      "requirementId": "REQ-4",
+      "text": "WHEN a shared link is opened more than 7 days after it was made, THE SYSTEM SHALL show \"Link expired\".",
+      "line": 44,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Link expired"
+        },
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "7"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.3",
+      "requirementId": "REQ-4",
+      "text": "WHEN the owner revokes a link, THE SYSTEM SHALL stop serving the note through it.",
+      "line": 45,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "req:REQ-1",
+        "type": "requirement",
+        "label": "REQ-1 Sign in and account lockout"
+      },
+      {
+        "id": "crit:REQ-1.1",
+        "type": "criterion",
+        "label": "REQ-1.1",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user signs in with the right password, THE SYSTEM SHALL return a session token."
+        }
+      },
+      {
+        "id": "test:test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+        "type": "test",
+        "label": "REQ-1.1 signing in with the right password returns a session token",
+        "data": {
+          "file": "test/login.test.ts",
+          "line": 20
+        }
+      },
+      {
+        "id": "result:test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/login.ts:26-81",
+        "type": "code",
+        "label": "src/login.ts:26-81",
+        "data": {
+          "file": "src/login.ts",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-1.1:1",
+        "type": "evidence",
+        "label": "its tests caught 16 of the 35 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-1.2",
+        "type": "criterion",
+        "label": "REQ-1.2",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user fails to sign in 5 times in a row, THE SYSTEM SHALL lock the account."
+        }
+      },
+      {
+        "id": "test:test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "type": "test",
+        "label": "REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "data": {
+          "file": "test/login.test.ts",
+          "line": 26
+        }
+      },
+      {
+        "id": "result:test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-1.2:1",
+        "type": "evidence",
+        "label": "its tests caught 33 of the 51 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-1.2:2",
+        "type": "evidence",
+        "label": "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)",
+        "data": {
+          "kind": "stale-code",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:65"
+        }
+      },
+      {
+        "id": "crit:REQ-1.3",
+        "type": "criterion",
+        "label": "REQ-1.3",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a locked account tries to sign in, THE SYSTEM SHALL refuse with status 423 and the message \"Account locked\"."
+        }
+      },
+      {
+        "id": "test:test/login.test.ts::REQ-1.3 a locked account is refused",
+        "type": "test",
+        "label": "REQ-1.3 a locked account is refused",
+        "data": {
+          "file": "test/login.test.ts",
+          "line": 40
+        }
+      },
+      {
+        "id": "result:test/login.test.ts::REQ-1.3 a locked account is refused",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-1.3:1",
+        "type": "evidence",
+        "label": "its tests caught 25 of the 52 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-1.3:2",
+        "type": "evidence",
+        "label": "mutant at src/login.ts:42 survived: 'Account locked' → \"\"",
+        "data": {
+          "kind": "mutant-survived",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:42"
+        }
+      },
+      {
+        "id": "ev:REQ-1.3:3",
+        "type": "evidence",
+        "label": "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)",
+        "data": {
+          "kind": "stale-code",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:65"
+        }
+      },
+      {
+        "id": "crit:REQ-1.4",
+        "type": "criterion",
+        "label": "REQ-1.4",
+        "status": "weak",
+        "data": {
+          "text": "WHEN an account is locked, THE SYSTEM SHALL keep it locked for 15 minutes."
+        }
+      },
+      {
+        "id": "test:test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+        "type": "test",
+        "label": "REQ-1.4 a locked account stays locked for 15 minutes",
+        "data": {
+          "file": "test/login.test.ts",
+          "line": 48
+        }
+      },
+      {
+        "id": "result:test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-1.4:1",
+        "type": "evidence",
+        "label": "its tests caught 25 of the 48 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-1.4:2",
+        "type": "evidence",
+        "label": "code behind it changed and 1 of 10 mutants on the changed lines survived (stale evidence)",
+        "data": {
+          "kind": "stale-code",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:65"
+        }
+      },
+      {
+        "id": "crit:REQ-1.5",
+        "type": "criterion",
+        "label": "REQ-1.5",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user registers with a password shorter than 8 characters, THE SYSTEM SHALL reject the password."
+        }
+      },
+      {
+        "id": "test:test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+        "type": "test",
+        "label": "REQ-1.5 rejects a password shorter than 8 characters",
+        "data": {
+          "file": "test/login.test.ts",
+          "line": 58
+        }
+      },
+      {
+        "id": "result:test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/login.ts:75-81",
+        "type": "code",
+        "label": "src/login.ts:75-81",
+        "data": {
+          "file": "src/login.ts",
+          "lines": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-1.5:1",
+        "type": "evidence",
+        "label": "its tests caught 1 of the 8 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-1.5:2",
+        "type": "evidence",
+        "label": "mutant at src/login.ts:77 survived: password.length < MIN_PASSWORD_LENGTH → password.length <= MIN_PASSWORD_LENGTH",
+        "data": {
+          "kind": "mutant-survived",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:77"
+        }
+      },
+      {
+        "id": "crit:REQ-1.6",
+        "type": "criterion",
+        "label": "REQ-1.6",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user signs in successfully, THE SYSTEM SHALL reset the count of failed attempts to 0."
+        }
+      },
+      {
+        "id": "test:test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+        "type": "test",
+        "label": "REQ-1.6 a successful sign-in resets the failed attempts",
+        "data": {
+          "file": "test/login.test.ts",
+          "line": 64
+        }
+      },
+      {
+        "id": "result:test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-1.6:0",
+        "type": "evidence",
+        "label": "\"REQ-1.6 a successful sign-in resets the failed attempts\" only trivial assertions (compares a constant with a constant)",
+        "data": {
+          "kind": "trivial-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/login.test.ts:68"
+        }
+      },
+      {
+        "id": "ev:REQ-1.6:1",
+        "type": "evidence",
+        "label": "its tests caught 0 of the 44 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-1.6:2",
+        "type": "evidence",
+        "label": "its tests ran 44 mutants and caught none of them (for example recordSuccess(account); → ; at src/login.ts:48 survived)",
+        "data": {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/login.ts:48"
+        }
+      },
+      {
+        "id": "req:REQ-2",
+        "type": "requirement",
+        "label": "REQ-2 Cart and stock"
+      },
+      {
+        "id": "crit:REQ-2.1",
+        "type": "criterion",
+        "label": "REQ-2.1",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user adds an item to the cart, THE SYSTEM SHALL reduce the stock by the quantity added."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+        "type": "test",
+        "label": "REQ-2.1 adding an item reduces its stock by the quantity added",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 10
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-63",
+        "type": "code",
+        "label": "src/cart.ts:17-63",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.1:1",
+        "type": "evidence",
+        "label": "its tests caught 18 of the 20 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-2.2",
+        "type": "criterion",
+        "label": "REQ-2.2",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user adds more of an item than is in stock, THE SYSTEM SHALL refuse with the message \"Not enough stock\"."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "type": "test",
+        "label": "REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 17
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-49",
+        "type": "code",
+        "label": "src/cart.ts:17-49",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.2:1",
+        "type": "evidence",
+        "label": "its tests caught 16 of the 21 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-2.3",
+        "type": "criterion",
+        "label": "REQ-2.3",
+        "status": "verified",
+        "data": {
+          "text": "WHEN the cart is shown, THE SYSTEM SHALL show a total equal to the sum of price times quantty."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+        "type": "test",
+        "label": "REQ-2.3 the total is the sum of price times quantity",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 24
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-71",
+        "type": "code",
+        "label": "src/cart.ts:17-71",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.3:1",
+        "type": "evidence",
+        "label": "its tests caught 14 of the 22 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-2.4",
+        "type": "criterion",
+        "label": "REQ-2.4",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a cart holds more than 10 items, THE SYSTEM SHALL charge no shipping."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+        "type": "test",
+        "label": "REQ-2.4 a cart with more than 10 items ships free",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 31
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-78",
+        "type": "code",
+        "label": "src/cart.ts:17-78",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.4:1",
+        "type": "evidence",
+        "label": "its tests caught 17 of the 26 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-2.5",
+        "type": "criterion",
+        "label": "REQ-2.5",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user removes an item from the cart, THE SYSTEM SHALL put its quantity back in stock."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+        "type": "test",
+        "label": "REQ-2.5 removing an item puts its quantity back in stock",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 40
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-55",
+        "type": "code",
+        "label": "src/cart.ts:17-55",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.5:0",
+        "type": "evidence",
+        "label": "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
+        "data": {
+          "kind": "no-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/cart.test.ts:40"
+        }
+      },
+      {
+        "id": "ev:REQ-2.5:1",
+        "type": "evidence",
+        "label": "its tests caught 0 of the 23 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-2.5:2",
+        "type": "evidence",
+        "label": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)",
+        "data": {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/cart.ts:31"
+        }
+      },
+      {
+        "id": "crit:REQ-2.6",
+        "type": "criterion",
+        "label": "REQ-2.6",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user checks out, THE SYSTEM SHALL email a confirmation that states the amount due."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+        "type": "test",
+        "label": "REQ-2.6 checking out emails a confirmation with the amount due",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 47
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-102",
+        "type": "code",
+        "label": "src/cart.ts:17-102",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            89,
+            90,
+            91,
+            93,
+            94,
+            95,
+            96,
+            97,
+            100,
+            101,
+            102
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.6:0",
+        "type": "evidence",
+        "label": "\"REQ-2.6 checking out emails a confirmation with the amount due\" only checks that a mock was called, never what it was called with or what came back",
+        "data": {
+          "kind": "trivial-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/cart.test.ts:52"
+        }
+      },
+      {
+        "id": "ev:REQ-2.6:1",
+        "type": "evidence",
+        "label": "its tests caught 1 of the 40 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-2.7",
+        "type": "criterion",
+        "label": "REQ-2.7",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user enters the code \"STUDENT10\", THE SYSTEM SHALL take 10% off the cart total."
+        }
+      },
+      {
+        "id": "test:test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "type": "test",
+        "label": "REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "data": {
+          "file": "test/cart.test.ts",
+          "line": 56
+        }
+      },
+      {
+        "id": "result:test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/cart.ts:17-87",
+        "type": "code",
+        "label": "src/cart.ts:17-87",
+        "data": {
+          "file": "src/cart.ts",
+          "lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.7:1",
+        "type": "evidence",
+        "label": "its tests caught 0 of the 22 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "ev:REQ-2.7:2",
+        "type": "evidence",
+        "label": "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)",
+        "data": {
+          "kind": "mutants-unchecked",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "src/cart.ts:80"
+        }
+      },
+      {
+        "id": "req:REQ-3",
+        "type": "requirement",
+        "label": "REQ-3 Notes"
+      },
+      {
+        "id": "crit:REQ-3.1",
+        "type": "criterion",
+        "label": "REQ-3.1",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user creates a note with a title longer than 80 characters, THE SYSTEM SHALL reject the note."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+        "type": "test",
+        "label": "REQ-3.1 a title longer than 80 characters is rejected",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 9
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/notes.ts:16-31",
+        "type": "code",
+        "label": "src/notes.ts:16-31",
+        "data": {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-3.1:1",
+        "type": "evidence",
+        "label": "its tests caught 5 of the 18 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-3.2",
+        "type": "criterion",
+        "label": "REQ-3.2",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user searches, THE SYSTEM SHALL return every note whose title contains the query, ignoring case."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "type": "test",
+        "label": "REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 15
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/notes.ts:16-40",
+        "type": "code",
+        "label": "src/notes.ts:16-40",
+        "data": {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-3.2:1",
+        "type": "evidence",
+        "label": "its tests caught 5 of the 21 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-3.3",
+        "type": "criterion",
+        "label": "REQ-3.3",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user searches, THE SYSTEM SHALL include archived notes in the results."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.3 search includes archived notes",
+        "type": "test",
+        "label": "REQ-3.3 search includes archived notes",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 23
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.3 search includes archived notes",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/notes.ts:16-45",
+        "type": "code",
+        "label": "src/notes.ts:16-45",
+        "data": {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-3.3:1",
+        "type": "evidence",
+        "label": "its tests caught 14 of the 30 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-3.4",
+        "type": "criterion",
+        "label": "REQ-3.4",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user deletes a note, THE SYSTEM SHALL remove it so it can no longer be opened."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+        "type": "test",
+        "label": "REQ-3.4 a deleted note can no longer be opened",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 36
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/notes.ts:16-49",
+        "type": "code",
+        "label": "src/notes.ts:16-49",
+        "data": {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            47,
+            48,
+            49
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-3.4:0",
+        "type": "evidence",
+        "label": "\"REQ-3.4 a deleted note can no longer be opened\" can never fail: every assertion sits in a try whose catch swallows the failure",
+        "data": {
+          "kind": "swallowed-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/notes.test.ts:41"
+        }
+      },
+      {
+        "id": "ev:REQ-3.4:1",
+        "type": "evidence",
+        "label": "its tests caught 1 of the 24 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-3.5",
+        "type": "criterion",
+        "label": "REQ-3.5",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user exports a note, THE SYSTEM SHALL produce Markdown with the note title as the first heading."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "type": "test",
+        "label": "REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 48
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/notes.ts:16-70",
+        "type": "code",
+        "label": "src/notes.ts:16-70",
+        "data": {
+          "file": "src/notes.ts",
+          "lines": [
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            68,
+            69,
+            70
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-3.5:0",
+        "type": "evidence",
+        "label": "\"REQ-3.5 exports a note as Markdown with its title as the first heading\" only trivial assertions (snapshot of an empty value)",
+        "data": {
+          "kind": "trivial-assertions",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/notes.test.ts:52"
+        }
+      },
+      {
+        "id": "ev:REQ-3.5:1",
+        "type": "evidence",
+        "label": "its tests caught 2 of the 17 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-3.6",
+        "type": "criterion",
+        "label": "REQ-3.6",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a user pins a note, THE SYSTEM SHALL list it before every unpinned note."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+        "type": "test",
+        "label": "REQ-3.6 a pinned note is listed before unpinned notes",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 56
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/notes.ts:64-66",
+        "type": "code",
+        "label": "src/notes.ts:64-66",
+        "data": {
+          "file": "src/notes.ts",
+          "lines": [
+            64,
+            65,
+            66
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-3.6:1",
+        "type": "evidence",
+        "label": "its tests caught 5 of the 5 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-3.7",
+        "type": "criterion",
+        "label": "REQ-3.7",
+        "status": "weak",
+        "data": {
+          "text": "WHEN a user saves a note body longer than 10000 characters, THE SYSTEM SHALL reject the note."
+        }
+      },
+      {
+        "id": "test:test/notes.test.ts::REQ-3.7 a note body longer than 10000 characters is rejected",
+        "type": "test",
+        "label": "REQ-3.7 a note body longer than 10000 characters is rejected",
+        "data": {
+          "file": "test/notes.test.ts",
+          "line": 63
+        }
+      },
+      {
+        "id": "result:test/notes.test.ts::REQ-3.7 a note body longer than 10000 characters is rejected",
+        "type": "result",
+        "label": "skipped",
+        "data": {
+          "outcome": "skipped"
+        }
+      },
+      {
+        "id": "ev:REQ-3.7:0",
+        "type": "evidence",
+        "label": "\"REQ-3.7 a note body longer than 10000 characters is rejected\" is skipped, so it proves nothing",
+        "data": {
+          "kind": "test-skipped",
+          "severity": "problem",
+          "deterministic": true,
+          "at": "test/notes.test.ts:63"
+        }
+      },
+      {
+        "id": "req:REQ-4",
+        "type": "requirement",
+        "label": "REQ-4 Sharing"
+      },
+      {
+        "id": "crit:REQ-4.1",
+        "type": "criterion",
+        "label": "REQ-4.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a user shares a note, THE SYSTEM SHALL create a read-only link."
+        }
+      },
+      {
+        "id": "crit:REQ-4.2",
+        "type": "criterion",
+        "label": "REQ-4.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a shared link is opened more than 7 days after it was made, THE SYSTEM SHALL show \"Link expired\"."
+        }
+      },
+      {
+        "id": "crit:REQ-4.3",
+        "type": "criterion",
+        "label": "REQ-4.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the owner revokes a link, THE SYSTEM SHALL stop serving the note through it."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.1",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.1",
+        "to": "test:test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+        "to": "result:test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+        "type": "result"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.1 signing in with the right password returns a session token",
+        "to": "code:src/login.ts:26-81",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.1",
+        "to": "ev:REQ-1.1:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.2",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.2",
+        "to": "test:test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "to": "result:test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "type": "result"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.2 locks the account after 5 failed sign-ins in a row",
+        "to": "code:src/login.ts:26-81",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.2",
+        "to": "ev:REQ-1.2:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.2",
+        "to": "ev:REQ-1.2:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.3",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "test:test/login.test.ts::REQ-1.3 a locked account is refused",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.3 a locked account is refused",
+        "to": "result:test/login.test.ts::REQ-1.3 a locked account is refused",
+        "type": "result"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.3 a locked account is refused",
+        "to": "code:src/login.ts:26-81",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "ev:REQ-1.3:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "ev:REQ-1.3:2",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "ev:REQ-1.3:3",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.4",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.4",
+        "to": "test:test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+        "to": "result:test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+        "type": "result"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.4 a locked account stays locked for 15 minutes",
+        "to": "code:src/login.ts:26-81",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.4",
+        "to": "ev:REQ-1.4:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.4",
+        "to": "ev:REQ-1.4:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.5",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.5",
+        "to": "test:test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+        "to": "result:test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+        "type": "result"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.5 rejects a password shorter than 8 characters",
+        "to": "code:src/login.ts:75-81",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.5",
+        "to": "ev:REQ-1.5:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.5",
+        "to": "ev:REQ-1.5:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.6",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.6",
+        "to": "test:test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+        "to": "result:test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+        "type": "result"
+      },
+      {
+        "from": "test:test/login.test.ts::REQ-1.6 a successful sign-in resets the failed attempts",
+        "to": "code:src/login.ts:26-81",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.6",
+        "to": "ev:REQ-1.6:0",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.6",
+        "to": "ev:REQ-1.6:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-1.6",
+        "to": "ev:REQ-1.6:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.1",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.1",
+        "to": "test:test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+        "to": "result:test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.1 adding an item reduces its stock by the quantity added",
+        "to": "code:src/cart.ts:17-63",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.1",
+        "to": "ev:REQ-2.1:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.2",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.2",
+        "to": "test:test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "to": "result:test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.2 adding more than the stock is refused with \"Not enough stock\"",
+        "to": "code:src/cart.ts:17-49",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.2",
+        "to": "ev:REQ-2.2:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.3",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.3",
+        "to": "test:test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+        "to": "result:test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.3 the total is the sum of price times quantity",
+        "to": "code:src/cart.ts:17-71",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.3",
+        "to": "ev:REQ-2.3:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.4",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.4",
+        "to": "test:test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+        "to": "result:test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.4 a cart with more than 10 items ships free",
+        "to": "code:src/cart.ts:17-78",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.4",
+        "to": "ev:REQ-2.4:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.5",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.5",
+        "to": "test:test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+        "to": "result:test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.5 removing an item puts its quantity back in stock",
+        "to": "code:src/cart.ts:17-55",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.5",
+        "to": "ev:REQ-2.5:0",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-2.5",
+        "to": "ev:REQ-2.5:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-2.5",
+        "to": "ev:REQ-2.5:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.6",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.6",
+        "to": "test:test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+        "to": "result:test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.6 checking out emails a confirmation with the amount due",
+        "to": "code:src/cart.ts:17-102",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.6",
+        "to": "ev:REQ-2.6:0",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-2.6",
+        "to": "ev:REQ-2.6:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.7",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.7",
+        "to": "test:test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "to": "result:test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "type": "result"
+      },
+      {
+        "from": "test:test/cart.test.ts::REQ-2.7 the code STUDENT10 takes 10% off the cart total",
+        "to": "code:src/cart.ts:17-87",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.7",
+        "to": "ev:REQ-2.7:1",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-2.7",
+        "to": "ev:REQ-2.7:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.1",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.1",
+        "to": "test:test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+        "to": "result:test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+        "type": "result"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.1 a title longer than 80 characters is rejected",
+        "to": "code:src/notes.ts:16-31",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-3.1",
+        "to": "ev:REQ-3.1:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.2",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.2",
+        "to": "test:test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "to": "result:test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "type": "result"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.2 search returns every note whose title contains the query, ignoring case",
+        "to": "code:src/notes.ts:16-40",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-3.2",
+        "to": "ev:REQ-3.2:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.3",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.3",
+        "to": "test:test/notes.test.ts::REQ-3.3 search includes archived notes",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.3 search includes archived notes",
+        "to": "result:test/notes.test.ts::REQ-3.3 search includes archived notes",
+        "type": "result"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.3 search includes archived notes",
+        "to": "code:src/notes.ts:16-45",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-3.3",
+        "to": "ev:REQ-3.3:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.4",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.4",
+        "to": "test:test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+        "to": "result:test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+        "type": "result"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.4 a deleted note can no longer be opened",
+        "to": "code:src/notes.ts:16-49",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-3.4",
+        "to": "ev:REQ-3.4:0",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-3.4",
+        "to": "ev:REQ-3.4:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.5",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.5",
+        "to": "test:test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "to": "result:test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "type": "result"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.5 exports a note as Markdown with its title as the first heading",
+        "to": "code:src/notes.ts:16-70",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-3.5",
+        "to": "ev:REQ-3.5:0",
+        "type": "evidence"
+      },
+      {
+        "from": "crit:REQ-3.5",
+        "to": "ev:REQ-3.5:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.6",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.6",
+        "to": "test:test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+        "to": "result:test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+        "type": "result"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.6 a pinned note is listed before unpinned notes",
+        "to": "code:src/notes.ts:64-66",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-3.6",
+        "to": "ev:REQ-3.6:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.7",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-3.7",
+        "to": "test:test/notes.test.ts::REQ-3.7 a note body longer than 10000 characters is rejected",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/notes.test.ts::REQ-3.7 a note body longer than 10000 characters is rejected",
+        "to": "result:test/notes.test.ts::REQ-3.7 a note body longer than 10000 characters is rejected",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-3.7",
+        "to": "ev:REQ-3.7:0",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.3",
+        "type": "has"
+      }
+    ]
+  },
+  "suggestions": [
+    {
+      "test": "stock goes down again when the same item is added twice",
+      "testFile": "test/cart.test.ts",
+      "criterion": "REQ-2.1",
+      "overlap": 0.76,
+      "sharedLines": 10
+    },
+    {
+      "test": "stock goes down again when the same item is added twice",
+      "testFile": "test/cart.test.ts",
+      "criterion": "REQ-2.2",
+      "overlap": 0.48,
+      "sharedLines": 7
+    },
+    {
+      "test": "a large order ships free",
+      "testFile": "test/cart.test.ts",
+      "criterion": "REQ-2.4",
+      "overlap": 0.91,
+      "sharedLines": 12
+    },
+    {
+      "test": "a large order ships free",
+      "testFile": "test/cart.test.ts",
+      "criterion": "REQ-2.1",
+      "overlap": 0.66,
+      "sharedLines": 10
+    },
+    {
+      "test": "the account unlocks once the lock period is over",
+      "testFile": "test/login.test.ts",
+      "criterion": "REQ-1.4",
+      "overlap": 0.29,
+      "sharedLines": 2
+    },
+    {
+      "test": "a 7 character password cannot be registered",
+      "testFile": "test/login.test.ts",
+      "criterion": "REQ-1.5",
+      "overlap": 0.43,
+      "sharedLines": 1
+    },
+    {
+      "test": "search ignores upper and lower case",
+      "testFile": "test/notes.test.ts",
+      "criterion": "REQ-3.2",
+      "overlap": 0.84,
+      "sharedLines": 4
+    },
+    {
+      "test": "search ignores upper and lower case",
+      "testFile": "test/notes.test.ts",
+      "criterion": "REQ-3.4",
+      "overlap": 0.45,
+      "sharedLines": 1
+    },
+    {
+      "test": "an 81 character title cannot be saved",
+      "testFile": "test/notes.test.ts",
+      "criterion": "REQ-3.1",
+      "overlap": 0.45,
+      "sharedLines": 1
+    }
+  ],
+  "unlinkedTests": 6,
+  "warnings": [],
+  "durationMs": 183
+}
