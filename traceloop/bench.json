@@ -1,6 +1,6 @@
 {
   "schema": "traceloop/bench@1",
-  "generatedAt": "2026-12-11T04:49:04.356Z",
+  "generatedAt": "2026-12-11T04:50:07.532Z",
   "metrics": [
     {
       "name": "Weak-test catch rate",
@@ -15,10 +15,10 @@
       "name": "False Weak on good tests",
       "measuredOn": "10 good tests",
       "target": "At most 1 of 10",
-      "hit": 2,
+      "hit": 0,
       "of": 10,
-      "pass": false,
-      "value": "2 of 10",
+      "pass": true,
+      "value": "0 of 10",
       "lowerIsBetter": true
     },
     {
@@ -34,10 +34,10 @@
       "name": "Right stale-line pointer",
       "measuredOn": "6 meaning changes",
       "target": "At least 5 of 6",
-      "hit": 5,
+      "hit": 6,
       "of": 6,
       "pass": true,
-      "value": "5 of 6"
+      "value": "6 of 6"
     },
     {
       "name": "Harmless edits ignored",
@@ -89,10 +89,10 @@
       "name": "Run time",
       "measuredOn": "Trap repo",
       "target": "TraceLoop under 30 s; mutation under 5 min",
-      "hit": 27,
-      "of": 8439,
+      "hit": 51,
+      "of": 14170,
       "pass": true,
-      "value": "TraceLoop 0.03 s; mutation 8.4 s"
+      "value": "TraceLoop 0.05 s; mutation 14.2 s"
     }
   ],
   "cases": [
@@ -177,15 +177,15 @@
       "metric": "good",
       "id": "REQ-1.2",
       "expected": "verified",
-      "got": "weak",
-      "ok": false
+      "got": "verified",
+      "ok": true
     },
     {
       "metric": "good",
       "id": "REQ-1.4",
       "expected": "verified",
-      "got": "weak",
-      "ok": false
+      "got": "verified",
+      "ok": true
     },
     {
       "metric": "good",
@@ -261,8 +261,8 @@
       "metric": "stale-line",
       "id": "D2 REQ-1.4",
       "expected": "test/login.test.ts:51",
-      "got": "test/login.test.ts:44, test/login.test.ts:46, test/login.test.ts:41",
-      "ok": false
+      "got": "test/login.test.ts:51, test/login.test.ts:53, test/login.test.ts:48",
+      "ok": true
     },
     {
       "metric": "drift",
@@ -387,7 +387,7 @@
       "metric": "link",
       "id": "the account unlocks once the lock period is over",
       "expected": "REQ-1.4",
-      "got": "REQ-1.4 (29%)",
+      "got": "REQ-1.4 (30%)",
       "ok": true
     },
     {
@@ -422,7 +422,7 @@
       "metric": "link",
       "id": "an 81 character title cannot be saved",
       "expected": "REQ-3.1",
-      "got": "REQ-3.1 (45%)",
+      "got": "REQ-3.1 (46%)",
       "ok": true
     }
   ],
