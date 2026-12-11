@@ -1,18 +1,18 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-11T04:48:01.391Z",
+  "generatedAt": "2026-12-11T04:54:50.780Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "6612550aa2db41759b442aa93ebf478d12cfd663",
+    "sha": "8904b85fa69aca50253d18f59dc678bcdff0a951",
     "ref": "refs/pull/14/merge",
     "branch": "demo/3-code-changed-tests-not",
     "pr": 14,
     "event": "pull_request",
-    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
+    "baseSha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0"
   },
   "summary": {
     "total": 23,
@@ -1445,7 +1445,7 @@
       ],
       "status": "weak",
       "reasons": [
-        "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)"
+        "its tests ran 22 mutants and caught none of them (for example rate === undefined → false at src/cart.ts:82 survived)"
       ],
       "tests": [
         {
@@ -1513,8 +1513,8 @@
           "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/cart.ts:80",
-          "message": "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)"
+          "at": "src/cart.ts:82",
+          "message": "its tests ran 22 mutants and caught none of them (for example rate === undefined → false at src/cart.ts:82 survived)"
         }
       ],
       "touched": false,
@@ -3090,12 +3090,12 @@
       {
         "id": "ev:REQ-2.7:2",
         "type": "evidence",
-        "label": "its tests ran 22 mutants and caught none of them (for example the block at line 80 emptied at src/cart.ts:80 survived)",
+        "label": "its tests ran 22 mutants and caught none of them (for example rate === undefined → false at src/cart.ts:82 survived)",
         "data": {
           "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/cart.ts:80"
+          "at": "src/cart.ts:82"
         }
       },
       {
@@ -4203,5 +4203,5 @@
   ],
   "unlinkedTests": 6,
   "warnings": [],
-  "durationMs": 183
+  "durationMs": 72
 }
