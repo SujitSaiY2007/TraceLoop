@@ -40,6 +40,8 @@ jobs:
       - name: Trap repo tests (ordinary CI stays green on purpose)
         run: npm test -w trap-repo
       - name: Benchmark against the trap repo's labels
+        # Demo PRs (demo/... branches) change the trap repo on purpose, so its labels no longer match.
+        if: ${{ !startsWith(github.head_ref, 'demo/') }}
         run: node packages/engine/dist/cli.js bench --trap examples/trap-repo --json reports/bench.json --markdown reports/bench.md
       - name: TraceLoop checks TraceLoop
         uses: ./                  # other repos: SujitSaiY2007/TraceLoop@v1

@@ -41,13 +41,11 @@ jobs:
       - run: npm ci
       - run: npm run test:junit -w trap-repo
         continue-on-error: true
-      - uses: actions/cache@v5     # keeps Stryker's incremental file between runs
-        with:
-          path: examples/trap-repo/reports/stryker-incremental.json
-          key: stryker-trap-${{ github.sha }}
-          restore-keys: stryker-trap-
-      - name: Mutation testing (Stryker, incremental)
-        run: npx stryker run --incremental --reporters json,clear-text
+      # A full run, not --incremental: incremental reuses old results, so a test added
+      # in the PR is missing from killedBy and TraceLoop would misattribute mutants.
+      # The trap repo is small, so a full run takes about 10 s.
+      - name: Mutation testing (Stryker)
+        run: npx stryker run --reporters json,clear-text
         working-directory: examples/trap-repo
         continue-on-error: true
       - uses: ./
