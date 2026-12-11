@@ -70,7 +70,7 @@ Three rules hold everywhere:
      - uses: actions/checkout@v5
        with: { fetch-depth: 0 }
      - run: npx vitest run --reporter=junit --outputFile.junit=reports/junit.xml
-     - run: npx stryker run --incremental --reporters json   # optional: mutation evidence (JS/TS)
+     - run: npx stryker run --reporters json                 # optional: mutation evidence (JS/TS)
        continue-on-error: true
      - uses: SujitSaiY2007/TraceLoop@main
        if: ${{ !cancelled() }}
