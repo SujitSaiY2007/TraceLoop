@@ -228,5 +228,23 @@
     "branch": "demo/3-code-changed-tests-not",
     "pr": 14,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-11T04-54-51-156Z-8ced8a4.json",
+    "generatedAt": "2026-12-11T04:54:51.156Z",
+    "kept": 11,
+    "total": 23,
+    "byStatus": {
+      "verified": 11,
+      "weak": 9,
+      "failing": 0,
+      "untested": 3,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "8ced8a40a49dc91b5a3982651e939a5977330158",
+    "branch": "demo/4-unrelated-change",
+    "pr": 15,
+    "event": "pull_request"
   }
 ]

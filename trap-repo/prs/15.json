@@ -1,25 +1,25 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-11T04:47:52.388Z",
+  "generatedAt": "2026-12-11T04:54:51.156Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "f28d58bc66e31f70fdfef298e9340c81020a74d0",
+    "sha": "8ced8a40a49dc91b5a3982651e939a5977330158",
     "ref": "refs/pull/15/merge",
     "branch": "demo/4-unrelated-change",
     "pr": 15,
     "event": "pull_request",
-    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
+    "baseSha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0"
   },
   "summary": {
     "total": 23,
-    "kept": 8,
+    "kept": 11,
     "byStatus": {
-      "verified": 8,
-      "weak": 12,
+      "verified": 11,
+      "weak": 9,
       "failing": 0,
       "untested": 3,
       "reverify": 0
@@ -52,18 +52,6 @@
       },
       {
         "id": "REQ-2.7",
-        "status": "weak"
-      },
-      {
-        "id": "REQ-3.1",
-        "status": "weak"
-      },
-      {
-        "id": "REQ-3.2",
-        "status": "weak"
-      },
-      {
-        "id": "REQ-3.3",
         "status": "weak"
       },
       {
@@ -1199,7 +1187,7 @@
       "status": "weak",
       "reasons": [
         "\"REQ-2.5 removing an item puts its quantity back in stock\" has no assertions",
-        "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
+        "its tests ran 23 mutants and caught none of them (for example this.available(sku) + qty → this.available(sku) - qty at src/cart.ts:32 survived)"
       ],
       "tests": [
         {
@@ -1264,8 +1252,8 @@
           "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/cart.ts:31",
-          "message": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)"
+          "at": "src/cart.ts:32",
+          "message": "its tests ran 23 mutants and caught none of them (for example this.available(sku) + qty → this.available(sku) - qty at src/cart.ts:32 survived)"
         }
       ],
       "touched": false,
@@ -1513,9 +1501,9 @@
           "value": "character"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1563,17 +1551,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 9 of the 18 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25",
-          "message": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "message": "its tests caught 5 of the 18 mutants they ran"
         }
       ],
       "touched": false,
@@ -1595,9 +1573,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1648,17 +1626,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 9 of the 21 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25",
-          "message": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "message": "its tests caught 5 of the 21 mutants they ran"
         }
       ],
       "touched": false,
@@ -1680,9 +1648,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -1744,17 +1712,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 18 of the 30 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25",
-          "message": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "message": "its tests caught 14 of the 30 mutants they ran"
         }
       ],
       "touched": false,
@@ -1786,8 +1744,7 @@
       ],
       "status": "weak",
       "reasons": [
-        "\"REQ-3.4 a deleted note can no longer be opened\" can never fail: every assertion sits in a try whose catch swallows the failure",
-        "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH"
+        "\"REQ-3.4 a deleted note can no longer be opened\" can never fail: every assertion sits in a try whose catch swallows the failure"
       ],
       "tests": [
         {
@@ -1837,17 +1794,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 5 of the 24 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25",
-          "message": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "message": "its tests caught 1 of the 24 mutants they ran"
         }
       ],
       "touched": false,
@@ -1871,8 +1818,7 @@
       ],
       "status": "weak",
       "reasons": [
-        "\"REQ-3.5 exports a note as Markdown with its title as the first heading\" only trivial assertions (snapshot of an empty value)",
-        "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH"
+        "\"REQ-3.5 exports a note as Markdown with its title as the first heading\" only trivial assertions (snapshot of an empty value)"
       ],
       "tests": [
         {
@@ -1919,17 +1865,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 6 of the 17 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25",
-          "message": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-          "data": {
-            "mutator": "EqualityOperator"
-          }
+          "message": "its tests caught 2 of the 17 mutants they ran"
         }
       ],
       "touched": false,
@@ -2883,12 +2819,12 @@
       {
         "id": "ev:REQ-2.5:2",
         "type": "evidence",
-        "label": "its tests ran 23 mutants and caught none of them (for example the block at line 31 emptied at src/cart.ts:31 survived)",
+        "label": "its tests ran 23 mutants and caught none of them (for example this.available(sku) + qty → this.available(sku) - qty at src/cart.ts:32 survived)",
         "data": {
           "kind": "mutants-unchecked",
           "severity": "problem",
           "deterministic": true,
-          "at": "src/cart.ts:31"
+          "at": "src/cart.ts:32"
         }
       },
       {
@@ -3091,7 +3027,7 @@
         "id": "crit:REQ-3.1",
         "type": "criterion",
         "label": "REQ-3.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a user creates a note with a title longer than 80 characters, THE SYSTEM SHALL reject the note."
         }
@@ -3138,7 +3074,7 @@
       {
         "id": "ev:REQ-3.1:1",
         "type": "evidence",
-        "label": "its tests caught 9 of the 18 mutants they ran",
+        "label": "its tests caught 5 of the 18 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -3146,21 +3082,10 @@
         }
       },
       {
-        "id": "ev:REQ-3.1:2",
-        "type": "evidence",
-        "label": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25"
-        }
-      },
-      {
         "id": "crit:REQ-3.2",
         "type": "criterion",
         "label": "REQ-3.2",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a user searches, THE SYSTEM SHALL return every note whose title contains the query, ignoring case."
         }
@@ -3211,7 +3136,7 @@
       {
         "id": "ev:REQ-3.2:1",
         "type": "evidence",
-        "label": "its tests caught 9 of the 21 mutants they ran",
+        "label": "its tests caught 5 of the 21 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -3219,21 +3144,10 @@
         }
       },
       {
-        "id": "ev:REQ-3.2:2",
-        "type": "evidence",
-        "label": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25"
-        }
-      },
-      {
         "id": "crit:REQ-3.3",
         "type": "criterion",
         "label": "REQ-3.3",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a user searches, THE SYSTEM SHALL include archived notes in the results."
         }
@@ -3291,22 +3205,11 @@
       {
         "id": "ev:REQ-3.3:1",
         "type": "evidence",
-        "label": "its tests caught 18 of the 30 mutants they ran",
+        "label": "its tests caught 14 of the 30 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-3.3:2",
-        "type": "evidence",
-        "label": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25"
         }
       },
       {
@@ -3377,22 +3280,11 @@
       {
         "id": "ev:REQ-3.4:1",
         "type": "evidence",
-        "label": "its tests caught 5 of the 24 mutants they ran",
+        "label": "its tests caught 1 of the 24 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-3.4:2",
-        "type": "evidence",
-        "label": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25"
         }
       },
       {
@@ -3460,22 +3352,11 @@
       {
         "id": "ev:REQ-3.5:1",
         "type": "evidence",
-        "label": "its tests caught 6 of the 17 mutants they ran",
+        "label": "its tests caught 2 of the 17 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-3.5:2",
-        "type": "evidence",
-        "label": "mutant at src/notes.ts:25 survived: body.length > MAX_BODY_LENGTH → body.length >= MAX_BODY_LENGTH",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/notes.ts:25"
         }
       },
       {
@@ -3989,11 +3870,6 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-3.1",
-        "to": "ev:REQ-3.1:2",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.2",
         "type": "has"
@@ -4019,11 +3895,6 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-3.2",
-        "to": "ev:REQ-3.2:2",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.3",
         "type": "has"
@@ -4046,11 +3917,6 @@
       {
         "from": "crit:REQ-3.3",
         "to": "ev:REQ-3.3:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.3",
-        "to": "ev:REQ-3.3:2",
         "type": "evidence"
       },
       {
@@ -4084,11 +3950,6 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-3.4",
-        "to": "ev:REQ-3.4:2",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.5",
         "type": "has"
@@ -4116,11 +3977,6 @@
       {
         "from": "crit:REQ-3.5",
         "to": "ev:REQ-3.5:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.5",
-        "to": "ev:REQ-3.5:2",
         "type": "evidence"
       },
       {
@@ -4229,35 +4085,42 @@
       "sharedLines": 1
     },
     {
+      "test": "word count ignores extra spaces",
+      "testFile": "test/notes.test.ts",
+      "criterion": "REQ-3.4",
+      "overlap": 0.34,
+      "sharedLines": 1
+    },
+    {
+      "test": "word count ignores extra spaces",
+      "testFile": "test/notes.test.ts",
+      "criterion": "REQ-3.2",
+      "overlap": 0.28,
+      "sharedLines": 2
+    },
+    {
       "test": "search ignores upper and lower case",
       "testFile": "test/notes.test.ts",
       "criterion": "REQ-3.2",
-      "overlap": 0.9,
-      "sharedLines": 6
+      "overlap": 0.84,
+      "sharedLines": 4
     },
     {
       "test": "search ignores upper and lower case",
       "testFile": "test/notes.test.ts",
       "criterion": "REQ-3.4",
-      "overlap": 0.74,
-      "sharedLines": 3
+      "overlap": 0.44,
+      "sharedLines": 1
     },
     {
       "test": "an 81 character title cannot be saved",
       "testFile": "test/notes.test.ts",
       "criterion": "REQ-3.1",
-      "overlap": 0.54,
-      "sharedLines": 2
-    },
-    {
-      "test": "an 81 character title cannot be saved",
-      "testFile": "test/notes.test.ts",
-      "criterion": "REQ-3.4",
-      "overlap": 0.45,
-      "sharedLines": 2
+      "overlap": 0.46,
+      "sharedLines": 1
     }
   ],
   "unlinkedTests": 7,
   "warnings": [],
-  "durationMs": 48
+  "durationMs": 62
 }
