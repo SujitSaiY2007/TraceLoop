@@ -440,5 +440,23 @@
     "branch": "demo/3-code-changed-tests-not",
     "pr": 14,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-11T04-49-04-950Z-d7a2730.json",
+    "generatedAt": "2026-12-11T04:49:04.950Z",
+    "kept": 26,
+    "total": 26,
+    "byStatus": {
+      "verified": 26,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "d7a27302f8ad9aaa116fc35a3e0a038cf4849660",
+    "branch": "demo/1-always-passing-test",
+    "pr": 12,
+    "event": "pull_request"
   }
 ]
