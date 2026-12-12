@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-10T16:59:12.490Z",
+  "method": "static: test files read as data, nothing installed or run",
+  "projects": [
+    {
+      "name": "humanize",
+      "files": 6,
+      "tests": 70,
+      "analysed": 70,
+      "withRealAssertions": 55,
+      "problems": {
+        "no-assertions": 15
+      },
+      "flagged": [
+        "test_benchmarks.py:24 test_apnumber: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:28 test_clamp: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:32 test_fractional: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:36 test_intcomma: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:40 test_intword: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:44 test_metric: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:48 test_natural_list: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:52 test_naturaldate: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:56 test_naturalday: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:60 test_naturaldelta: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:64 test_naturalsize: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:68 test_naturaltime: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:73 test_ordinal: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:77 test_precisedelta: no-assertions (the test has no assertions)",
+        "test_benchmarks.py:81 test_scientific: no-assertions (the test has no assertions)"
+      ],
+      "source": "humanize 4.17.0 (PyPI sdist, pytest)"
+    },
+    {
+      "name": "python-slugify",
+      "files": 7,
+      "tests": 141,
+      "analysed": 141,
+      "withRealAssertions": 140,
+      "problems": {
+        "no-assertions": 1
+      },
+      "flagged": [
+        "test_release.py:132 test_readme_examples: no-assertions (the test has no assertions)"
+      ],
+      "source": "python-slugify 9.2.1 (PyPI sdist, pytest + unittest)"
+    },
+    {
+      "name": "minimist",
+      "files": 15,
+      "tests": 61,
+      "analysed": 61,
+      "withRealAssertions": 61,
+      "problems": {},
+      "flagged": [],
+      "source": "minimist 1.2.8 (npm tarball, tape)"
+    },
+    {
+      "name": "qs",
+      "files": 4,
+      "tests": 19,
+      "analysed": 19,
+      "withRealAssertions": 19,
+      "problems": {},
+      "flagged": [],
+      "source": "qs 6.17.2 (npm tarball, tape)"
+    }
+  ]
+}

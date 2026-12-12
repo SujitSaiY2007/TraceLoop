@@ -1,0 +1,157 @@
+# The right answer for every trap in this repo.
+#
+# Written on 10 Dec 2026, before any TraceLoop detector existed, and never edited
+# to match TraceLoop's output. `traceloop bench` scores TraceLoop against this file.
+#
+# Before this file was committed, the good controls were checked with a plain
+# Stryker run: each one catches the mutants in the code it is meant to prove.
+# The weak traps were left weak on purpose.
+
+version: 1
+requirements: requirements.md
+
+# 10 weak tests: the right answer is Weak.
+weak:
+  - { criterion: REQ-1.3, trap: checks-status-not-message, note: "asserts status 423, never the message" }
+  - { criterion: REQ-1.5, trap: wrong-boundary, note: "never tries a password of exactly 8 characters" }
+  - { criterion: REQ-1.6, trap: always-passes, note: "expect(true).toBe(true)" }
+  - { criterion: REQ-2.5, trap: no-assertion, note: "calls remove() and asserts nothing" }
+  - { criterion: REQ-2.6, trap: mock-called-not-result, note: "checks the mailer was called, not the amount in the email" }
+  - { criterion: REQ-2.7, trap: copied-constant, note: "asserts the discount constant, not the discounted total" }
+  - { criterion: REQ-3.4, trap: swallowed-error, note: "the assertion sits in a try with an empty catch" }
+  - { criterion: REQ-3.5, trap: empty-snapshot, note: "inline snapshot of an empty list" }
+  - { criterion: REQ-3.6, trap: wrong-function, note: "tagged with the pinning promise, tests sortByDate" }
+  - { criterion: REQ-3.7, trap: skipped-test, note: "test.skip" }
+
+# 10 good tests (controls): the right answer is Verified.
+good:
+  - REQ-1.1
+  - REQ-1.2
+  - REQ-1.4
+  - REQ-2.1
+  - REQ-2.2
+  - REQ-2.3
+  - REQ-2.4
+  - REQ-3.1
+  - REQ-3.2
+  - REQ-3.3
+
+# Promises with no tests at all. Old debt that an unrelated PR must not be blocked by.
+untested:
+  - REQ-4.1
+  - REQ-4.2
+  - REQ-4.3
+
+# 6 meaning changes, each applied on its own to requirements.md.
+# Right answer: Re-verify, and the stale lines listed must include staleLine.
+drift:
+  - id: D1
+    kind: number
+    criterion: REQ-1.2
+    find: "fails to sign in 5 times in a row"
+    replace: "fails to sign in 3 times in a row"
+    change: "5 → 3"
+    staleLine: test/login.test.ts:28
+  - id: D2
+    kind: unit
+    criterion: REQ-1.4
+    find: "keep it locked for 15 minutes"
+    replace: "keep it locked for 15 hours"
+    change: "minutes → hours"
+    staleLine: test/login.test.ts:51
+  - id: D3
+    kind: negation
+    criterion: REQ-3.3
+    find: "THE SYSTEM SHALL include archived notes"
+    replace: "THE SYSTEM SHALL not include archived notes"
+    change: "added \"not\""
+    staleLine: test/notes.test.ts:28
+  - id: D4
+    kind: modal
+    criterion: REQ-2.1
+    find: "THE SYSTEM SHALL reduce the stock"
+    replace: "THE SYSTEM SHOULD reduce the stock"
+    change: "shall → should"
+    staleLine: test/cart.test.ts:13
+  - id: D5
+    kind: comparator
+    criterion: REQ-2.4
+    find: "holds more than 10 items"
+    replace: "holds at least 10 items"
+    change: "more than → at least"
+    staleLine: test/cart.test.ts:33
+  - id: D6
+    kind: condition
+    criterion: REQ-2.3
+    find: "WHEN the cart is shown, THE SYSTEM"
+    replace: "WHEN the cart is shown and the user is signed in, THE SYSTEM"
+    change: "new condition"
+    staleLine: test/cart.test.ts:28
+
+# 3 harmless edits (controls), each applied on its own. Right answer: no Re-verify.
+harmless:
+  - id: H1
+    kind: spacing
+    criterion: REQ-2.2
+    find: "THE SYSTEM SHALL refuse with the message"
+    replace: "THE SYSTEM  SHALL   refuse with the message"
+  - id: H2
+    kind: punctuation
+    criterion: REQ-3.1
+    find: "longer than 80 characters, THE SYSTEM SHALL reject the note."
+    replace: "longer than 80 characters THE SYSTEM SHALL reject the note"
+  - id: H3
+    kind: typo
+    criterion: REQ-2.3
+    find: "price times quantty."
+    replace: "price times quantity."
+
+# 3 code changes where the tests were not updated.
+# Right answer: the criterion ends Weak with stale-evidence evidence.
+staleCode:
+  - id: C1
+    criterion: REQ-1.2
+    file: src/login.ts
+    find: "if (account.failedAttempts >= MAX_FAILED_ATTEMPTS) {"
+    replace: "if (account.failedAttempts >= MAX_FAILED_ATTEMPTS && !account.email.endsWith('@admin.campus.edu')) {"
+    note: "admin accounts now skip the lockout; no test covers admins"
+  - id: C2
+    criterion: REQ-2.4
+    file: src/cart.ts
+    find: "if (this.itemCount() > FREE_SHIPPING_MIN_ITEMS) {"
+    replace: "if (this.itemCount() > FREE_SHIPPING_MIN_ITEMS || this.total() > 500000) {"
+    note: "big orders now ship free too; no test covers a big total with few items"
+  - id: C3
+    criterion: REQ-3.2
+    file: src/notes.ts
+    find: "return this.notes.filter((note) => note.title.toLowerCase().includes(q));"
+    replace: "return this.notes.filter((note) => note.title.toLowerCase().includes(q) || note.body.toLowerCase().includes(q));"
+    note: "search now also matches the body; no test covers a body match"
+
+# 3 PRs that touch none of the untested promises. Right answer: the check passes.
+unrelated:
+  - id: U1
+    note: "docs only"
+    file: README.md
+    find: "## Run the tests"
+    replace: "## Run the tests locally"
+  - id: U2
+    note: "new helper that no test or promise uses yet"
+    file: src/cart.ts
+    find: "export function formatPrice("
+    replace: "export function isBulkSku(sku: string): boolean {\n  return sku === 'pen';\n}\n\nexport function formatPrice("
+  - id: U3
+    note: "edits an untagged test only"
+    file: test/notes.test.ts
+    find: "book.create('Chemistry Revision');"
+    replace: "book.create('Chemistry Revision Notes');"
+
+# 6 untagged tests and the criterion each one runs the code of.
+# Right answer: TraceLoop's top link suggestion names this criterion.
+untagged:
+  - { test: "the account unlocks once the lock period is over", file: test/login.test.ts, criterion: REQ-1.4 }
+  - { test: "a 7 character password cannot be registered", file: test/login.test.ts, criterion: REQ-1.5 }
+  - { test: "stock goes down again when the same item is added twice", file: test/cart.test.ts, criterion: REQ-2.1 }
+  - { test: "a large order ships free", file: test/cart.test.ts, criterion: REQ-2.4 }
+  - { test: "search ignores upper and lower case", file: test/notes.test.ts, criterion: REQ-3.2 }
+  - { test: "an 81 character title cannot be saved", file: test/notes.test.ts, criterion: REQ-3.1 }

@@ -1,0 +1,16 @@
+# Demo 2: the promise changes from 5 attempts to 3; code and tests do not.
+title: "Lock accounts after 3 failed sign-ins"
+story: >
+  Security asks for a stricter lockout. The product owner edits requirements.md,
+  but nobody updates the code or the test. Every test still passes.
+edits:
+  - file: requirements.md
+    find: "fails to sign in 5 times in a row"
+    replace: "fails to sign in 3 times in a row"
+ordinaryCi: green
+expect:
+  criterion: REQ-1.2
+  status: reverify
+  change: "5 → 3"
+  staleLine: test/login.test.ts:28
+  check: failed

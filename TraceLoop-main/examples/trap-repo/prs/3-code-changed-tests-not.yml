@@ -1,0 +1,16 @@
+# Demo 3: the lock check is rewritten but its tests are not updated.
+title: "Let admin accounts skip the lockout"
+story: >
+  Support staff keep locking themselves out, so a developer adds an admin bypass
+  to the lock check. The existing tests still pass because none of them uses an
+  admin account.
+edits:
+  - file: src/login.ts
+    find: "if (account.failedAttempts >= MAX_FAILED_ATTEMPTS) {"
+    replace: "if (account.failedAttempts >= MAX_FAILED_ATTEMPTS && !account.email.endsWith('@admin.campus.edu')) {"
+ordinaryCi: green
+expect:
+  criterion: REQ-1.2
+  status: weak
+  evidence: stale-code
+  check: failed

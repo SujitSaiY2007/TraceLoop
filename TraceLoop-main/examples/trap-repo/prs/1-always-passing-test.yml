@@ -1,0 +1,25 @@
+# Demo 1: a test that always passes is linked to the lockout promise.
+title: "Speed up the lockout test"
+story: >
+  A developer "simplifies" the REQ-1.2 test so it runs faster. It still calls
+  signIn 5 times, but now only checks that the auth service exists.
+edits:
+  - file: test/login.test.ts
+    find: |
+      const attempts = 5;
+        expect(auth.signIn(EMAIL, 'wrong-password')).toEqual({ ok: false, status: 401, message: 'Wrong email or password' });
+        for (let i = 2; i < attempts; i++) auth.signIn(EMAIL, 'wrong-password');
+        expect(auth.isLocked(EMAIL)).toBe(false);
+        auth.signIn(EMAIL, 'wrong-password');
+        expect(auth.isLocked(EMAIL)).toBe(true);
+        expect(auth.failedAttempts(EMAIL)).toBe(attempts);
+        expect(auth.isLocked('nobody@campus.edu')).toBe(false);
+        expect(auth.failedAttempts('nobody@campus.edu')).toBe(0);
+    replace: |
+      for (let i = 0; i < 5; i++) auth.signIn(EMAIL, 'wrong-password');
+        expect(auth).toBeDefined();
+ordinaryCi: green
+expect:
+  criterion: REQ-1.2
+  status: weak
+  check: failed
