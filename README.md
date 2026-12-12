@@ -138,3 +138,18 @@ docs/adr               short decision records
 ## License
 
 MIT
+
+
+## Public live demo (Render)
+
+TraceLoop can run as a browser-based live demo. The Render Web Service serves the dashboard and exposes a guarded `POST /api/run` endpoint. The endpoint runs the bundled trap-repository tests, then invokes the real TraceLoop engine and refreshes the report shown in the dashboard. It does not accept arbitrary shell commands or arbitrary repository URLs.
+
+Render configuration:
+
+- Runtime: Node
+- Build command: `npm ci && npm run build && npm run build -w @traceloop/dashboard`
+- Start command: `node server/index.js`
+- Health check path: `/api/health`
+- Instance: Free is sufficient for an on-demand demonstration (expect a cold start after inactivity).
+
+The live demo runs the deterministic bundled fixture. It is not a hosted GitHub integration and does not continuously monitor external repositories.

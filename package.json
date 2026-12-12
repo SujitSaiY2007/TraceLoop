@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:junit": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit/engine.xml",
     "mutation:self": "stryker run",
-    "traceloop": "node packages/engine/dist/cli.js"
+    "traceloop": "node packages/engine/dist/cli.js",
+    "start": "node server/index.js"
   },
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
