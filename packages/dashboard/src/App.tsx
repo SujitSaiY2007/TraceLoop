@@ -79,6 +79,28 @@ export function App() {
   const [report, setReport] = useState<Report | null>(null);
   const [bench, setBench] = useState<Bench | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [running, setRunning] = useState(false);
+  const [runMessage, setRunMessage] = useState<string>('');
+
+  async function runLiveAnalysis() {
+    setRunning(true);
+    setRunMessage('Running the TraceLoop engine against the bundled demonstration repository…');
+    try {
+      const response = await fetch('/api/run', { method: 'POST' });
+      const result = await response.json() as { ok: boolean; message?: string; logs?: string };
+      if (!response.ok || !result.ok) throw new Error(result.message ?? 'Analysis failed');
+      setRunMessage(`Analysis complete.\n${result.logs ?? ''}`);
+      const m = await getJson<Manifest>('manifest.json');
+      setManifest(m);
+      setProjectName(m.projects[0]?.name ?? '');
+      setSource('latest');
+      setError(null);
+    } catch (e) {
+      setRunMessage(`Analysis failed: ${(e as Error).message}`);
+    } finally {
+      setRunning(false);
+    }
+  }
 
   useEffect(() => {
     getJson<Manifest>('manifest.json')
@@ -149,6 +171,13 @@ export function App() {
               ))}
             </select>
           </label>
+        </div>
+        <div className="live-run">
+          <button type="button" onClick={runLiveAnalysis} disabled={running}>
+            {running ? 'Running TraceLoop…' : '▶ Run Live Analysis'}
+          </button>
+          <span>Runs the real TraceLoop engine on the built-in demo project.</span>
+          {runMessage && <pre className="run-message" role="status">{runMessage}</pre>}
         </div>
       </header>
 

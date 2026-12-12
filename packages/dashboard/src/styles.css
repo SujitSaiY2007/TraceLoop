@@ -159,3 +159,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) {
   .tile { border: 1px solid CanvasText; }
 }
+
+
+.live-run { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.live-run button { border: 0; border-radius: 8px; padding: .8rem 1.1rem; background: var(--accent, #7c5cff); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.live-run button:disabled { opacity: .65; cursor: wait; }
+.live-run > span { color: var(--muted, #888); font-size: .9rem; }
+.run-message { flex-basis: 100%; max-height: 180px; overflow: auto; white-space: pre-wrap; padding: .8rem; border-radius: 8px; background: var(--surface, #171717); color: inherit; font-size: .8rem; }
