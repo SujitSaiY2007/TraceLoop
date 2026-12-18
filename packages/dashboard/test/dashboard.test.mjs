@@ -61,3 +61,20 @@ test('REQ-5.3 clicking a criterion opens its evidence', async () => {
   assert.equal(await page.getAttribute('.tile[aria-label^="REQ-1.3:"]', 'aria-pressed'), 'true');
   await page.close();
 });
+
+test('the brand hero shows the tagline and the theme toggle switches light and dark', async () => {
+  const page = await browser.newPage({ colorScheme: 'light' });
+  await page.goto(`http://localhost:${port}/`);
+  await page.waitForSelector('.hero');
+  assert.match(await page.textContent('.hero .tagline'), /Passing tests aren't proof\.\s*TraceLoop is\./);
+  assert.equal(await page.getAttribute('link[rel="icon"]', 'href'), './brand/favicon.png');
+  const page1 = await page.evaluate(() => getComputedStyle(document.querySelector('.viz-root')).backgroundColor);
+  await page.click('button.theme'); // Auto -> Light
+  await page.click('button.theme'); // Light -> Dark
+  assert.equal(await page.getAttribute('html', 'data-theme'), 'dark');
+  const page2 = await page.evaluate(() => getComputedStyle(document.querySelector('.viz-root')).backgroundColor);
+  assert.notEqual(page1, page2);
+  await page.reload();
+  assert.equal(await page.getAttribute('html', 'data-theme'), 'dark', 'the chosen theme is remembered');
+  await page.close();
+});
