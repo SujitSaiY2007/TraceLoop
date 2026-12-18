@@ -1665,5 +1665,379 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-18T12:41:38.562Z"
+  },
+  "1fcfccd64ebf3318aebde6632ba8a3d0": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN TraceLoop reads requirements.md",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 25
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 58
+            }
+          ],
+          "note": "Tests parseRequirements with requirements.md contents."
+        },
+        {
+          "clause": "RECORD every criterion's ID",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 26
+            }
+          ],
+          "note": "Asserts the extracted criteria IDs."
+        },
+        {
+          "clause": "RECORD every criterion's wording",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 33
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 45
+            }
+          ],
+          "note": "Asserts the criterion text/wording."
+        },
+        {
+          "clause": "RECORD every criterion's meaning words",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 35
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 43
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 46
+            },
+            {
+              "file": "packages/engine/test/parseRequirements.test.ts",
+              "line": 47
+            }
+          ],
+          "note": "Asserts the meaning tokens extracted for criteria."
+        }
+      ],
+      "summary": "The linked tests thoroughly check that TraceLoop records every criterion's ID, wording, and meaning words."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:56:34.407Z"
+  },
+  "86613ff7f08bd3a7714921a75e45752b": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN the AI explains a criterion",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 63
+            }
+          ],
+          "note": "explainReport function processes the criterion."
+        },
+        {
+          "clause": "THE SYSTEM SHALL give an answer for each clause with a cited test line or 'not checked'",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/explain.test.ts",
+              "line": 70
+            }
+          ],
+          "note": "Asserts that clauses have length 2 and answers are populated accordingly."
+        }
+      ],
+      "summary": "The test suite thoroughly checks that the AI explainer gives an answer for each clause with a cited test line or 'not checked'."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:56:43.543Z"
+  },
+  "810c1ab8a6739f205b6dfa007d4f2c73": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN traceloop init runs in a JS/TS repo",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 37
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 38
+            }
+          ],
+          "note": "Project detection and plan initialization are executed for a JS/TS repo."
+        },
+        {
+          "clause": "add a workflow that runs the tests with a JUnit report",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 41
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 44
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 47
+            }
+          ],
+          "note": "Asserts that tests run with JUnit reporter and output file."
+        },
+        {
+          "clause": "runs Stryker",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 42
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 45
+            }
+          ],
+          "note": "Asserts Stryker runs after tests."
+        },
+        {
+          "clause": "runs the TraceLoop Action",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 43
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 46
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 48
+            }
+          ],
+          "note": "Asserts TraceLoop action runs after Stryker."
+        }
+      ],
+      "summary": "The test partially proves the promise as it checks workflow steps and configurations, but misses some explicit clauses."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:56:55.456Z"
+  },
+  "0de417fdab4a6a6ea916aa6057ad906e": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN traceloop init runs",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 75
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 91
+            }
+          ],
+          "note": "Checked via planInit execution."
+        },
+        {
+          "clause": "THE SYSTEM SHALL use the repo's own package manager in the workflow",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 77
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 78
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 79
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 95
+            }
+          ],
+          "note": "Workflow assertions verify correct package manager setup and install commands."
+        },
+        {
+          "clause": "THE SYSTEM SHALL use the repo's own test runner in the workflow",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 81
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 93
+            }
+          ],
+          "note": "Workflow assertions verify the correct test runner commands."
+        }
+      ],
+      "summary": "The linked tests comprehensively check that traceloop init uses the repo's package manager and test runner in the generated workflow and plan."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:57:04.081Z"
+  },
+  "5ba4ef0a46f6712561717db57c26d603": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a file that traceloop init would write already exists",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 146
+            }
+          ],
+          "note": "Checked by asserting that the existing files are included in skipped."
+        },
+        {
+          "clause": "THE SYSTEM SHALL keep it",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 147
+            }
+          ],
+          "note": "Checked by asserting the file contents remain unchanged."
+        },
+        {
+          "clause": "SHALL never overwrite requirements.md",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 148
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 153
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 155
+            }
+          ],
+          "note": "Checked in both normal run and force run that requirements.md is skipped and its content is preserved."
+        }
+      ],
+      "summary": "The tests thoroughly check that existing files are kept during init, and that requirements.md is never overwritten even when using --force."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:57:12.413Z"
+  },
+  "4d74bca78e70d58d9661381e75bc38fc": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN traceloop init runs in a repo with a GitHub remote",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 105
+            }
+          ],
+          "note": "detectProject uses a GitHub remote input."
+        },
+        {
+          "clause": "THE SYSTEM SHALL add the Promise Map dashboard workflow",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 110
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 117
+            }
+          ],
+          "note": "Assertions verify the dashboard workflow file content and usage."
+        },
+        {
+          "clause": "link the PR comment to that repo's Pages URL",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 107
+            },
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 109
+            }
+          ],
+          "note": "Dashboard URL and workflow configuration are checked for the Pages URL."
+        }
+      ],
+      "summary": "The test mostly checks the requirements of REQ-7.4 regarding the GitHub remote, dashboard workflow addition, and Pages URL linking."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:57:41.368Z"
+  },
+  "51283578463737d626711508273b0e47": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN traceloop new runs",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 177
+            }
+          ],
+          "note": "Calls runNew but does not fully validate the CLI execution process."
+        },
+        {
+          "clause": "THE SYSTEM SHALL create a project whose tests name every starter promise",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/init/test/init.test.ts",
+              "line": 174
+            }
+          ],
+          "note": "Checks requirements against a static starter project helper rather than the fully generated project tests on disk."
+        }
+      ],
+      "summary": "The tests partially prove the promise by checking starter project creation and some assertions, but do not fully execute traceloop new and verify every generated test file dynamically."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:57:49.432Z"
   }
 }
