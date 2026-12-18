@@ -87,6 +87,7 @@ async function main(argv: string[]) {
         requirements: { path: values.requirements!, text: requirementsText },
         junit: junitFiles.map((path) => ({ path, text: readFileSync(path, 'utf8') })),
         readFile: diskReader(root),
+        root,
         ...(values.mutation ? { mutation: { path: values.mutation, text: readFileSync(values.mutation, 'utf8') } } : {}),
         ...(values['base-requirements'] ? { baseRequirements: { path: values.requirements!, text: readFileSync(values['base-requirements'], 'utf8') } } : {}),
       });

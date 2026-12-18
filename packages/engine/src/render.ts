@@ -41,6 +41,7 @@ export function headlineEvidence(c: CriterionResult): string {
     ['stale-code'],
     ['no-assertions', 'trivial-assertions', 'swallowed-assertions', 'test-skipped'],
     ['mutant-survived', 'mutants-unchecked'],
+    ['renumbered'],
   ];
   for (const kinds of order) {
     const found = pick(kinds);
@@ -145,7 +146,11 @@ export function renderMarkdown(report: Report, options: MarkdownOptions = {}): s
   if (report.suggestions.length > 0) {
     out.push('<details><summary>Link suggestions (never applied automatically)</summary>', '');
     for (const sg of report.suggestions.slice(0, 10)) {
-      out.push(`- "${sg.test}" catches the same code changes as the tests of **${sg.criterion}** (${Math.round(sg.overlap * 100)}% overlap). Add \`${sg.criterion}\` to its name if it proves that promise.`);
+      out.push(
+        sg.basis === 'literal'
+          ? `- "${sg.test}" checks code holding ${/^\d/.test(sg.literal ?? '') ? sg.literal : `"${sg.literal}"`}, the value **${sg.criterion}** names, and ${sg.criterion} has no tests yet. Add \`${sg.criterion}\` to its name if it proves that promise.`
+          : `- "${sg.test}" catches the same code changes as the tests of **${sg.criterion}** (${Math.round(sg.overlap * 100)}% overlap). Add \`${sg.criterion}\` to its name if it proves that promise.`,
+      );
     }
     out.push('', '</details>', '');
   }

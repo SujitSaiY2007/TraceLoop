@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import type { FileReader } from './files.js';
 import { decideGate } from './gate.js';
 import { buildGraph } from './graph.js';
+import { canonicalPath } from './paths.js';
 import { decideStatus } from './status.js';
 import type { CriterionResult, Evidence, Report } from './types.js';
 
@@ -25,8 +26,8 @@ export interface ClauseAnswer {
   clause: string;
   /** yes: an assertion checks it. partly: something near it is checked. no: nothing checks it. */
   checked: 'yes' | 'partly' | 'no';
-  /** file:line of the assertions that check it. Required for yes and partly. */
-  citations: { file: string; line: number }[];
+  /** file:line (or file:line-endLine for a multi-line assertion) of the assertions that check it. Required for yes and partly. */
+  citations: { file: string; line: number; endLine?: number }[];
   note: string;
 }
 
@@ -106,7 +107,7 @@ const SCHEMA = {
               type: 'object',
               additionalProperties: false,
               required: ['file', 'line'],
-              properties: { file: { type: 'string' }, line: { type: 'integer' } },
+              properties: { file: { type: 'string' }, line: { type: 'integer' }, endLine: { type: 'integer', description: 'Last line, only for an assertion that runs over several lines.' } },
             },
           },
           note: { type: 'string' },
@@ -207,7 +208,9 @@ export function parseAnswer(text: string): AiAnswer {
   const clauses: ClauseAnswer[] = raw.clauses.map((c) => {
     if (typeof c?.clause !== 'string' || !['yes', 'partly', 'no'].includes(c.checked as string)) throw new Error('bad clause');
     const citations = Array.isArray(c.citations)
-      ? c.citations.filter((x) => typeof x?.file === 'string' && Number.isInteger(x?.line)).map((x) => ({ file: x.file, line: x.line }))
+      ? c.citations
+          .filter((x) => typeof x?.file === 'string' && Number.isInteger(x?.line))
+          .map((x) => ({ file: x.file, line: x.line, ...(Number.isInteger(x.endLine) && x.endLine !== x.line ? { endLine: x.endLine } : {}) }))
       : [];
     return { clause: c.clause, checked: c.checked, citations, note: typeof c.note === 'string' ? c.note : '' };
   });
@@ -263,15 +266,25 @@ export function checkCitations(answer: AiAnswer, c: CriterionResult): CitationCh
     if (clause.checked !== 'no' && clause.citations.length === 0) problems.push(`"${clause.clause}" is marked ${clause.checked} with no citation`);
     for (const cite of clause.citations) {
       checked++;
-      const test = c.tests.find((t) => t.file === cite.file && t.startLine !== undefined && t.endLine !== undefined && cite.line >= t.startLine && cite.line <= t.endLine);
-      if (!test) {
-        problems.push(`${cite.file}:${cite.line} is not inside a linked test`);
+      // Models write ./test/a.ts or test\\a.ts for test/a.ts.
+      const file = canonicalPath(cite.file);
+      const last = cite.endLine ?? cite.line;
+      const where = last !== cite.line ? `${cite.file}:${cite.line}-${last}` : `${cite.file}:${cite.line}`;
+      if (last < cite.line) {
+        problems.push(`${where} is not a valid line range`);
         continue;
       }
-      // A multi-line assertion may be cited on any of its first few lines.
-      const isAssertion = (test.assertionLines ?? []).some((a) => cite.line >= a && cite.line <= a + 2);
-      if (!isAssertion) {
-        problems.push(`${cite.file}:${cite.line} is not an assertion`);
+      const test = c.tests.find((t) => t.file !== undefined && canonicalPath(t.file) === file && t.startLine !== undefined && t.endLine !== undefined && cite.line >= t.startLine && last <= t.endLine);
+      if (!test) {
+        problems.push(`${where} is not inside a linked test`);
+        continue;
+      }
+      // Every cited line must belong to a real assertion: a range may not run past it into setup code.
+      const lines = new Set(test.assertionLines ?? []);
+      let ok = true;
+      for (let n = cite.line; n <= last; n++) if (!lines.has(n)) ok = false;
+      if (!ok) {
+        problems.push(`${where} is not ${last !== cite.line ? 'all ' : ''}an assertion`);
         continue;
       }
       passed++;

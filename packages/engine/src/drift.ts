@@ -4,7 +4,7 @@
 // real change, named by its meaning words ("5 → 3", added "not"), and the linked
 // tests are searched for lines that still hold the old value.
 
-import { editDistance, extractMeaning, sameMeaning, words } from './meaning.js';
+import { canonicalValue, canonicalWords, editDistance, extractMeaning, sameMeaning, words } from './meaning.js';
 import type { DriftChange, DriftResult, MeaningKind, MeaningToken } from './types.js';
 
 export interface WordingComparison {
@@ -14,25 +14,56 @@ export interface WordingComparison {
   oldValues: string[];
 }
 
-function multisetDiff(a: string[], b: string[]): { removed: string[]; added: string[] } {
+/** Compare two lists as multisets by `key`, returning the original items left over on each side. */
+function multisetDiff<T>(a: T[], b: T[], key: (x: T) => string = String): { removed: T[]; added: T[] } {
   const rest = [...b];
-  const removed: string[] = [];
+  const removed: T[] = [];
   for (const x of a) {
-    const i = rest.indexOf(x);
+    const i = rest.findIndex((y) => key(y) === key(x));
     if (i === -1) removed.push(x);
     else rest.splice(i, 1);
   }
   return { removed, added: rest };
 }
 
-const valuesOf = (tokens: MeaningToken[], kind: MeaningKind) => tokens.filter((t) => t.kind === kind).map((t) => t.value);
+const tokensOf = (tokens: MeaningToken[], kind: MeaningKind) => tokens.filter((t) => t.kind === kind);
+const valuesOf = (tokens: MeaningToken[], kind: MeaningKind) => tokensOf(tokens, kind).map((t) => t.value);
 
+// A prefix that turns a word into its opposite: lock → unlock, valid → invalid.
+const NEGATING_PREFIXES = ['un', 'in', 'im', 'il', 'ir', 'dis', 'non', 'de', 'anti', 'mis'];
+// Prefix swaps that flip meaning: increase/decrease, include/exclude, encrypt/decrypt, minimum/maximum.
+const OPPOSED_PREFIXES: [string, string][] = [
+  ['in', 'de'], ['in', 'ex'], ['im', 'ex'], ['en', 'de'], ['en', 'un'], ['as', 'des'], ['min', 'max'], ['up', 'down'], ['in', 'out'], ['ac', 'ex'], ['at', 'de'], ['inter', 'exter'],
+];
+// Real words one or two letters apart with different meanings.
+const CONFUSABLE = new Set(['accept|except', 'affect|effect', 'lose|loose', 'lose|lost', 'than|then', 'add|odd', 'allow|allot', 'all|any', 'now|not', 'new|now', 'from|form', 'show|shown', 'least|last', 'later|latter', 'public|private', 'read|ready', 'send|sent', 'open|opened', 'quiet|quite', 'whole|hole', 'start|stop', 'sort|short', 'enable|unable', 'ascending|descending', 'ascend|descend']);
+
+function opposite(a: string, b: string): boolean {
+  if (CONFUSABLE.has(`${a}|${b}`) || CONFUSABLE.has(`${b}|${a}`)) return true;
+  for (const p of NEGATING_PREFIXES) if (a === p + b || b === p + a) return true;
+  // Strip the shared ending and compare what is left.
+  let k = 0;
+  while (k < a.length && k < b.length && a[a.length - 1 - k] === b[b.length - 1 - k]) k++;
+  const pa = a.slice(0, a.length - k);
+  const pb = b.slice(0, b.length - k);
+  return k >= 3 && OPPOSED_PREFIXES.some(([x, y]) => (pa === x && pb === y) || (pa === y && pb === x));
+}
+
+/** One misspelled word: close enough to be a slip of the keyboard and not a different real word. */
+export function isTypoPair(a: string, b: string): boolean {
+  if (!/^[a-z]{3,}$/.test(a) || !/^[a-z]{3,}$/.test(b)) return false;
+  if (opposite(a, b)) return false;
+  const d = editDistance(a, b);
+  const shorter = Math.min(a.length, b.length);
+  // Short words have many real neighbours (min/max, lock/lack): only one slip allowed, and only from 4 letters.
+  return shorter >= 7 ? d <= 2 : shorter >= 4 ? d <= 1 : false;
+}
+
+/** Up to three fixed (or introduced) typos, nothing else. */
 function isTypoFix(before: string[], after: string[]): boolean {
   if (before.length !== after.length) return false;
   const diffs = before.map((w, i) => [w, after[i]!] as const).filter(([a, b]) => a !== b);
-  if (diffs.length !== 1) return false;
-  const [a, b] = diffs[0]!;
-  return /^[a-z]{3,}$/.test(a) && /^[a-z]{3,}$/.test(b) && editDistance(a, b) <= 2;
+  return diffs.length >= 1 && diffs.length <= 3 && diffs.every(([a, b]) => isTypoPair(a, b));
 }
 
 /** Name a change that touches no meaning word, from the words between the common prefix and suffix. */
@@ -55,12 +86,21 @@ export function compareWording(before: string, after: string): WordingComparison
   const mb = extractMeaning(before);
   const ma = extractMeaning(after);
   if (wb.join(' ') === wa.join(' ')) return { state: 'harmless', changes: [], oldValues: [] };
-  if (sameMeaning(mb, ma) && isTypoFix(wb, wa)) return { state: 'harmless', changes: [], oldValues: [] };
+  if (sameMeaning(mb, ma)) {
+    // "five" → "5", "at most" → "no more than", "can't" → "cannot", "sign in" → "sign-in", "mins" → "minutes".
+    const cb = canonicalWords(before);
+    const ca = canonicalWords(after);
+    const joined = (w: string[]) => w.join('').replace(/-/g, '');
+    if (cb.join(' ') === ca.join(' ') || joined(cb) === joined(ca)) return { state: 'harmless', changes: [], oldValues: [] };
+    if (isTypoFix(cb, ca)) return { state: 'harmless', changes: [], oldValues: [] };
+  }
 
   const changes: DriftChange[] = [];
   const oldValues = new Set<string>();
   const pair = (kind: MeaningKind, fmt: (v: string) => string = (v) => v) => {
-    const { removed, added } = multisetDiff(valuesOf(mb, kind), valuesOf(ma, kind));
+    const diff = multisetDiff(tokensOf(mb, kind), tokensOf(ma, kind), canonicalValue);
+    const removed = diff.removed.map((t) => t.value);
+    const added = diff.added.map((t) => t.value);
     const len = Math.max(removed.length, added.length);
     for (let k = 0; k < len; k++) {
       const r = removed[k];

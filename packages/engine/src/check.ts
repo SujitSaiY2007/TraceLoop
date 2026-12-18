@@ -9,7 +9,9 @@ import { buildGraph, suggestLinks } from './graph.js';
 import { criterionMutation, describeMutant, readMutation, type MutationData } from './mutation.js';
 import { matchTests } from './match.js';
 import { moduleCandidates, parseJunit } from './parseJunit.js';
-import { parseRequirements } from './parseRequirements.js';
+import { editDistance } from './meaning.js';
+import { idPrefixes, parseRequirements } from './parseRequirements.js';
+import { canonicalPath } from './paths.js';
 import { decideStatus } from './status.js';
 import {
   STATUSES,
@@ -38,6 +40,8 @@ export interface CheckOptions {
   changes?: Changes;
   /** Stryker's mutation.json (JS and TS only). */
   mutation?: { path: string; text: string };
+  /** The project root, so absolute paths from Stryker or a JUnit reporter can be made repo-relative. */
+  root?: string;
   /** Block the merge on deterministic Weak for touched promises (default: false). */
   blockOnWeak?: boolean;
 }
@@ -135,20 +139,61 @@ export function emptyCounts(): Record<Status, number> {
   return Object.fromEntries(STATUSES.map((s) => [s, 0])) as Record<Status, number>;
 }
 
+/** The one known ID a mistyped ID most likely meant (REQ-1.12 → REQ-1.2), or undefined when it is unclear. */
+export function closestId(id: string, known: string[]): string | undefined {
+  const scored = known.map((k) => ({ k, d: editDistance(id, k) })).filter((x) => x.d === 1);
+  return scored.length === 1 ? scored[0]!.k : undefined;
+}
+
+/** Test names with an ID whose prefix is one slip away from a real one: RQE-1.1, REG-1.1. */
+export function misspelledPrefixes(tests: TestResult[], prefixes: Set<string>, known: Set<string>): { test: string; id: string; guess: string }[] {
+  const out: { test: string; id: string; guess: string }[] = [];
+  const list = [...prefixes];
+  for (const t of tests) {
+    for (const m of `${t.classname} ${t.name}`.matchAll(/(?<![A-Za-z0-9])([A-Za-z]{2,8})[-_](\d+(?:[._]\d+)+)(?![0-9])/g)) {
+      const prefix = m[1]!.toUpperCase();
+      if (prefixes.has(prefix)) continue;
+      const near = list.filter((p) => editDistance(prefix, p) === 1 || (prefix.length === p.length && [...prefix].sort().join('') === [...p].sort().join('')));
+      if (near.length !== 1) continue;
+      const guess = `${near[0]}-${m[2]!.replace(/_/g, '.')}`;
+      if (known.has(guess)) out.push({ test: t.name, id: `${m[1]}-${m[2]}`, guess });
+    }
+  }
+  return out;
+}
+
 export function runCheck(options: CheckOptions): Report {
   const started = Date.now();
   const doc = parseRequirements(options.requirements.text, options.requirements.path);
   const tests = options.junit.flatMap((j) => parseJunit(j.text, j.path));
+  // jest-junit and others may write absolute paths (C:\\repo\\test\\a.test.ts): make them repo-relative.
+  if (options.root) {
+    for (const t of tests) {
+      if (!t.file) continue;
+      const rel = canonicalPath(t.file, options.root);
+      if (rel !== t.file) {
+        t.key = t.key.replace(t.file, rel);
+        t.file = rel;
+      }
+    }
+  }
   const match = matchTests(doc, tests);
   const located = locateTests(tests, options.readFile);
   const warnings: string[] = [];
-  for (const u of match.unknownIds) warnings.push(`"${u.test}" names ${u.id}, which is not in ${doc.file}`);
+  const knownIds = doc.criteria.map((c) => c.id);
+  for (const u of match.unknownIds) {
+    const guess = closestId(u.id, knownIds);
+    warnings.push(`"${u.test}" names ${u.id}, which is not in ${doc.file}${guess ? ` (did you mean ${guess}?)` : ''}`);
+  }
+  for (const m of misspelledPrefixes(tests, idPrefixes(doc), new Set(knownIds))) {
+    warnings.push(`"${m.test}" names ${m.id}, which looks like a misspelling of ${m.guess}; the test is not linked to any promise`);
+  }
 
   let mutation: MutationData | undefined;
   let mutationReason = 'no mutation report given';
   if (options.mutation) {
     try {
-      mutation = readMutation(options.mutation.text, tests);
+      mutation = readMutation(options.mutation.text, tests, options.root);
       if (mutation.bailLikely) warnings.push('Stryker seems to have stopped at the first failing test (bail). Set "disableBail": true so TraceLoop can tell which promise caught each mutant.');
       if (mutation.unmappedTests > 0) warnings.push(`${mutation.unmappedTests} tests in ${options.mutation.path} did not match a test in the JUnit results`);
     } catch (err) {
@@ -158,10 +203,14 @@ export function runCheck(options: CheckOptions): Report {
   }
 
   let baseWording: Map<string, string> | undefined;
+  /** Base-branch IDs that are gone now, by their wording, to spot a renumbered criterion. */
+  let vanished: { id: string; text: string }[] = [];
   if (options.baseRequirements) {
     try {
       const base = parseRequirements(options.baseRequirements.text, options.baseRequirements.path);
       baseWording = new Map(base.criteria.map((c) => [c.id, c.text]));
+      const now = new Set(doc.criteria.map((c) => c.id));
+      vanished = base.criteria.filter((c) => !now.has(c.id)).map((c) => ({ id: c.id, text: c.text }));
     } catch (err) {
       warnings.push(`base requirements could not be read: ${(err as Error).message}`);
     }
@@ -184,7 +233,9 @@ export function runCheck(options: CheckOptions): Report {
       if (entry.file) lt.file = entry.file;
       if (entry.check.startLine) lt.startLine = entry.check.startLine;
       if (entry.check.endLine) lt.endLine = entry.check.endLine;
-      const real = entry.check.assertions.filter((a) => !a.trivial).map((a) => a.line);
+      // Every line of each real assertion, so a citation anywhere inside a multi-line assertion checks out
+      // and a citation on the line after a one-line assertion does not.
+      const real = entry.check.assertions.filter((a) => !a.trivial).flatMap((a) => Array.from({ length: (a.endLine ?? a.line) - a.line + 1 }, (_, i) => a.line + i));
       if (real.length > 0) lt.assertionLines = real;
       tests.push(lt);
     }
@@ -223,7 +274,11 @@ export function runCheck(options: CheckOptions): Report {
             const lines = options.changes!.files[m.file];
             return lines === 'all' || (lines !== undefined && lines.includes(m.start.line));
           });
-          const lived = onChanged.filter((m) => m.status === 'survived');
+          // Only survivors in code these tests check count: the tests caught a mutant on the same
+          // line, or the survivor already counts against the promise. Code they merely pass
+          // through belongs to whichever promise checks it (multi-test attribution).
+          const checkedLines = new Set(cm.caught.map((m) => `${m.file}:${m.start.line}`));
+          const lived = onChanged.filter((m) => m.status === 'survived' && (cm.survivors.includes(m) || checkedLines.has(`${m.file}:${m.start.line}`)));
           if (lived.length > 0) {
             evidence.push({
               kind: 'stale-code',
@@ -243,8 +298,21 @@ export function runCheck(options: CheckOptions): Report {
     let drift: CriterionResult['drift'];
     let reverify = false;
     const before = baseWording?.get(criterion.id);
+    let renumberReason: string | undefined;
     if (baseWording && before === undefined) {
       drift = { state: 'new', changes: [], oldValues: [], staleLines: [], cleared: false };
+      // Same promise under a new ID? Tests that still name the old ID now prove nothing.
+      const old = vanished.find((v) => compareWording(v.text, criterion.text).state !== 'changed');
+      if (old) {
+        drift.renamedFrom = old.id;
+        const orphans = [...new Set(match.unknownIds.filter((u) => u.id === old.id).map((u) => u.test))];
+        if (orphans.length > 0) {
+          renumberReason = `renumbered from ${old.id}, but ${orphans.length} test${orphans.length === 1 ? ' still names' : 's still name'} ${old.id} (${orphans.map((t) => `"${t}"`).join(', ')}), so ${orphans.length === 1 ? 'it no longer counts' : 'they no longer count'} for it`;
+          evidence.push({ kind: 'renumbered', severity: 'problem', deterministic: true, at: `${doc.file}:${criterion.line}`, message: renumberReason });
+        } else {
+          evidence.push({ kind: 'renumbered', severity: 'info', deterministic: true, at: `${doc.file}:${criterion.line}`, message: `renumbered from ${old.id}` });
+        }
+      }
     } else if (before !== undefined && before !== criterion.text) {
       const cmp = compareWording(before, criterion.text);
       if (cmp.state === 'changed') {
@@ -285,6 +353,7 @@ export function runCheck(options: CheckOptions): Report {
       evidence,
       reverify,
     });
+    if (renumberReason && status === 'untested') reasons.unshift(renumberReason);
     return {
       id: criterion.id,
       requirementId: criterion.requirementId,

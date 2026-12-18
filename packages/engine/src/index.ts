@@ -15,3 +15,4 @@ export * from './drift.js';
 export * from './mutation.js';
 export * from './explain.js';
 export * from './graph.js';
+export * from './paths.js';

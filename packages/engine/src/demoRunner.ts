@@ -3,13 +3,11 @@
 // TraceLoop with the PR's diff, and records both results next to what the demo
 // expects. Used to produce docs/demo and to check the demos before opening them.
 
-import { spawnSync, execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import type { Edit } from './bench.js';
-import { applyEdit, diffLines, findNodeModules } from './benchRunner.js';
+import { applyEdit, diffLines, findNodeModules, linkNodeModules, removeDir, runTool, scratchDir } from './benchRunner.js';
 import { runCheck } from './check.js';
 import { diskReader } from './files.js';
 import type { Changes } from './gate.js';
@@ -46,8 +44,7 @@ export function runDemos(options: { trapDir: string; mutation: boolean; log?: (l
   const trapDir = resolve(options.trapDir);
   const log = options.log ?? (() => {});
   const nodeModules = findNodeModules(trapDir);
-  const bin = (name: string) => join(nodeModules, '.bin', name);
-  const work = mkdtempSync(join(tmpdir(), 'traceloop-demo-'));
+  const work = scratchDir('tl-demo-');
   const requirementsPath = 'requirements.md';
   const baseRequirements = readFileSync(join(trapDir, requirementsPath), 'utf8');
   const results: DemoResult[] = [];
@@ -55,7 +52,7 @@ export function runDemos(options: { trapDir: string; mutation: boolean; log?: (l
     for (const spec of readDemos(trapDir)) {
       const dir = join(work, spec.file.replace('.yml', ''));
       cpSync(trapDir, dir, { recursive: true, filter: (src) => !/[/\\](node_modules|reports|\.stryker-tmp)([/\\]|$)/.test(src.slice(trapDir.length)) });
-      symlinkSync(nodeModules, join(dir, 'node_modules'), 'dir');
+      linkNodeModules(nodeModules, dir);
       const changes: Changes = { files: {} };
       for (const edit of spec.edits) {
         const before = readFileSync(join(dir, edit.file), 'utf8');
@@ -65,16 +62,17 @@ export function runDemos(options: { trapDir: string; mutation: boolean; log?: (l
         const prev = changes.files[edit.file];
         changes.files[edit.file] = [...new Set([...(Array.isArray(prev) ? prev : []), ...(Array.isArray(lines) ? lines : [])])].sort((a, b) => a - b);
       }
-      const ci = spawnSync(bin('vitest'), ['run', '--reporter=junit', '--outputFile.junit=reports/junit.xml'], { cwd: dir, encoding: 'utf8', env: { ...process.env, CI: '1' } });
+      const ci = runTool(nodeModules, 'vitest', ['run', '--reporter=junit', '--outputFile.junit=reports/junit.xml'], dir);
       let mutation: string | undefined;
       if (options.mutation) {
-        execFileSync(bin('stryker'), ['run', '--reporters', 'json'], { cwd: dir, stdio: 'pipe', env: { ...process.env, CI: '1' } });
+        runTool(nodeModules, 'stryker', ['run', '--reporters', 'json'], dir, true);
         mutation = readFileSync(join(dir, 'reports', 'mutation', 'mutation.json'), 'utf8');
       }
       const report = runCheck({
         requirements: { path: requirementsPath, text: readFileSync(join(dir, requirementsPath), 'utf8') },
         junit: [{ path: 'reports/junit.xml', text: readFileSync(join(dir, 'reports', 'junit.xml'), 'utf8') }],
         readFile: diskReader(dir),
+        root: dir,
         ...(mutation ? { mutation: { path: 'reports/mutation/mutation.json', text: mutation } } : {}),
         baseRequirements: { path: requirementsPath, text: baseRequirements },
         changes,
@@ -94,7 +92,7 @@ export function runDemos(options: { trapDir: string; mutation: boolean; log?: (l
       results.push({ spec, ordinaryCiGreen: ciGreen, report, markdown: renderMarkdown(report, { title: `TraceLoop · trap repo · demo: ${spec.title}` }), matches, got });
     }
   } finally {
-    rmSync(work, { recursive: true, force: true });
+    removeDir(work);
   }
   return results;
 }

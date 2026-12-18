@@ -56,6 +56,23 @@ with AI added, so the slides show exactly what the AI contributes.
 - **Link suggestion precision**: the top suggestion for each untagged test must be
   the criterion named in `labels.yml`.
 
+## Adversarial suite (added 18 Dec 2026)
+
+`packages/engine/test/adversarial-*.test.ts` attacks each detector with
+planted cases and a correct control next to each one. These were written
+after the detectors existed, so unlike the trap repo they are regression
+tests, not a blind exam. Every case must keep passing, and a fix may never
+weaken a detector to make a case pass.
+
+| Detector | Planted cases | Controls |
+|----------|---------------|----------|
+| Assertion check (JS/TS, Python) | 22 tests that can never fail | 29 correct tests in the same shapes |
+| Drift | 13 one-word meaning flips | 13 harmless rewordings |
+| Mutation evidence | Windows, absolute and sandbox paths; same-named tests; shared code between promises; timeouts | the same report with clean paths |
+| AI citations | multi-line assertions, ranges, trivial lines, other tests, path spellings | |
+
+Before the hardening pass: 3 of 22, 23 of 29, 3 of 13 and 1 of 13. After: all.
+
 ## Self-validation and external validation
 
 - **Self**: TraceLoop's own `requirements.md` holds 26 promises. The target at

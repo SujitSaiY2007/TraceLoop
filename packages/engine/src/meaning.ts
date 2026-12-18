@@ -20,7 +20,7 @@ const UNIT_WORDS: Record<string, string> = {
 };
 
 const COMPARATORS = [
-  'no more than', 'no less than', 'no fewer than', 'more than', 'less than', 'fewer than', 'greater than',
+  'not more than', 'not less than', 'not fewer than', 'no more than', 'no less than', 'no fewer than', 'more than', 'less than', 'fewer than', 'greater than',
   'longer than', 'shorter than', 'older than', 'newer than', 'at least', 'at most', 'up to', 'or more',
   'or less', 'or fewer', 'equal to', 'exactly', 'within', 'above', 'below', 'over', 'under', 'before', 'after',
 ];
@@ -42,6 +42,50 @@ const MODAL_RE = new RegExp(`\\b(${MODALS.join('|')})\\b`, 'gi');
 const CONDITION_RE = new RegExp(`\\b(${CONDITIONS.join('|')})\\b`, 'gi');
 const NUMBER_RE = /(?<![\w.])(\d+(?:[.,]\d+)*)(?:\s*(%|[A-Za-z]+))?/g;
 
+// Phrasings that mean the same limit. Drift compares these canonical forms, so
+// "at most 5" → "no more than 5" is harmless while "more than 5" → "at least 5" is not.
+const COMPARATOR_CANON: Record<string, string> = {
+  'no more than': 'at most', 'not more than': 'at most', 'up to': 'at most', 'or less': 'at most', 'or fewer': 'at most',
+  'no less than': 'at least', 'not less than': 'at least', 'no fewer than': 'at least', 'not fewer than': 'at least', 'or more': 'at least',
+  'greater than': 'more than', 'above': 'more than', 'over': 'more than', 'longer than': 'more than',
+  'fewer than': 'less than', 'below': 'less than', 'under': 'less than', 'shorter than': 'less than',
+};
+const MODAL_CANON: Record<string, string> = { shall: 'must' };
+const NUMBER_WORDS: Record<string, string> = {
+  zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10',
+  eleven: '11', twelve: '12', thirteen: '13', fourteen: '14', fifteen: '15', sixteen: '16', seventeen: '17', eighteen: '18',
+  nineteen: '19', twenty: '20', thirty: '30', forty: '40', fifty: '50', sixty: '60', seventy: '70', eighty: '80', ninety: '90',
+};
+const CONTRACTIONS: [RegExp, string][] = [
+  [/\bcan(?:'|’)t\b/gi, 'cannot'], [/\bcan not\b/gi, 'cannot'], [/\bwon(?:'|’)t\b/gi, 'will not'], [/\b(\w+)n(?:'|’)t\b/gi, '$1 not'],
+];
+
+/** Same meaning, one spelling: contractions expanded and number words as digits ("five" → "5"). */
+export function canonicalText(text: string): string {
+  let t = text;
+  for (const [re, to] of CONTRACTIONS) t = t.replace(re, to);
+  return t.replace(new RegExp(`\\b(${Object.keys(NUMBER_WORDS).join('|')})\\b`, 'gi'), (m) => NUMBER_WORDS[m.toLowerCase()]!);
+}
+
+/** The value a meaning word is compared by: "no more than" and "at most" compare equal. */
+export function canonicalValue(token: MeaningToken): string {
+  if (token.kind === 'comparator') return COMPARATOR_CANON[token.value] ?? token.value;
+  if (token.kind === 'modal') return MODAL_CANON[token.value] ?? token.value;
+  return token.value;
+}
+
+/** Words for deciding whether an edit is harmless: canonical numbers, units, modals and limit phrasings. */
+export function canonicalWords(text: string): string[] {
+  let t = normaliseWording(canonicalText(text).replace(ID_IN_TEXT, ' '));
+  for (const phrase of Object.keys(COMPARATOR_CANON).sort((a, b) => b.length - a.length)) {
+    t = t.replace(new RegExp(`\\b${phrase}\\b`, 'g'), COMPARATOR_CANON[phrase]!);
+  }
+  return t
+    .split(' ')
+    .filter(Boolean)
+    .map((w) => MODAL_CANON[w] ?? (/^\d{1,3}(,\d{3})+$/.test(w) ? w.replace(/,/g, '') : (UNIT_WORDS[w] && w.length > 2 ? UNIT_WORDS[w]! : w)));
+}
+
 export interface ExtractedMeaning {
   tokens: MeaningToken[];
   /** The wording with quotes, IDs and comparators masked, used for word diffs. */
@@ -57,7 +101,7 @@ export function extractMeaning(text: string): MeaningToken[] {
   const tokens: MeaningToken[] = [];
   const push = (kind: MeaningKind, value: string) => tokens.push({ kind, value });
 
-  let rest = text.replace(ID_IN_TEXT, (m) => ' '.repeat(m.length));
+  let rest = canonicalText(text).replace(ID_IN_TEXT, (m) => ' '.repeat(m.length));
   rest = rest.replace(QUOTED, (m, a, b, c) => {
     push('quoted', String(a ?? b ?? c));
     return ' '.repeat(m.length);
@@ -85,7 +129,7 @@ export function extractMeaning(text: string): MeaningToken[] {
 
 /** A stable sort key, so two token lists compare as multisets. */
 export function meaningKey(token: MeaningToken): string {
-  return `${token.kind}:${token.value}`;
+  return `${token.kind}:${canonicalValue(token)}`;
 }
 
 export function sameMeaning(a: MeaningToken[], b: MeaningToken[]): boolean {
