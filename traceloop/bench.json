@@ -1,6 +1,6 @@
 {
   "schema": "traceloop/bench@1",
-  "generatedAt": "2026-12-11T04:56:25.880Z",
+  "generatedAt": "2026-12-18T12:28:34.759Z",
   "metrics": [
     {
       "name": "Weak-test catch rate",
@@ -89,10 +89,10 @@
       "name": "Run time",
       "measuredOn": "Trap repo",
       "target": "TraceLoop under 30 s; mutation under 5 min",
-      "hit": 37,
-      "of": 11158,
+      "hit": 38,
+      "of": 11450,
       "pass": true,
-      "value": "TraceLoop 0.04 s; mutation 11.2 s"
+      "value": "TraceLoop 0.04 s; mutation 11.4 s"
     }
   ],
   "cases": [

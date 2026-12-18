@@ -583,5 +583,23 @@
     "sha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0",
     "branch": "main",
     "event": "push"
+  },
+  {
+    "file": "reports/2026-12-18T12-28-35-528Z-5692d44.json",
+    "generatedAt": "2026-12-18T12:28:35.528Z",
+    "kept": 26,
+    "total": 26,
+    "byStatus": {
+      "verified": 26,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "5692d445bd2d3b10def315ea122bf0f756d303d3",
+    "branch": "claude/project-thread-vei093",
+    "pr": 17,
+    "event": "pull_request"
   }
 ]
