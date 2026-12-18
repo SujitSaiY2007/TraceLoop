@@ -521,7 +521,8 @@ function EvidencePanel({ c, report }: { c: CriterionResult; report: Report }) {
           <ul>
             {suggestions.map((s) => (
               <li key={s.test}>
-                “{s.test}” <span className="muted">({Math.round(s.overlap * 100)}% overlap)</span>
+                “{s.test}”{' '}
+                <span className="muted">{s.basis === 'literal' ? `(checks code holding ${s.literal})` : `(${Math.round(s.overlap * 100)}% overlap)`}</span>
               </li>
             ))}
           </ul>

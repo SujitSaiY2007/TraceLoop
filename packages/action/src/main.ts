@@ -94,6 +94,7 @@ async function run(): Promise<void> {
     requirements: { path: requirementsPath, text: readFileSync(join(projectDir, requirementsPath), 'utf8') },
     junit: junitFiles.map((path) => ({ path, text: readFileSync(join(projectDir, path), 'utf8') })),
     readFile: reader,
+    root: projectDir,
     ...(mutation ? { mutation } : {}),
     ...(baseRequirements ? { baseRequirements } : {}),
     changes,

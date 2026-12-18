@@ -2,7 +2,9 @@
 
 # TraceLoop
 
-**Codecov tells you which lines ran. TraceLoop proves which promises you kept.**
+**Passing tests aren't proof. TraceLoop is.**
+
+*Codecov tells you which lines ran. TraceLoop proves which promises you kept.*
 
 TraceLoop is a GitHub Action for spec-driven teams. It reads a project's acceptance criteria from `requirements.md` and links each one to the tests that name it. Then it checks that the proof is real:
 
@@ -13,7 +15,7 @@ TraceLoop is a GitHub Action for spec-driven teams. It reads a project's accepta
 
 Every pull request gets one comment saying which promises it kept, broke or changed. The merge check fails only for promises the PR touched.
 
-TraceLoop is built with TraceLoop. Its own 26 promises are in [requirements.md](requirements.md), and every PR in this repo was checked by the TraceLoop code in that PR. On the default branch, the self-check climbed from 11 of 26 promises kept (PR 4) to 26 of 26.
+TraceLoop is built with TraceLoop. Its own 33 promises are in [requirements.md](requirements.md), and every PR in this repo was checked by the TraceLoop code in that PR. On the default branch, the self-check climbed from 11 of 26 promises kept (PR 4) to 26 of 26.
 
 ## Why ordinary CI is not enough
 
@@ -60,6 +62,10 @@ Three rules hold everywhere:
    - REQ-1.2 WHEN a user fails to sign in 5 times in a row, THE SYSTEM SHALL lock the account.
    ```
 
+   Already using a spec tool? Point `requirements` at its file as it is:
+   - **Kiro** (`.kiro/specs/<feature>/requirements.md`): item 2 under "Requirement 1" is `REQ-1.2`.
+   - **Spec Kit** (`specs/<feature>/spec.md`): functional requirements keep their IDs, `FR-001` (tests may write `FR-1` or `fr_001`).
+
 2. Put the ID in the test name: `test('REQ-1.2 locks after 5 failures', …)` or `def test_REQ_1_2_locks():`.
 3. Have your test runner write JUnit XML. Vitest, Jest (jest-junit), pytest and node:test are supported.
 4. Add the Action after your tests:
@@ -91,30 +97,46 @@ For Stryker, use `coverageAnalysis: "perTest"` and `disableBail: true`, so Trace
 
 ## Results
 
-**Trap repo benchmark.** The labels in [labels.yml](examples/trap-repo/labels.yml) were written on Day 2, before the detectors. Run it with `traceloop bench`; CI runs it on every PR.
+Every number below comes from a command in this repo, and every target was fixed before the detector it measures.
 
-| Metric | Result | Target |
+**Trap repo benchmark** ([labels.yml](examples/trap-repo/labels.yml), written before the detectors; `traceloop bench`, run by CI on every PR).
+
+| Metric | Deterministic only | With the AI explainer | Target |
+|---|---|---|---|
+| Weak tests caught | 9 of 10 | 10 of 10 | ≥ 8 |
+| False Weak on good tests | 0 of 10 | 1 of 10 (advice only, never blocks) | ≤ 1 |
+| Drift caught | 6 of 6 | | 6 |
+| Right stale-line pointer | 6 of 6 | | ≥ 5 |
+| Harmless edits ignored | 3 of 3 | | 3 |
+| Stale code caught | 3 of 3 | | ≥ 2 |
+| Fair gate false blocks | 0 of 3 | | 0 |
+| Link suggestions correct | 6 of 6 | | ≥ 4 |
+| Run time | TraceLoop 0.04 s, Stryker 8 s | | < 30 s, < 5 min |
+
+The deterministic miss is REQ-3.6, a test that is tagged for pinning but calls the date sort. No syntax rule can see that, so it is the AI explainer's job. In the live Gemini run on 10 Dec (Actions run 48614816684), the explainer caught it with citations that TraceLoop verified. It also called one good test (REQ-2.4) Weak over a boundary nitpick. That is why AI answers are advice and never block a merge.
+
+**Adversarial suite** (`packages/engine/test/adversarial-*.test.ts`). These are hand-built attacks on each detector, with a correct "control" test next to each trap. They were written after the detectors existed, so they are regression tests and not a blind exam like the trap repo. Each case was run on the code before and after the hardening pass:
+
+| Attack | Before | After |
 |---|---|---|
-| Weak tests caught | 9 of 10 | ≥ 8 |
-| False Weak on good tests | 0 of 10 | ≤ 1 |
-| Drift caught | 6 of 6 | 6 |
-| Right stale-line pointer | 6 of 6 | ≥ 5 |
-| Harmless edits ignored | 3 of 3 | 3 |
-| Stale code caught | 3 of 3 | ≥ 2 |
-| Fair gate false blocks | 0 of 3 | 0 |
-| Link suggestions correct | 6 of 6 | ≥ 4 |
-| Run time | TraceLoop 0.05 s, Stryker 10 s | < 30 s, < 5 min |
+| Weak tests that look real: assertions after a `return`, in functions nobody calls, in unawaited `.then`/`setTimeout`/`.resolves`, only in a `catch` or an `if`, consts compared with consts, `expect.anything()`, Python tuple asserts, `assertTrue(True)` | 3 of 22 caught | 22 of 22 |
+| Correct tests left alone: chai and should.js style, helpers inside `describe`, imported `expectX()` helpers, `if`/`else` that both assert | 23 of 29 | 29 of 29 |
+| One-word edits that flip meaning: lock → unlock, increase → decrease, valid → invalid, min → max | 3 of 13 caught | 13 of 13 |
+| Harmless rewordings: "five" → "5", "at most" → "no more than", "can't" → "cannot", two typos at once | 1 of 13 ignored | 13 of 13 |
+| Mutation evidence with Windows, absolute and sandbox paths, same-named tests, shared code between promises | 4 of 14 tests pass | 14 of 14 |
+| AI citations: multi-line assertions, ranges, trivial lines, path spellings | 2 of 7 tests pass | 7 of 7 |
 
-The one miss is REQ-3.6, a test that checks the wrong function. That is the case the AI explainer exists for, and it has not run live yet.
+**External validation.** TraceLoop's assertion check read 291 real tests from humanize, python-slugify, minimist and qs. The first pass found 65 wrong flags, which led to five fixes. After the fixes, the 16 flags that remain are all correct ([details](bench/external/README.md)). The hardening pass above changed none of the 291 results.
 
-**External validation.** TraceLoop's assertion check read 291 real tests from humanize, python-slugify, minimist and qs. The first pass found 65 wrong flags, which led to five fixes. After the fixes, the 16 flags that remain are all correct ([details](bench/external/README.md)).
+**Link suggestions, leave one out.** In this test, each tagged trap-repo test was untagged in turn to see whether TraceLoop could suggest its promise back. Coverage overlap needs the promise to have other tests, so before this pass it scored 0 of 20. Promises with no tests now get a suggestion when the untagged test checks code holding the promise's own value (a number or quoted text, also through a named constant). That brings it to 6 of 20. The other 14 promises have no such value to go on, and TraceLoop does not guess.
 
 **Honest limits.**
 
 - Mutation evidence is JS/TS only.
 - Mutating TraceLoop's own engine takes more than 10 minutes, so it is manual (`npm run mutation:self`). The self-check therefore reports "no mutation evidence".
-- The AI path is tested against a fake model and a fake HTTP server. A live run needs a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) (no card) saved as the `GEMINI_API_KEY` repo secret. Free-tier calls are paced 7 s apart and capped at 20 per run, and answers are cached on the data branch, so reruns cost no calls.
-- node:test JUnit output has no file path, so those tests' assertions are "not analysed".
+- The AI explainer needs a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) (no card), saved as the `GEMINI_API_KEY` repo secret. It has run live once, on the trap repo (above). Free-tier calls are paced 7 s apart and capped at 20 per run, and answers are cached on the data branch, so reruns cost no calls.
+- node:test JUnit output has no file path, so the assertions of those tests are "not analysed".
+- A test that calls the wrong function under the right ID (REQ-3.6) is only caught by the AI explainer.
 
 ## Dashboard
 
@@ -125,7 +147,7 @@ Live: https://sujitsaiy2007.github.io/TraceLoop/ (once Pages is on).
 ## Repo layout
 
 ```
-requirements.md        TraceLoop's own 26 promises
+requirements.md        TraceLoop's own 33 promises
 benchmarks.md          metrics and targets, fixed before the detectors
 action.yml             the Action (node24)
 packages/engine        pure TypeScript logic and the CLI, no GitHub code

@@ -1,8 +1,8 @@
 // Runs every labelled scenario of a trap repo and hands the reports to scoreBench.
 // Each scenario runs in its own copy of the trap repo, so nothing is changed in place.
 
-import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseLabels, scoreBench, type BenchResult, type BenchRuns, type Edit } from './bench.js';
@@ -27,11 +27,61 @@ export interface BenchOptions {
 export function findNodeModules(from: string): string {
   let dir = resolve(from);
   for (;;) {
-    if (existsSync(join(dir, 'node_modules', '.bin', 'vitest'))) return join(dir, 'node_modules');
+    if (existsSync(join(dir, 'node_modules', 'vitest', 'package.json'))) return join(dir, 'node_modules');
     const up = dirname(dir);
     if (up === dir) throw new Error(`no node_modules with vitest found above ${from}`);
     dir = up;
   }
+}
+
+const BIN_PACKAGES: Record<string, string> = { vitest: 'vitest', stryker: '@stryker-mutator/core' };
+
+/**
+ * The command that runs a tool from node_modules on every OS: node plus the
+ * package's own bin script. node_modules/.bin/vitest is a shell script that
+ * Windows cannot run without a shell (it needs vitest.cmd), so it is not used.
+ */
+export function toolCommand(nodeModules: string, name: string): { command: string; args: string[] } {
+  const pkgDir = join(nodeModules, ...(BIN_PACKAGES[name] ?? name).split('/'));
+  const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8')) as { bin?: string | Record<string, string> };
+  const rel = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin?.[name];
+  if (!rel) throw new Error(`${BIN_PACKAGES[name] ?? name} has no "${name}" bin script`);
+  return { command: process.execPath, args: [join(pkgDir, rel)] };
+}
+
+/** Run a node_modules tool; throws with its output when it cannot start at all. */
+export function runTool(nodeModules: string, name: string, args: string[], cwd: string, mustSucceed = false): { status: number | null; output: string } {
+  const { command, args: pre } = toolCommand(nodeModules, name);
+  const r = spawnSync(command, [...pre, ...args], { cwd, encoding: 'utf8', env: { ...process.env, CI: '1' }, maxBuffer: 64 * 1024 * 1024 });
+  if (r.error) throw new Error(`${name} could not start in ${cwd}: ${r.error.message}`);
+  const output = `${r.stdout ?? ''}${r.stderr ?? ''}`;
+  if (mustSucceed && r.status !== 0) throw new Error(`${name} ${args.join(' ')} failed (exit ${r.status}) in ${cwd}:\n${output.slice(-2000)}`);
+  return { status: r.status, output };
+}
+
+/**
+ * A short scratch folder. Windows paths over 260 characters break Stryker's
+ * sandbox copies, so the prefix is short and TRACELOOP_TMP can move it (for example to C:\\tl).
+ */
+export function scratchDir(prefix: string): string {
+  const base = process.env.TRACELOOP_TMP || tmpdir();
+  mkdirSync(base, { recursive: true });
+  return mkdtempSync(join(base, prefix));
+}
+
+/** Share node_modules with a copy of the repo. A junction on Windows needs no admin rights or Developer Mode. */
+export function linkNodeModules(nodeModules: string, dest: string): void {
+  const link = join(dest, 'node_modules');
+  try {
+    symlinkSync(nodeModules, link, process.platform === 'win32' ? 'junction' : 'dir');
+  } catch (err) {
+    throw new Error(`could not link ${nodeModules} into ${dest} (${(err as Error).message}). Set TRACELOOP_TMP to a folder on the same drive as the repo.`);
+  }
+}
+
+/** rm that survives Windows briefly holding files open. */
+export function removeDir(dir: string): void {
+  rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
 
 export function applyEdit(dir: string, edit: Edit) {
@@ -44,7 +94,7 @@ export function applyEdit(dir: string, edit: Edit) {
 
 /** Lines changed between two versions of one file, on the new side. */
 export function diffLines(before: string, after: string, file: string): Changes {
-  const dir = mkdtempSync(join(tmpdir(), 'traceloop-diff-'));
+  const dir = scratchDir('tl-diff-');
   try {
     writeFileSync(join(dir, 'a'), before);
     writeFileSync(join(dir, 'b'), after);
@@ -53,7 +103,7 @@ export function diffLines(before: string, after: string, file: string): Changes 
     const lines = Object.values(parsed.files)[0] ?? [];
     return { files: { [file]: lines } };
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    removeDir(dir);
   }
 }
 
@@ -62,8 +112,7 @@ export async function runBench(options: BenchOptions): Promise<{ result: BenchRe
   const trapDir = resolve(options.trapDir);
   const labels = parseLabels(readFileSync(join(trapDir, 'labels.yml'), 'utf8'));
   const nodeModules = findNodeModules(trapDir);
-  const bin = (name: string) => join(nodeModules, '.bin', name);
-  const work = mkdtempSync(join(tmpdir(), 'traceloop-bench-'));
+  const work = scratchDir('tl-bench-');
 
   const copy = (name: string): string => {
     const dest = join(work, name);
@@ -71,20 +120,22 @@ export async function runBench(options: BenchOptions): Promise<{ result: BenchRe
       recursive: true,
       filter: (src) => !/[/\\](node_modules|reports|\.stryker-tmp)([/\\]|$)/.test(src.slice(trapDir.length)),
     });
-    symlinkSync(nodeModules, join(dest, 'node_modules'), 'dir');
+    linkNodeModules(nodeModules, dest);
     return dest;
   };
 
   const runTests = (dir: string): string => {
-    spawnSync(bin('vitest'), ['run', '--reporter=junit', '--outputFile.junit=reports/junit.xml'], { cwd: dir, encoding: 'utf8', env: { ...process.env, CI: '1' } });
-    return readFileSync(join(dir, 'reports', 'junit.xml'), 'utf8');
+    const run = runTool(nodeModules, 'vitest', ['run', '--reporter=junit', '--outputFile.junit=reports/junit.xml'], dir);
+    const out = join(dir, 'reports', 'junit.xml');
+    if (!existsSync(out)) throw new Error(`vitest wrote no JUnit file in ${dir} (exit ${run.status}):\n${run.output.slice(-2000)}`);
+    return readFileSync(out, 'utf8');
   };
 
   let mutationMs: number | undefined;
   const runMutation = (dir: string): string | undefined => {
     if (!options.mutation) return undefined;
     const started = Date.now();
-    execFileSync(bin('stryker'), ['run', '--reporters', 'json'], { cwd: dir, stdio: 'pipe', env: { ...process.env, CI: '1' } });
+    runTool(nodeModules, 'stryker', ['run', '--reporters', 'json'], dir, true);
     mutationMs ??= Date.now() - started;
     return readFileSync(join(dir, 'reports', 'mutation', 'mutation.json'), 'utf8');
   };
@@ -97,6 +148,7 @@ export async function runBench(options: BenchOptions): Promise<{ result: BenchRe
       requirements: { path: requirementsPath, text: requirementsText },
       junit: [{ path: 'reports/junit.xml', text: junit }],
       readFile: diskReader(dir),
+      root: dir,
       ...(mutation !== undefined ? { mutation: { path: 'reports/mutation/mutation.json', text: mutation } } : {}),
       baseRequirements: { path: requirementsPath, text: baseRequirements },
       changes: changes ?? { files: {} },
@@ -143,6 +195,6 @@ export async function runBench(options: BenchOptions): Promise<{ result: BenchRe
 
     return { result: scoreBench(labels, runs), runs };
   } finally {
-    rmSync(work, { recursive: true, force: true });
+    removeDir(work);
   }
 }

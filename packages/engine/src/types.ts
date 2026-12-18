@@ -69,6 +69,8 @@ export interface TestResult {
 
 export interface AssertionInfo {
   line: number;
+  /** Last line of an assertion that runs over several lines. */
+  endLine?: number;
   text: string;
   /** Why this assertion proves nothing, when it is trivial. */
   trivial?: string;
@@ -106,6 +108,7 @@ export type EvidenceKind =
   | 'stale-test-line'
   | 'drift-cleared'
   | 'stale-code'
+  | 'renumbered'
   | 'ai';
 
 export interface Evidence {
@@ -128,7 +131,7 @@ export interface LinkedTest {
   startLine?: number;
   endLine?: number;
   assertions: number;
-  /** Lines of its real (non-trivial) assertions. The AI citation check uses them. */
+  /** Every line of its real (non-trivial) assertions, multi-line ones included. The AI citation check uses them. */
   assertionLines?: number[];
 }
 
@@ -149,6 +152,8 @@ export interface DriftResult {
   /** 'new' when the criterion did not exist before. */
   state: 'unchanged' | 'harmless' | 'changed' | 'new';
   previousText?: string;
+  /** A 'new' criterion whose wording matches one that disappeared: it was renumbered from that ID. */
+  renamedFrom?: string;
   changes: DriftChange[];
   /** Old values a stale test could still hold, for example "5". */
   oldValues: string[];
@@ -202,6 +207,14 @@ export interface LinkSuggestion {
   /** Share of the test's covered lines that are the criterion's code lines. */
   overlap: number;
   sharedLines: number;
+  /**
+   * coverage: it catches the same mutants as the criterion's tests.
+   * literal: the criterion has no tests yet; the test checks code holding the criterion's own value
+   * (a number or quoted text) and its name shares the criterion's words.
+   */
+  basis?: 'coverage' | 'literal';
+  /** The criterion value found in the code the test checks, for basis "literal". */
+  literal?: string;
 }
 
 export interface GateResult {

@@ -15,6 +15,11 @@ export function parentId(id: string): string {
   return dot === -1 ? id : id.slice(0, dot);
 }
 
+function numberKey(id: string): string {
+  const dash = id.indexOf('-');
+  return `${id.slice(0, dash).toUpperCase()}-${id.slice(dash + 1).split('.').map((p) => String(Number(p))).join('.')}`;
+}
+
 function escapeRe(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -28,13 +33,16 @@ function escapeRe(text: string): string {
 export function findIds(text: string, prefixes: Iterable<string>, known: ReadonlySet<string>): string[] {
   const list = [...prefixes];
   if (list.length === 0) return [];
-  const re = new RegExp(`(?:(?<![A-Za-z0-9])|(?<=[Tt]est))(${list.map(escapeRe).join('|')})[-_](\\d+(?:[._]\\d+)+)(?![0-9])`, 'gi');
+  const re = new RegExp(`(?:(?<![A-Za-z0-9])|(?<=[Tt]est))(${list.map(escapeRe).join('|')})[-_](\\d+(?:[._]\\d+)*)(?![0-9])`, 'gi');
+  // Leading zeros do not matter: FR-1, FR-001 and fr_001 name the same criterion.
+  const byNumbers = new Map<string, string>();
+  for (const k of known) byNumbers.set(numberKey(k), k);
   const found: string[] = [];
   for (const m of text.matchAll(re)) {
     const parts = m[2]!.split(/[._]/);
-    for (let n = parts.length; n >= 2; n--) {
-      const id = `${m[1]!.toUpperCase()}-${parts.slice(0, n).join('.')}`;
-      if (known.has(id)) {
+    for (let n = parts.length; n >= 1; n--) {
+      const id = byNumbers.get(numberKey(`${m[1]!.toUpperCase()}-${parts.slice(0, n).join('.')}`));
+      if (id) {
         if (!found.includes(id)) found.push(id);
         break;
       }

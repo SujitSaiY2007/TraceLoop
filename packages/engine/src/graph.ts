@@ -94,8 +94,62 @@ export function suggestLinks(mutation: MutationData | undefined, unlinked: TestR
       .filter((s) => s.score >= minScore)
       .sort((a, b) => b.score + 0.05 * b.title - (a.score + 0.05 * a.title));
     for (const s of scored.slice(0, 2)) {
-      out.push({ test: test.name, ...(test.file ? { testFile: test.file } : {}), criterion: s.c.id, overlap: Math.round(s.score * 100) / 100, sharedLines: s.shared });
+      out.push({ test: test.name, ...(test.file ? { testFile: test.file } : {}), criterion: s.c.id, overlap: Math.round(s.score * 100) / 100, sharedLines: s.shared, basis: 'coverage' });
+    }
+    // Promises with no tests yet have no kills to compare with, so coverage can never point at
+    // them, yet they are where a link matters most. Use the promise's own value instead.
+    const taken = new Set(scored.slice(0, 2).map((s) => s.c.id));
+    const killed = informative.filter((m) => m.killedBy.includes(test.key));
+    const nameStems = stems(test.name);
+    const literal = criteria
+      .filter((c) => c.tests.length === 0 && !taken.has(c.id))
+      .map((c) => {
+        const values = c.meaning.filter((t) => t.kind === 'quoted' || (t.kind === 'number' && t.value.length >= 2)).map((t) => t.value);
+        const hit = values.find((v) => {
+          // The value itself, or a constant that holds it (const MAX_TITLE_LENGTH = 80).
+          const names = [escapeRe(v), ...constantsHolding(v, mutation.sources ?? {})];
+          return killed.some((m) => names.some((n) => new RegExp(`(?<![\\w.])${n}(?![\\w])`).test(m.original)));
+        });
+        const crit = stems(c.text);
+        const share = nameStems.size === 0 ? 0 : [...nameStems].filter((w) => crit.has(w)).length / nameStems.size;
+        return { c, hit, share, score: (hit ? 0.5 : 0) + 0.5 * share };
+      })
+      .filter((x) => x.hit !== undefined && x.share >= 0.2)
+      .sort((a, b) => b.score - a.score);
+    const best = literal[0];
+    if (best && !(literal[1] && literal[1].score === best.score)) {
+      out.push({
+        test: test.name,
+        ...(test.file ? { testFile: test.file } : {}),
+        criterion: best.c.id,
+        overlap: Math.round(best.score * 100) / 100,
+        sharedLines: 0,
+        basis: 'literal',
+        literal: best.hit!,
+      });
     }
   }
   return out;
+}
+
+const escapeRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Names of constants whose value is `value`: const MAX = 80, LIMIT: 80, MESSAGE = 'Not enough stock'. */
+export function constantsHolding(value: string, sources: Record<string, string>): string[] {
+  const lit = /^\d+(\.\d+)?$/.test(value) ? escapeRe(value) : `['"\`]${escapeRe(value)}['"\`]`;
+  const re = new RegExp(`\\b([A-Za-z_$][\\w$]*)\\s*(?::\\s*[\\w<>\\[\\]]+\\s*)?[=:]\\s*${lit}(?![\\w.])`, 'g');
+  const out = new Set<string>();
+  for (const text of Object.values(sources)) for (const m of text.matchAll(re)) out.add(m[1]!);
+  return [...out];
+}
+
+const STOP = new Set(['the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'by', 'is', 'are', 'be', 'it', 'its', 'as', 'at', 'when', 'then', 'that', 'this', 'system', 'shall', 'should', 'must', 'user', 'from', 'into', 'than']);
+
+/** Content words, crudely stemmed, so "adding" meets "adds" and "rejected" meets "reject". */
+export function stems(text: string): Set<string> {
+  return new Set(
+    words(text)
+      .filter((w) => /^[a-z]{3,}$/.test(w) && !STOP.has(w))
+      .map((w) => w.replace(/(ing|ed|es|s)$/, '').replace(/(.)\1$/, '$1')),
+  );
 }

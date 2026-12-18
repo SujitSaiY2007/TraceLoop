@@ -4,6 +4,7 @@
 // tests that caught it (killedBy). TraceLoop maps those tests to criteria, so a
 // surviving mutant becomes evidence against a promise, not just a file score.
 
+import { canonicalPath, isAbsolutePath, rootFrom } from './paths.js';
 import type { CodeRange, MutationSummary, TestResult } from './types.js';
 
 interface Position {
@@ -47,13 +48,15 @@ export interface MutationData {
   /** True when no mutant lists more than one killer: Stryker probably ran with bail on. */
   bailLikely: boolean;
   unmappedTests: number;
+  /** Source text of each mutated file, by repo path, when the report includes it. */
+  sources?: Record<string, string>;
 }
 
 const norm = (s: string) => s.replace(/ > /g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
 export class MutationError extends Error {}
 
-export function readMutation(text: string, tests: TestResult[]): MutationData {
+export function readMutation(text: string, tests: TestResult[], root?: string): MutationData {
   let raw: RawReport;
   try {
     raw = JSON.parse(text) as RawReport;
@@ -62,28 +65,70 @@ export function readMutation(text: string, tests: TestResult[]): MutationData {
   }
   if (!raw || typeof raw.files !== 'object') throw new MutationError('mutation report has no "files" (is it Stryker\'s JSON reporter output?)');
 
+  // Stryker may name files absolutely, with backslashes, or inside its sandbox.
+  // Learn the root it used from any test file whose repo path we know, then
+  // bring every path back to the repo-relative form JUnit and git use.
+  const knownFiles = [...new Set(tests.map((t) => t.file).filter((f): f is string => f !== undefined).map((f) => canonicalPath(f, root)))];
+  let strykerRoot = root;
+  if (!strykerRoot) {
+    for (const file of [...Object.keys(raw.testFiles ?? {}), ...Object.keys(raw.files)]) {
+      const found = knownFiles.map((k) => rootFrom(file, k)).find((r) => r !== undefined);
+      if (found) {
+        strykerRoot = found;
+        break;
+      }
+    }
+  }
+  const repoPath = (p: string) => {
+    const c = canonicalPath(p, strykerRoot);
+    if (!isAbsolutePath(c)) return c;
+    // Still absolute: fall back to the known file it ends with, if any.
+    return knownFiles.find((k) => rootFrom(c, k) !== undefined) ?? c;
+  };
+
   // Map Stryker's test ids to TraceLoop's test keys by file and name.
   const byFileAndName = new Map<string, string>();
   const byName = new Map<string, string[]>();
   for (const t of tests) {
     const n = norm(t.name);
-    if (t.file) byFileAndName.set(`${t.file}::${n}`, t.key);
+    if (t.file) byFileAndName.set(`${canonicalPath(t.file, root)}::${n}`, t.key);
     byName.set(n, [...(byName.get(n) ?? []), t.key]);
   }
+  const lookup = (file: string | undefined, name: string): string | undefined => {
+    const n = norm(name);
+    const byFile = file !== undefined ? byFileAndName.get(`${repoPath(file)}::${n}`) : undefined;
+    if (byFile) return byFile;
+    const same = byName.get(n) ?? [];
+    if (same.length === 1) return same[0];
+    // Vitest's JUnit name may carry the describe path that Stryker leaves out, or the other way round.
+    const loose = tests.filter((t) => (file === undefined || !t.file || canonicalPath(t.file, root) === repoPath(file)) && (norm(t.name).endsWith(` ${n}`) || n.endsWith(` ${norm(t.name)}`)));
+    return loose.length === 1 ? loose[0]!.key : undefined;
+  };
   const idToKey = new Map<string, string>();
   let unmapped = 0;
-  for (const [file, tf] of Object.entries(raw.testFiles ?? {})) {
-    for (const t of tf.tests) {
-      const n = norm(t.name);
-      const key = byFileAndName.get(`${file}::${n}`) ?? (byName.get(n)?.length === 1 ? byName.get(n)![0] : undefined);
-      if (key) idToKey.set(t.id, key);
+  if (raw.testFiles && Object.keys(raw.testFiles).length > 0) {
+    for (const [file, tf] of Object.entries(raw.testFiles)) {
+      for (const t of tf.tests) {
+        const key = lookup(file, t.name);
+        if (key) idToKey.set(t.id, key);
+        else unmapped++;
+      }
+    }
+  } else {
+    // Reports without testFiles (older runners) name tests by their full name in coveredBy / killedBy.
+    const ids = new Set(Object.values(raw.files).flatMap((f) => f.mutants.flatMap((m) => [...(m.coveredBy ?? []), ...(m.killedBy ?? [])])));
+    for (const id of ids) {
+      const key = lookup(undefined, id);
+      if (key) idToKey.set(id, key);
       else unmapped++;
     }
   }
 
   const mutants: Mutant[] = [];
+  const sources: Record<string, string> = {};
   let multiKiller = false;
   for (const [file, f] of Object.entries(raw.files)) {
+    if (typeof f.source === 'string') sources[repoPath(file)] = f.source;
     const lines = (f.source ?? '').split('\n');
     for (const m of f.mutants) {
       const original = sliceSource(lines, m.location.start, m.location.end);
@@ -91,7 +136,7 @@ export function readMutation(text: string, tests: TestResult[]): MutationData {
       if ((m.killedBy?.length ?? 0) > 1) multiKiller = true;
       mutants.push({
         id: m.id,
-        file,
+        file: repoPath(file),
         mutator: m.mutatorName,
         original,
         replacement: m.replacement ?? '',
@@ -112,6 +157,7 @@ export function readMutation(text: string, tests: TestResult[]): MutationData {
     summary: { available: true, mutants: mutants.length, killed, survived, noCoverage, score: scored === 0 ? 0 : Math.round((killed / scored) * 1000) / 10 },
     bailLikely: !multiKiller && killed > 0,
     unmappedTests: unmapped,
+    sources,
   };
 }
 
@@ -165,7 +211,8 @@ export function criterionMutation(data: MutationData, testKeys: Set<string>, lit
       m.status === 'survived' &&
       (caught.some((k) => sameRange(k, m)) || names.some((l) => new RegExp(`(?<![\\w.])${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`).test(m.original))),
   );
-  const informative = covered.filter((m) => (m.status === 'survived' || (m.status === 'killed' && !isCrash(m))));
+  // A mutant killed by no named test (a timeout, a runtime crash) cannot be credited to anyone, so it says nothing either way.
+  const informative = covered.filter((m) => m.status === 'survived' || (m.status === 'killed' && !isCrash(m) && m.killedBy.length > 0));
   const caughtNone = !data.bailLikely && informative.length > 0 && caught.length === 0;
 
   const byFile = new Map<string, Set<number>>();
