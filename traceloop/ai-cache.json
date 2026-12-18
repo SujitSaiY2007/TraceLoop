@@ -2039,5 +2039,276 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-18T12:57:49.432Z"
+  },
+  "644d0d2cc232b5647a05186b037e3c47": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN one criterion's tests caught a mutant that another criterion's tests only ran",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 131
+            },
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 132
+            }
+          ],
+          "note": "Checked by asserting that one criterion caught a mutant while another ran a different count."
+        },
+        {
+          "clause": "THE SYSTEM SHALL credit only the criterion whose tests caught it",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 131
+            },
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 132
+            }
+          ],
+          "note": "Verified by checking that only the specific criterion is credited with the killed mutant in the evidence."
+        }
+      ],
+      "summary": "The linked tests partially check REQ-3.9 by verifying mutant attribution and stale code handling between multiple criteria, but do not directly test all aspects of the mutant catching condition."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:02:42.188Z"
+  },
+  "fbf523da7a4ffba5d3926dc296ae103d": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN an edit only changes spacing, case, punctuation or fixes 1 misspelt word",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 60
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 61
+            }
+          ],
+          "note": "Tested via loop over spacing, case, punctuation, and typo examples."
+        },
+        {
+          "clause": "THE SYSTEM SHALL not mark the criterion Re-verify",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 60
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 61
+            }
+          ],
+          "note": "Asserts status remains verified and drift state is harmless or undefined."
+        }
+      ],
+      "summary": "The tests thoroughly check that harmless changes like spacing, case, punctuation, and single typos do not trigger re-verification, while also testing that substantive changes are correctly caught."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:03:12.596Z"
+  },
+  "78cc8863ca697290f6ee48f84c910642": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN code behind a criterion changed",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 116,
+              "endLine": 119
+            }
+          ],
+          "note": "Line 116-119 asserts the presence of stale evidence indicating code changed and mutants survived."
+        },
+        {
+          "clause": "and a mutant on a changed line survived",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 116,
+              "endLine": 119
+            }
+          ],
+          "note": "Line 116-119 checks the message explicitly mentioning surviving mutants on changed lines."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Weak with stale evidence",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 116,
+              "endLine": 119
+            }
+          ],
+          "note": "Line 116-119 asserts that stale code evidence is found on the criterion."
+        }
+      ],
+      "summary": "The tests thoroughly check that criteria with changed code and surviving mutants are marked Weak with stale evidence, matching the promise."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:03:25.197Z"
+  },
+  "1cd439f2a860bd34ca2cdaacedfbb58c": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\"",
+          "checked": "no",
+          "citations": [],
+          "note": "The test checks isTypoPair('lock', 'unlock') returning false, but does not check the system marking a criterion as Re-verify."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Re-verify",
+          "checked": "no",
+          "citations": [],
+          "note": "No assertion checks the marking of a criterion as Re-verify."
+        }
+      ],
+      "summary": "The test does not prove the promise because it calls isTypoPair instead of verifying that the system marks the criterion as Re-verify."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:03:36.784Z"
+  },
+  "544a9fb3c1540f4b71ec006e6b111be2": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a criterion keeps its wording under a new ID",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-drift.test.ts",
+              "line": 96
+            }
+          ],
+          "note": "Line 96 simulates a criterion keeping its wording under a new ID by replacing the ID while keeping the text."
+        },
+        {
+          "clause": "THE SYSTEM SHALL name the old ID that its tests still use",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-drift.test.ts",
+              "line": 99
+            },
+            {
+              "file": "packages/engine/test/adversarial-drift.test.ts",
+              "line": 100
+            }
+          ],
+          "note": "Lines 99 and 100 assert that the system correctly identifies and names the old ID in the drift properties and reasons."
+        }
+      ],
+      "summary": "The tests thoroughly check that renumbered criteria name the old ID and avoid false positives."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:03:50.075Z"
+  },
+  "4184eceac10fafb36062195401390d3b": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN an untagged test checks code holding the value that an untested criterion names",
+          "checked": "no",
+          "citations": [],
+          "note": "The test asserts a suggestion for REQ-3.1 rather than the untagged test scenario in the promise."
+        },
+        {
+          "clause": "THE SYSTEM SHALL suggest a link to that criterion",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 188
+            }
+          ],
+          "note": "Line 188 checks suggestions output, but for a different criterion and basis."
+        }
+      ],
+      "summary": "The test does not check the promise REQ-5.4 because it checks a different suggestion involving REQ-3.1 and a literal basis instead of the requested untagged test link."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:04:02.131Z"
+  },
+  "b24b212cf847ba32b497688137c66d5b": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a user opens the dashboard",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 40
+            },
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 53
+            }
+          ],
+          "note": "Both tests navigate to the dashboard root URL."
+        },
+        {
+          "clause": "THE SYSTEM SHALL show the Promise Map coloured by status",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 43
+            },
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 44
+            },
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 46
+            }
+          ],
+          "note": "Assertions check tile counts, statuses, and background colours."
+        },
+        {
+          "clause": "open a criterion's evidence on click",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 58
+            },
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 59
+            },
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 60
+            },
+            {
+              "file": "packages/dashboard/test/dashboard.test.mjs",
+              "line": 61
+            }
+          ],
+          "note": "Assertions verify that clicking a tile opens the evidence panel with matching content and pressed state."
+        }
+      ],
+      "summary": "The tests thoroughly check all clauses of the promise, including displaying the Promise Map coloured by status and opening a criterion's evidence on click."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T13:04:16.583Z"
   }
 }
