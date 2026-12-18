@@ -1242,10 +1242,10 @@
               "line": 58
             }
           ],
-          "note": "Tests call parseRequirements on requirements file contents."
+          "note": "Tests call parseRequirements on requirements.md files."
         },
         {
-          "clause": "record every criterion's ID",
+          "clause": "THE SYSTEM SHALL record every criterion's ID",
           "checked": "yes",
           "citations": [
             {
@@ -1254,21 +1254,17 @@
             },
             {
               "file": "packages/engine/test/parseRequirements.test.ts",
-              "line": 60
+              "line": 59
             },
             {
               "file": "packages/engine/test/specFormats.test.ts",
               "line": 57
-            },
-            {
-              "file": "packages/engine/test/specFormats.test.ts",
-              "line": 73
             }
           ],
-          "note": "Tests assert the mapped criterion IDs."
+          "note": "Tests assert that all criteria IDs are correctly parsed and recorded."
         },
         {
-          "clause": "wording",
+          "clause": "THE SYSTEM SHALL record every criterion's wording",
           "checked": "yes",
           "citations": [
             {
@@ -1284,10 +1280,10 @@
               "line": 67
             }
           ],
-          "note": "Tests assert criterion text properties."
+          "note": "Tests verify criterion text (wording) is properly recorded."
         },
         {
-          "clause": "meaning words",
+          "clause": "THE SYSTEM SHALL record every criterion's meaning words",
           "checked": "yes",
           "citations": [
             {
@@ -1305,27 +1301,15 @@
             {
               "file": "packages/engine/test/parseRequirements.test.ts",
               "line": 47
-            },
-            {
-              "file": "packages/engine/test/parseRequirements.test.ts",
-              "line": 63
-            },
-            {
-              "file": "packages/engine/test/parseRequirements.test.ts",
-              "line": 87
-            },
-            {
-              "file": "packages/engine/test/specFormats.test.ts",
-              "line": 68
             }
           ],
-          "note": "Tests verify meaning extraction and tokens."
+          "note": "Tests check that meaning tokens are extracted and stored for criteria."
         }
       ],
-      "summary": "The linked tests comprehensively check that TraceLoop reads requirements.md and records each criterion's ID, wording, and meaning words."
+      "summary": "The linked tests comprehensively check that TraceLoop reads requirements.md and records every criterion's ID, wording, and meaning words."
     },
     "model": "gemini-3.5-flash-lite",
-    "at": "2026-12-18T12:38:59.239Z"
+    "at": "2026-12-18T12:40:29.222Z"
   },
   "7c2650c40d6aaa2abb825125f97dc122": {
     "answer": {
@@ -1349,7 +1333,7 @@
               "endLine": 37
             }
           ],
-          "note": "The tests verify matching of dotted and underscored criterion IDs in test names and class names."
+          "note": "Checked via matchTests asserting correct mapping of tests by criterion ID for dotted and underscored forms in test names and class names."
         },
         {
           "clause": "THE SYSTEM SHALL link that test to the criterion",
@@ -1370,13 +1354,13 @@
               "endLine": 37
             }
           ],
-          "note": "Assertions confirm that tests are correctly mapped by criterion ID."
+          "note": "The assertions verify that tests are successfully linked and grouped under the correct criterion."
         }
       ],
-      "summary": "The tests thoroughly check that test names and class names containing criterion IDs in dotted or underscored forms correctly link tests to those criteria."
+      "summary": "The tests largely prove the promise by checking that tests are linked by criterion IDs in dotted, underscored, and various other forms."
     },
     "model": "gemini-3.5-flash-lite",
-    "at": "2026-12-18T12:39:11.354Z"
+    "at": "2026-12-18T12:40:57.597Z"
   },
   "0d907faf87cf123264de80e856b450b1": {
     "answer": {
@@ -1395,14 +1379,15 @@
             },
             {
               "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 98
+              "line": 83
             },
             {
               "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 103
+              "line": 96,
+              "endLine": 99
             }
           ],
-          "note": "Tested via canonicalPath assertions and report checking with Windows backslashes."
+          "note": "Tested via canonicalPath assertions and check reports using backslashes."
         },
         {
           "clause": "an absolute path",
@@ -1422,10 +1407,15 @@
             },
             {
               "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 98
+              "line": 82
+            },
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 96,
+              "endLine": 99
             }
           ],
-          "note": "Tested with absolute Windows and file:// paths."
+          "note": "Absolute paths are tested in canonicalPath and report evaluation."
         },
         {
           "clause": "or a Stryker sandbox path",
@@ -1437,10 +1427,11 @@
             },
             {
               "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 98
+              "line": 96,
+              "endLine": 99
             }
           ],
-          "note": "Tested via canonicalPath and report checks using Stryker sandbox paths."
+          "note": "Stryker sandbox paths are explicitly tested for canonical spelling and matching."
         },
         {
           "clause": "THE SYSTEM SHALL match it to the same repo file",
@@ -1448,36 +1439,22 @@
           "citations": [
             {
               "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 77
+              "line": 77,
+              "endLine": 81
             },
             {
               "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 78
-            },
-            {
-              "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 79
-            },
-            {
-              "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 80
-            },
-            {
-              "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 81
-            },
-            {
-              "file": "packages/engine/test/adversarial-mutation.test.ts",
-              "line": 98
+              "line": 96,
+              "endLine": 99
             }
           ],
-          "note": "All paths correctly map back to the expected relative repository path."
+          "note": "Asserts that different path formats resolve to the expected canonical repo file path."
         }
       ],
-      "summary": "The linked tests comprehensively check that files with backslashes, absolute paths, and Stryker sandbox paths are correctly matched to the same repo file."
+      "summary": "The linked tests comprehensively check that files named with backslashes, absolute paths, or Stryker sandbox paths are correctly matched to the repo file."
     },
     "model": "gemini-3.5-flash-lite",
-    "at": "2026-12-18T12:39:20.987Z"
+    "at": "2026-12-18T12:41:30.121Z"
   },
   "832e9149f72f704a0d62a8913a2e40b0": {
     "answer": {
@@ -1488,16 +1465,14 @@
           "citations": [
             {
               "file": "packages/engine/test/assertions.test.ts",
-              "line": 36,
-              "endLine": 42
+              "line": 36
             },
             {
               "file": "packages/engine/test/assertions.test.ts",
-              "line": 82,
-              "endLine": 83
+              "line": 37
             }
           ],
-          "note": "Tests explicitly feed test cases with no assertions or trivial ones and check that they are flagged."
+          "note": "Tests provide inputs that have no assertions or only trivial assertions to verify the condition."
         },
         {
           "clause": "THE SYSTEM SHALL mark the criterion Weak",
@@ -1505,17 +1480,20 @@
           "citations": [
             {
               "file": "packages/engine/test/assertions.test.ts",
-              "line": 36,
-              "endLine": 42
+              "line": 36
+            },
+            {
+              "file": "packages/engine/test/assertions.test.ts",
+              "line": 37
             }
           ],
-          "note": "Assertions verify that the problem problem/weak category (like 'no-assertions' or 'trivial-only') is correctly assigned."
+          "note": "Asserts that the system identifies and marks these tests with problems like no-assertions or trivial-only."
         }
       ],
-      "summary": "The linked tests comprehensively prove that the system marks tests with no assertions or only trivial ones as weak."
+      "summary": "The tests thoroughly prove all clauses of the promise by asserting that tests without assertions or with only trivial ones are correctly marked as weak or flagged."
     },
     "model": "gemini-3.5-flash-lite",
-    "at": "2026-12-18T12:39:53.710Z"
+    "at": "2026-12-18T12:41:51.070Z"
   },
   "19aa64379a0df4c4223e5a45595b4849": {
     "answer": {
@@ -1557,11 +1535,14 @@
           "citations": [
             {
               "file": "packages/engine/test/mutation.test.ts",
-              "line": 94,
-              "endLine": 96
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 96
             }
           ],
-          "note": "Checked by asserting the reasons contain the exact surviving mutant location and description."
+          "note": "The tests verify that specific surviving mutants at given file locations are reported."
         },
         {
           "clause": "THE SYSTEM SHALL mark the criterion Weak",
@@ -1574,13 +1555,9 @@
             {
               "file": "packages/engine/test/mutation.test.ts",
               "line": 95
-            },
-            {
-              "file": "packages/engine/test/mutation.test.ts",
-              "line": 99
             }
           ],
-          "note": "Directly checked via status assertions expecting 'weak'."
+          "note": "Assertions directly check that the criterion status is set to 'weak'."
         },
         {
           "clause": "and name the file and line",
@@ -1588,17 +1565,20 @@
           "citations": [
             {
               "file": "packages/engine/test/mutation.test.ts",
-              "line": 94,
-              "endLine": 96
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/mutation.test.ts",
+              "line": 96
             }
           ],
-          "note": "Directly checked by asserting the file and line strings are present in the reasons output."
+          "note": "Assertions check that the reasons array contains the file and line information for the surviving mutants."
         }
       ],
-      "summary": "The linked tests successfully prove the promise by checking that criteria are marked weak and that the surviving mutant's file and line are named."
+      "summary": "The linked tests successfully prove that when a mutant a criterion's tests ran survived, the system marks the criterion Weak and names the file and line."
     },
     "model": "gemini-3.5-flash-lite",
-    "at": "2026-12-18T12:40:14.299Z"
+    "at": "2026-12-18T12:42:30.889Z"
   },
   "19fd9d4f43a9fe49263ff7ae5f16225e": {
     "answer": {
@@ -1631,5 +1611,59 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-18T12:40:26.622Z"
+  },
+  "9ed0ad99b0630bd1f270fab9151d193b": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN every linked test passed",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/specFormats.test.ts",
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 46
+            }
+          ],
+          "note": "Tested via end-to-end run and status checks."
+        },
+        {
+          "clause": "and no evidence check found a problem",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/specFormats.test.ts",
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 46
+            }
+          ],
+          "note": "Verified that successful runs without evidence issues lead to the verified status."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Verified",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/specFormats.test.ts",
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 46
+            }
+          ],
+          "note": "Both tests assert that the resulting status is 'verified'."
+        }
+      ],
+      "summary": "The tests verify the requirement that a criterion is marked Verified when linked tests pass and no evidence problems are found."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-18T12:41:38.562Z"
   }
 }
