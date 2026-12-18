@@ -54,10 +54,10 @@ describe('requirements parser', () => {
     );
   });
 
-  test('REQ-1.1 reads TraceLoop’s own requirements.md: 33 promises in 6 requirements', () => {
+  test('REQ-1.1 reads TraceLoop’s own requirements.md: 38 promises in 7 requirements', () => {
     const doc = parseRequirements(readFileSync(new URL('../../../requirements.md', import.meta.url), 'utf8'));
-    expect(doc.criteria).toHaveLength(33);
-    expect(doc.requirements.map((r) => r.id)).toEqual(['REQ-1', 'REQ-2', 'REQ-3', 'REQ-4', 'REQ-5', 'REQ-6']);
+    expect(doc.criteria).toHaveLength(38);
+    expect(doc.requirements.map((r) => r.id)).toEqual(['REQ-1', 'REQ-2', 'REQ-3', 'REQ-4', 'REQ-5', 'REQ-6', 'REQ-7']);
     // IDs quoted inside wording are names, not numbers.
     const matcher = doc.criteria.find((c) => c.id === 'REQ-1.4')!;
     expect(matcher.meaning.filter((t) => t.kind === 'number')).toEqual([]);

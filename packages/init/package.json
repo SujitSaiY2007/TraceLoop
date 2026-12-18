@@ -1,0 +1,21 @@
+{
+  "name": "traceloop",
+  "version": "0.1.0",
+  "description": "One-step setup for TraceLoop: npx traceloop init adds the GitHub workflow, requirements.md, Stryker and the Promise Map dashboard to a JS/TS repo.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "traceloop": "dist/traceloop.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SujitSaiY2007/TraceLoop.git",
+    "directory": "packages/init"
+  }
+}

@@ -4,6 +4,9 @@
   "type": "module",
   "description": "TraceLoop proves, from real test runs, that every acceptance criterion in a repo is kept.",
   "license": "MIT",
+  "bin": {
+    "traceloop": "packages/init/dist/traceloop.mjs"
+  },
   "workspaces": [
     "packages/engine",
     "packages/action",
@@ -14,7 +17,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build -w @traceloop/engine && npm run build -w @traceloop/action",
+    "build": "npm run build -w @traceloop/engine && npm run build -w @traceloop/action && node scripts/build.mjs init",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:junit": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit/engine.xml",

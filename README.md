@@ -15,7 +15,7 @@ TraceLoop is a GitHub Action for spec-driven teams. It reads a project's accepta
 
 Every pull request gets one comment saying which promises it kept, broke or changed. The merge check fails only for promises the PR touched.
 
-TraceLoop is built with TraceLoop. Its own 33 promises are in [requirements.md](requirements.md), and every PR in this repo was checked by the TraceLoop code in that PR. On the default branch, the self-check climbed from 11 of 26 promises kept (PR 4) to 26 of 26.
+TraceLoop is built with TraceLoop. Its own 38 promises are in [requirements.md](requirements.md), and every PR in this repo was checked by the TraceLoop code in that PR. On the default branch, the self-check climbed from 11 of 26 promises kept (PR 4) to 26 of 26.
 
 ## Why ordinary CI is not enough
 
@@ -54,6 +54,20 @@ Three rules hold everywhere:
 | Re-verify | Its meaning changed and no linked test was updated to match | Yes, until a linked test is updated and passes |
 
 ## Use it in your repo
+
+**One step.** In the root of a JS/TS repo (Vitest, Jest or node:test), run:
+
+```bash
+npx -y https://codeload.github.com/SujitSaiY2007/TraceLoop/tar.gz/main init
+```
+
+It adds `.github/workflows/traceloop.yml` (tests with a JUnit report, a Stryker mutation run, then the TraceLoop check), `.github/workflows/traceloop-dashboard.yml` (the Promise Map on GitHub Pages), a starter `requirements.md` and `stryker.config.json`, and installs the devDependencies it needs with your package manager. It never overwrites `requirements.md`, keeps any file that already exists (`--force` replaces them) and `--dry-run` shows the changes first. Then commit, push, and turn on Pages once (Settings > Pages > Source: GitHub Actions).
+
+**Starting from scratch?** `npx -y https://codeload.github.com/SujitSaiY2007/TraceLoop/tar.gz/main new my-app` creates a small TypeScript project with two promises, the tests that prove them and TraceLoop already wired in. Both promises come out Verified with 14 of 14 mutants caught.
+
+Options: `--ref <tag or SHA>` pins the TraceLoop version the workflows use (default `main`), `--no-mutation`, `--no-dashboard`, `--no-install`. Run with `--help` for the full list. Once the `traceloop` package is on npm, the command shortens to `npx traceloop init`.
+
+### By hand
 
 1. Write `requirements.md` with an ID on each criterion. EARS style works well:
 
@@ -147,12 +161,13 @@ Live: https://sujitsaiy2007.github.io/TraceLoop/ (once Pages is on).
 ## Repo layout
 
 ```
-requirements.md        TraceLoop's own 33 promises
+requirements.md        TraceLoop's own 38 promises
 benchmarks.md          metrics and targets, fixed before the detectors
 action.yml             the Action (node24)
 packages/engine        pure TypeScript logic and the CLI, no GitHub code
 packages/action        GitHub glue; dist/index.js is committed
 packages/dashboard     React + Vite Promise Map
+packages/init          `traceloop init` / `traceloop new`; dist/traceloop.mjs is committed
 examples/trap-repo     small app with planted traps, labels.yml and 4 demo PRs
 bench/external         assertion check on four open-source test suites
 docs/demo              the four demo PR comments, produced by `traceloop demo`

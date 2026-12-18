@@ -66,3 +66,12 @@ Why: reviewers need to see the evidence, not only a verdict.
 Why: the benchmark targets were fixed before the detectors were written, so the scores are honest.
 
 - REQ-6.1 WHEN `traceloop bench` runs, THE SYSTEM SHALL score TraceLoop against labels.yml and print every metric.
+
+## REQ-7 Set up TraceLoop in one step
+Why: a team should get proof, not passing tests, by running one command, not by copying YAML.
+
+- REQ-7.1 WHEN `traceloop init` runs in a JS/TS repo, THE SYSTEM SHALL add a workflow that runs the tests with a JUnit report, runs Stryker and runs the TraceLoop Action.
+- REQ-7.2 WHEN `traceloop init` runs, THE SYSTEM SHALL use the repo's own package manager and test runner in the workflow.
+- REQ-7.3 WHEN a file that `traceloop init` would write already exists, THE SYSTEM SHALL keep it, and SHALL never overwrite requirements.md.
+- REQ-7.4 WHEN `traceloop init` runs in a repo with a GitHub remote, THE SYSTEM SHALL add the Promise Map dashboard workflow and link the PR comment to that repo's Pages URL.
+- REQ-7.5 WHEN `traceloop new` runs, THE SYSTEM SHALL create a project whose tests name every starter promise.
