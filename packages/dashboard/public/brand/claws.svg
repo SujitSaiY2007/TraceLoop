@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <!-- Three tapered claw marks in the logo's amber-to-orange, used as a background accent. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f86800"/>
+      <stop offset="1" stop-color="#f8b000"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <path d="M14 168 C40 92 92 38 168 18 C120 52 78 104 52 176 C42 182 24 180 14 168 Z"/>
+    <path d="M58 184 C86 112 136 60 206 40 C162 74 122 124 96 192 C86 198 68 196 58 184 Z"/>
+    <path d="M104 196 C128 140 168 96 226 74 C190 104 158 146 138 200 C128 204 112 204 104 196 Z"/>
+  </g>
+</svg>
