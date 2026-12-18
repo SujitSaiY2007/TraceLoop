@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/traceloop-logo.png" alt="TraceLoop logo. Passing tests aren't proof. TraceLoop is." width="320" /></p>
+
 # TraceLoop
 
 **Green CI isn't proof. TraceLoop is.**

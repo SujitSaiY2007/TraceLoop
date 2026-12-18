@@ -110,16 +110,20 @@ export function App() {
 
   const criterion = report?.criteria.find((c) => c.id === selected) ?? null;
 
-  if (error) return <div className="empty">Could not load the dashboard data ({error}).</div>;
-  if (!manifest) return <div className="empty">Loading…</div>;
-  if (manifest.projects.length === 0) return <div className="empty">No TraceLoop reports yet. Run the Action once on the default branch.</div>;
+  if (error) return <Empty>Could not load the dashboard data ({error}).</Empty>;
+  if (!manifest) return <Empty>Loading the Promise Map…</Empty>;
+  if (manifest.projects.length === 0) return <Empty>No TraceLoop reports yet. Run the Action once on the default branch.</Empty>;
 
   return (
     <div className="wrap">
       <header className="top">
-        <h1>
-          TraceLoop<small>Promise Map</small>
-        </h1>
+        <a className="brand" href="./" aria-label="TraceLoop home">
+          <img src="./brand/logo-tile.png" alt="" width="40" height="40" />
+          <span className="wordmark">
+            Trace<span>Loop</span>
+          </span>
+          <small>Promise Map</small>
+        </a>
         <div className="filters">
           <label>
             Project
@@ -149,17 +153,22 @@ export function App() {
               ))}
             </select>
           </label>
+          <ThemeToggle />
         </div>
       </header>
 
       {!report ? (
-        <div className="empty">No report for this choice yet.</div>
+        <Empty>No report for this choice yet.</Empty>
       ) : (
         <>
-          <Hero report={report} />
+          <Hero report={report} project={projectName} />
+          <Lifecycle report={report} />
+          <Kpis report={report} />
           <div className="layout">
             <section className="card" aria-labelledby="map-title">
-              <h2 id="map-title">Promise Map</h2>
+              <h2 id="map-title">
+                <span className="kicker">Promise Map</span>Every promise, proven or flagged
+              </h2>
               <p className="sub">Each tile is one acceptance criterion, coloured by what the evidence says. Click a tile to see why.</p>
               <div className="legend">
                 {ORDER.map((s) => (
@@ -204,7 +213,15 @@ export function App() {
               ))}
             </section>
             <aside className="card panel" aria-live="polite" aria-label="Evidence">
-              {criterion ? <EvidencePanel c={criterion} report={report} /> : <p className="muted">Pick a tile on the Promise Map to open its evidence: tests, results, mutation and drift checks, and AI notes.</p>}
+              {criterion ? (
+                <EvidencePanel c={criterion} report={report} />
+              ) : (
+                <div className="panel-empty">
+                  <img src="./brand/logo-mark.webp" alt="" width="84" height="84" />
+                  <strong>Pick a promise to see the proof</strong>
+                  <p className="muted">Click any tile on the Promise Map to open its evidence: tests, results, mutation and drift checks, and AI notes.</p>
+                </div>
+              )}
             </aside>
           </div>
           {project && project.history.length > 0 && <History history={project.history} />}
@@ -212,42 +229,191 @@ export function App() {
           <PromiseTable report={report} onPick={setSelected} />
         </>
       )}
+      <footer className="foot">
+        <img src="./brand/logo-tile.png" alt="" width="24" height="24" />
+        <span>
+          Passing tests aren't proof. <strong>TraceLoop is.</strong>
+        </span>
+        <a href="https://github.com/SujitSaiY2007/TraceLoop">Source on GitHub</a>
+      </footer>
     </div>
   );
 }
 
-function Hero({ report }: { report: Report }) {
+function Empty({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="empty">
+      <img src="./brand/logo-mark.webp" alt="" width="120" height="120" />
+      <p>{children}</p>
+    </div>
+  );
+}
+
+type Theme = 'system' | 'light' | 'dark';
+const THEME_NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
+function ThemeIcon({ theme }: { theme: Theme }) {
+  if (theme === 'light')
+    return (
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="3.2" fill="currentColor" />
+        <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  if (theme === 'dark')
+    return (
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="currentColor" />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => {
+    const t = document.documentElement.dataset.theme;
+    return t === 'light' || t === 'dark' ? t : 'system';
+  });
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'system') delete root.dataset.theme;
+    else root.dataset.theme = theme;
+    try {
+      if (theme === 'system') localStorage.removeItem('traceloop-theme');
+      else localStorage.setItem('traceloop-theme', theme);
+    } catch {
+      /* storage may be blocked; the choice still applies to this visit */
+    }
+  }, [theme]);
+  const label = theme === 'system' ? 'Theme: follows your system' : `Theme: ${theme}`;
+  return (
+    <button type="button" className="theme" onClick={() => setTheme(THEME_NEXT[theme])} title={`${label}. Click to change.`} aria-label={`${label}. Click to change.`}>
+      <ThemeIcon theme={theme} />
+      <span className="theme-name">{theme === 'system' ? 'Auto' : theme === 'light' ? 'Light' : 'Dark'}</span>
+    </button>
+  );
+}
+
+function KeptRing({ kept, total }: { kept: number; total: number }) {
+  const r = 54;
+  const c = 2 * Math.PI * r;
+  const share = total === 0 ? 0 : kept / total;
+  return (
+    <svg className="ring" viewBox="0 0 132 132" aria-hidden="true">
+      <circle className="ring-track" cx="66" cy="66" r={r} />
+      <circle className="ring-value" cx="66" cy="66" r={r} strokeDasharray={`${share * c} ${c}`} transform="rotate(-90 66 66)" />
+      <text x="66" y="62" textAnchor="middle" className="ring-pct">
+        {Math.round(share * 100)}%
+      </text>
+      <text x="66" y="82" textAnchor="middle" className="ring-sub">
+        proven
+      </text>
+    </svg>
+  );
+}
+
+function Hero({ report, project }: { report: Report; project: string }) {
   const { summary, gate, run } = report;
   return (
-    <section className="card hero" aria-label="Summary">
-      <div>
-        <div className="figure" data-testid="kept">
-          {summary.kept} <span>of {summary.total} promises kept</span>
-        </div>
-        <div className="caption">
-          {run.pr !== undefined ? `Pull request #${run.pr}` : run.branch ? `Branch ${run.branch}` : 'Local run'}
-          {run.sha ? ` · ${run.sha.slice(0, 7)}` : ''} · {new Date(report.generatedAt).toLocaleString()}
-          {report.mutation.available ? ` · mutation score ${report.mutation.score}%` : ' · no mutation evidence'}
-        </div>
-        {run.pr !== undefined && (
-          <div className={`gate ${gate.passed ? 'pass' : 'fail'}`}>
-            <span aria-hidden="true">{gate.passed ? '✓' : '✕'}</span>
-            {gate.passed ? `Merge check passes · this PR touches ${summary.touched}` : `Merge check fails: ${gate.blocking.map((b) => b.id).join(', ')}`}
-          </div>
-        )}
-      </div>
-      <div className="kpis">
-        {ORDER.map((s) => (
-          <div className="kpi" key={s} title={MEANING[s]}>
-            <div className="label">
-              <Swatch status={s} />
-              {LABEL[s]}
+    <section className="hero" aria-label="Summary">
+      <div className="hero-copy">
+        <span className="eyebrow">
+          <span className="dot" aria-hidden="true" />
+          {project} · {run.pr !== undefined ? `Pull request #${run.pr}` : run.branch ? `Branch ${run.branch}` : 'Local run'}
+        </span>
+        <p className="tagline">
+          Passing tests aren't proof. <span>TraceLoop is.</span>
+        </p>
+        <p className="lede">
+          Green CI only says your tests ran. TraceLoop checks that each acceptance criterion is really kept: that its tests assert the promise, catch broken code, and still match the words after the requirement changes.
+        </p>
+        <div className="hero-result">
+          <KeptRing kept={summary.kept} total={summary.total} />
+          <div>
+            <div className="figure" data-testid="kept">
+              {summary.kept} <span>of {summary.total} promises kept</span>
             </div>
-            <div className="value">{summary.byStatus[s]}</div>
+            <div className="caption">
+              {run.sha ? `${run.sha.slice(0, 7)} · ` : ''}
+              {new Date(report.generatedAt).toLocaleString()}
+              {report.mutation.available ? ` · mutation score ${report.mutation.score}%` : ' · no mutation evidence'}
+            </div>
+            {run.pr !== undefined && (
+              <div className={`gate ${gate.passed ? 'pass' : 'fail'}`}>
+                <span aria-hidden="true">{gate.passed ? '✓' : '✕'}</span>
+                {gate.passed ? `Merge check passes · this PR touches ${summary.touched}` : `Merge check fails: ${gate.blocking.map((b) => b.id).join(', ')}`}
+              </div>
+            )}
           </div>
-        ))}
+        </div>
+      </div>
+      <div className="hero-art" aria-hidden="true">
+        <img src="./brand/logo-mark.webp" alt="" width="300" height="300" />
       </div>
     </section>
+  );
+}
+
+function Lifecycle({ report }: { report: Report }) {
+  const { summary, gate, run } = report;
+  const s = summary.byStatus;
+  const linked = summary.total - s.untested;
+  const onPr = run.pr !== undefined;
+  const steps: { name: string; value: string; detail: string; ok: boolean }[] = [
+    { name: 'Promise written', value: `${summary.total}`, detail: 'acceptance criteria read from requirements.md', ok: summary.total > 0 },
+    { name: 'Test linked', value: `${linked} of ${summary.total}`, detail: s.untested ? `${s.untested} still have no test that names them` : 'every criterion is named by a test', ok: s.untested === 0 },
+    { name: 'Proof checked', value: `${s.verified} of ${linked}`, detail: s.weak ? `${s.weak} pass but do not really test the promise` : 'assertions and mutants back every linked test', ok: s.weak === 0 && s.failing === 0 },
+    {
+      name: 'Merge gated',
+      value: onPr ? (gate.passed ? 'Passes' : 'Blocked') : 'Every PR',
+      detail: onPr ? (gate.passed ? 'nothing this PR touches is broken' : `${gate.blocking.length} touched promise${gate.blocking.length === 1 ? '' : 's'} not proven`) : 'blocks only promises a PR touches, never on AI advice',
+      ok: !onPr || gate.passed,
+    },
+    { name: 'Drift watched', value: `${s.reverify}`, detail: s.reverify ? 'promises changed since their tests were written' : 'no promise changed under its tests', ok: s.reverify === 0 },
+  ];
+  return (
+    <section className="card lifecycle" aria-labelledby="life-title">
+      <h2 id="life-title">
+        <span className="kicker">Project lifecycle</span>We stand by the project, even when a check gets skipped
+      </h2>
+      <p className="sub">Deadlines make teams skip reviews. TraceLoop re-proves every promise on every push, from the first requirement to long after the merge.</p>
+      <ol className="steps">
+        {steps.map((st, i) => (
+          <li key={st.name} className={st.ok ? 'ok' : 'warn'}>
+            <span className="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="step-name">{st.name}</span>
+            <span className="step-value">
+              <span aria-hidden="true">{st.ok ? '✓ ' : '! '}</span>
+              {st.value}
+            </span>
+            <span className="step-detail">{st.detail}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Kpis({ report }: { report: Report }) {
+  return (
+    <div className="kpis" aria-label="Promises by status">
+      {ORDER.map((s) => (
+        <div className="kpi" key={s} title={MEANING[s]} style={{ borderTopColor: `var(--st-${s})` }}>
+          <div className="label">
+            <Swatch status={s} />
+            {LABEL[s]}
+          </div>
+          <div className="value">{report.summary.byStatus[s]}</div>
+          <div className="meaning">{MEANING[s]}</div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -391,7 +557,9 @@ function History({ history }: { history: HistoryEntry[] }) {
   return (
     <section className="card" aria-labelledby="hist-title">
       <div className="row">
-        <h2 id="hist-title">Promises kept per run on the default branch</h2>
+        <h2 id="hist-title">
+          <span className="kicker">Over time</span>Promises kept per run on the default branch
+        </h2>
         <button type="button" className="toggle" onClick={() => setAsTable(!asTable)}>
           {asTable ? 'Show chart' : 'Show table'}
         </button>
@@ -458,8 +626,10 @@ function History({ history }: { history: HistoryEntry[] }) {
 function BenchTable({ bench }: { bench: Bench }) {
   return (
     <section className="card" aria-labelledby="bench-title">
-      <h2 id="bench-title">Benchmark against the trap repo</h2>
-      <p className="sub">Labels were written before the detectors. {new Date(bench.generatedAt).toLocaleString()}</p>
+      <h2 id="bench-title">
+        <span className="kicker">Benchmark</span>Can it catch tests that lie?
+      </h2>
+      <p className="sub">Measured on the trap repo, whose labels were written before the detectors. {new Date(bench.generatedAt).toLocaleString()}</p>
       <table>
         <thead>
           <tr>

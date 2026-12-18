@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TraceLoop · Promise Map</title>
+    <title>TraceLoop · Passing tests aren't proof. TraceLoop is.</title>
+    <meta name="description" content="TraceLoop proves, from real test runs, that every acceptance criterion in a repo is kept, on every PR and long after merge." />
+    <meta name="theme-color" content="#0d1019" />
+    <link rel="icon" type="image/png" href="./brand/favicon.png" />
+    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
+    <meta property="og:title" content="TraceLoop · Promise Map" />
+    <meta property="og:description" content="Passing tests aren't proof. TraceLoop is." />
+    <meta property="og:image" content="./brand/logo-mark.webp" />
+    <script>
+      // Apply a saved theme before first paint so there is no flash.
+      try {
+        const t = localStorage.getItem('traceloop-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
