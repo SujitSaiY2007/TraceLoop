@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-11T04:56:26.817Z",
+  "generatedAt": "2026-12-18T12:34:00.055Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0",
+    "sha": "5788df0b2dca95ad50d12069c48a7e872e29282f",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "33bd66b181010b863d38417804a6fc9aeed5dd8d"
+    "baseSha": "3207d87cb49cb9dba57fcac8feb28c2b6785b6b0"
   },
   "summary": {
     "total": 26,
@@ -64,7 +64,7 @@
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
     "answers": 26,
-    "fromCache": 17,
+    "fromCache": 26,
     "citations": 135,
     "citationsOk": 128
   },
@@ -5769,7 +5769,7 @@
     ]
   },
   "suggestions": [],
-  "unlinkedTests": 1,
+  "unlinkedTests": 2,
   "warnings": [],
-  "durationMs": 85
+  "durationMs": 66
 }
