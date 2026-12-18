@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 // the ID of the promise it proves (see requirements.md), so TraceLoop can check itself.
 export default defineConfig({
   test: {
-    include: ['packages/engine/test/**/*.test.ts', 'packages/action/test/**/*.test.ts'],
+    include: ['packages/engine/test/**/*.test.ts', 'packages/action/test/**/*.test.ts', 'packages/init/test/**/*.test.ts'],
     passWithNoTests: true,
   },
 });

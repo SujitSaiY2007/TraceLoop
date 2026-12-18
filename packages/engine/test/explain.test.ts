@@ -149,7 +149,7 @@ describe('AI explainer', () => {
 });
 
 describe('AI explainer request', () => {
-  test('REQ-3.5 sends one structured-output request to Claude and reads the JSON answer', async () => {
+  test('REQ-3.5 with llm-provider anthropic, sends one structured-output request to Claude and reads the JSON answer', async () => {
     const { createServer } = await import('node:http');
     let seen: { body: Record<string, unknown>; beta?: string; key?: string } | undefined;
     const server = createServer((req, res) => {

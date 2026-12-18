@@ -1,0 +1,71 @@
+name: promise-map
+# Reusable workflow: builds the Promise Map dashboard for ANY repo that runs the
+# TraceLoop Action, from that repo's traceloop-data branch, and publishes it to
+# GitHub Pages. `traceloop init` adds a caller like this to a repo:
+#
+#   jobs:
+#     promise-map:
+#       uses: SujitSaiY2007/TraceLoop/.github/workflows/promise-map.yml@main
+#
+# The caller needs permissions contents: read, pages: write, id-token: write, and
+# Settings > Pages > Source: GitHub Actions.
+on:
+  workflow_call:
+    inputs:
+      traceloop-ref:
+        description: TraceLoop version whose dashboard is built.
+        type: string
+        default: main
+      data-branch:
+        description: Branch the TraceLoop Action saves reports to.
+        type: string
+        default: traceloop-data
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out TraceLoop's dashboard
+        uses: actions/checkout@v5
+        with:
+          repository: SujitSaiY2007/TraceLoop
+          ref: ${{ inputs.traceloop-ref }}
+          path: traceloop
+      - name: Check out this repo's reports
+        id: data
+        uses: actions/checkout@v5
+        continue-on-error: true          # no reports yet: the dashboard says so
+        with:
+          ref: ${{ inputs.data-branch }}
+          path: data
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: traceloop/package-lock.json
+      - name: Install the dashboard only
+        working-directory: traceloop
+        run: npm ci --workspace @traceloop/dashboard --include-workspace-root=false --no-audit --no-fund
+      - name: Build the dashboard
+        working-directory: traceloop/packages/dashboard
+        run: |
+          rm -rf public/data
+          if [ -d "$GITHUB_WORKSPACE/data" ]; then
+            node scripts/collect-data.mjs --from "$GITHUB_WORKSPACE/data" --out public/data
+          else
+            node scripts/collect-data.mjs --out public/data
+          fi
+          npx vite build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: traceloop/packages/dashboard/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
