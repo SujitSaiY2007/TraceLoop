@@ -2,7 +2,7 @@
 
 # TraceLoop
 
-**Green CI isn't proof. TraceLoop is.**
+**Passing tests aren't proof. TraceLoop is.**
 
 *Codecov tells you which lines ran. TraceLoop proves which promises you kept.*
 
