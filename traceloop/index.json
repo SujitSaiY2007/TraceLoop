@@ -811,5 +811,23 @@
     "sha": "8a549436bd9cd83d866ef451ebbbcf1c469af1d8",
     "branch": "main",
     "event": "push"
+  },
+  {
+    "file": "reports/2026-12-21T16-05-50-430Z-21a166d.json",
+    "generatedAt": "2026-12-21T16:05:50.430Z",
+    "kept": 38,
+    "total": 38,
+    "byStatus": {
+      "verified": 38,
+      "weak": 0,
+      "failing": 0,
+      "untested": 0,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "21a166dbbd86f6a9757e94520b3e17c549fbda2a",
+    "branch": "claude/project-thread-io4hei",
+    "pr": 23,
+    "event": "pull_request"
   }
 ]
