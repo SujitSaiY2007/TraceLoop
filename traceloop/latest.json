@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T15:58:09.015Z",
+  "generatedAt": "2026-12-21T16:08:19.628Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "8a549436bd9cd83d866ef451ebbbcf1c469af1d8",
+    "sha": "5cf0238eaf6f6f635f68a60bf8bc9bd7e508e272",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "6477602970953c43378db8e05275d46488a40f17"
+    "baseSha": "8a549436bd9cd83d866ef451ebbbcf1c469af1d8"
   },
   "summary": {
     "total": 38,
@@ -51,11 +51,10 @@
   "ai": {
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
-    "answers": 36,
+    "answers": 37,
     "fromCache": 36,
-    "citations": 178,
-    "citationsOk": 152,
-    "reason": "AI calls failed for 1 promise(s): REQ-4.4: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "citations": 183,
+    "citationsOk": 155
   },
   "requirements": [
     {
@@ -4327,6 +4326,58 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "AI answer not used: its citations did not check out (packages/engine/test/drift.test.ts:94 is not an assertion)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN a criterion's meaning changes",
+                "checked": "partly",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 94
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 105
+                  }
+                ],
+                "note": "Criterion meaning change is simulated via BASE.replace, but checked against different requirements."
+              },
+              {
+                "clause": "THE SYSTEM SHALL list every linked-test line that still holds the old value",
+                "checked": "partly",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 96,
+                    "endLine": 99
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 100,
+                    "endLine": 103
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 106
+                  }
+                ],
+                "note": "Lists stale lines for REQ-1.1 and REQ-1.2 instead of REQ-4.4."
+              }
+            ],
+            "summary": "The test partially proves the promise by checking stale lines and messages for some criteria changes, but tests a different requirement ID (REQ-1.1, REQ-1.2) than the promise's context.",
+            "citationsOk": false,
+            "citationProblems": [
+              "packages/engine/test/drift.test.ts:94 is not an assertion",
+              "packages/engine/test/drift.test.ts:105 is not an assertion"
+            ]
+          }
         }
       ],
       "touched": false,
@@ -11103,8 +11154,6 @@
   },
   "suggestions": [],
   "unlinkedTests": 2,
-  "warnings": [
-    "AI calls failed for 1 promise(s): REQ-4.4: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-  ],
-  "durationMs": 89
+  "warnings": [],
+  "durationMs": 120
 }

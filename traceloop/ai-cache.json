@@ -2675,5 +2675,50 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-21T15:41:00.821Z"
+  },
+  "95569100ff8b6ac8d77a863a31226190": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a criterion's meaning changes",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 94
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 105
+            }
+          ],
+          "note": "Criterion meaning change is simulated via BASE.replace, but checked against different requirements."
+        },
+        {
+          "clause": "THE SYSTEM SHALL list every linked-test line that still holds the old value",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 96,
+              "endLine": 99
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 100,
+              "endLine": 103
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 106
+            }
+          ],
+          "note": "Lists stale lines for REQ-1.1 and REQ-1.2 instead of REQ-4.4."
+        }
+      ],
+      "summary": "The test partially proves the promise by checking stale lines and messages for some criteria changes, but tests a different requirement ID (REQ-1.1, REQ-1.2) than the promise's context."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T16:08:21.746Z"
   }
 }
