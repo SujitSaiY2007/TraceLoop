@@ -65,6 +65,10 @@ export function sortByDate(notes: Note[]): Note[] {
   return [...notes].sort((a, b) => b.createdAt - a.createdAt);
 }
 
+export function wordCount(note: Note): number {
+  return note.body.split(/\s+/).filter(Boolean).length;
+}
+
 export function exportMarkdown(note: Note): string {
   return `# ${note.title}\n\n${note.body}\n`;
 }

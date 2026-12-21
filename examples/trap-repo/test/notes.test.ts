@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { NoteBook, exportMarkdown, sortByDate, type Note } from '../src/notes.js';
+import { NoteBook, exportMarkdown, sortByDate, wordCount, type Note } from '../src/notes.js';
 
 function setup() {
   let now = 1_000;
@@ -63,6 +63,11 @@ test('REQ-3.6 a pinned note is listed before unpinned notes', () => {
 test.skip('REQ-3.7 a note body longer than 10000 characters is rejected', () => {
   const book = setup();
   expect(() => book.create('Essay', 'x'.repeat(10001))).toThrow('Note is too long');
+});
+
+test('word count ignores extra spaces', () => {
+  const book = setup();
+  expect(wordCount(book.create('Plan', '  read   chapter 3 '))).toBe(3);
 });
 
 // Untagged tests: no criterion ID. labels.yml names the criterion each one belongs to.
