@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T15:40:19.014Z",
+  "generatedAt": "2026-12-21T15:58:09.015Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "6477602970953c43378db8e05275d46488a40f17",
+    "sha": "8a549436bd9cd83d866ef451ebbbcf1c469af1d8",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "843d48fe0a7f76f6d0390a4f3fec59804c5f58a8"
+    "baseSha": "6477602970953c43378db8e05275d46488a40f17"
   },
   "summary": {
     "total": 38,
@@ -23,7 +23,7 @@
       "untested": 0,
       "reverify": 0
     },
-    "touched": 4
+    "touched": 0
   },
   "gate": {
     "passed": true,
@@ -35,6 +35,10 @@
       },
       {
         "id": "REQ-4.2",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-5.4",
         "status": "weak"
       }
     ],
@@ -48,7 +52,7 @@
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
     "answers": 36,
-    "fromCache": 33,
+    "fromCache": 36,
     "citations": 178,
     "citationsOk": 152,
     "reason": "AI calls failed for 1 promise(s): REQ-4.4: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
@@ -1565,10 +1569,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"statuses > REQ-2.3 marks a criterion Untested when no test is linked\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -5350,10 +5352,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -5785,10 +5785,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"adversarial: link suggestions for promises with no tests yet > REQ-5.4 an untagged test that checks code holding a promise's value (through a named constant) is suggested for that untested promise\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -6082,10 +6080,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -11110,5 +11106,5 @@
   "warnings": [
     "AI calls failed for 1 promise(s): REQ-4.4: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
-  "durationMs": 119
+  "durationMs": 89
 }
