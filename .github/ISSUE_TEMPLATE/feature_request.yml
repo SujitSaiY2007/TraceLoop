@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a new check, input, or dashboard view
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What weak proof or gap does TraceLoop miss today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How should TraceLoop catch it? Remember that only deterministic checks may fail a PR.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A criterion and a test that show the case.
+      render: markdown
