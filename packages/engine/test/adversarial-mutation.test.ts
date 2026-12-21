@@ -185,6 +185,14 @@ test('an 81 character title is rejected', () => { expect(() => save('x'.repeat(8
 
   test('REQ-5.4 an untagged test that checks code holding a promise\'s value (through a named constant) is suggested for that untested promise', () => {
     const r = runCheck({ requirements: { path: 'r.md', text: REQ }, junit: [{ path: 'j', text: J }], readFile: (p) => (p === 'test/n.test.ts' ? T : undefined), mutation: { path: 'm', text: M } });
+    // This test proves TraceLoop's own REQ-5.4. Inside the fixture, REQ-3.1 plays "the untested criterion"
+    // that REQ-5.4 talks about, and "an 81 character title is rejected" plays "the untagged test".
+    // The scenario: REQ-3.1 is untested, and the test that checks it carries no ID.
+    expect(r.criteria.find((c) => c.id === 'REQ-3.1')!.status).toBe('untested');
+    expect(r.unlinkedTests).toBe(1);
+    // That untagged test runs code holding 80 (through MAX_TITLE_LENGTH), the value REQ-3.1 names, so it is suggested.
     expect(r.suggestions).toContainEqual(expect.objectContaining({ test: 'an 81 character title is rejected', criterion: 'REQ-3.1', basis: 'literal', literal: '80' }));
+    // A tagged test is never suggested again, and nothing is suggested for the criterion that already has tests.
+    expect(r.suggestions.filter((x) => x.test === 'REQ-3.2 keeps the title' || x.criterion === 'REQ-3.2')).toEqual([]);
   });
 });

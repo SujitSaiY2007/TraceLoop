@@ -6,6 +6,8 @@
 
 *Codecov tells you which lines ran. TraceLoop proves which promises you kept.*
 
+**Demo video (2 min):** https://sujitsaiy2007.github.io/TraceLoop/demo.mp4
+
 TraceLoop is a GitHub Action for spec-driven teams. It reads a project's acceptance criteria from `requirements.md` and links each one to the tests that name it. Then it checks that the proof is real:
 
 - the linked tests pass;
