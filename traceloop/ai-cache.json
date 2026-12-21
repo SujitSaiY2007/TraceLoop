@@ -2340,5 +2340,118 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-21T15:22:08.044Z"
+  },
+  "af8f635e8f73036f39f131b36c211768": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\"",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 57,
+              "endLine": 61
+            }
+          ],
+          "note": "Checked by running check on replacements turning words into opposites."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Re-verify",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 59
+            }
+          ],
+          "note": "Checked by asserting that the status of the criterion is reverify."
+        }
+      ],
+      "summary": "The tests thoroughly check the promise by verifying both the detection logic and the resulting system state of marking a criterion as Re-verify."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:33:16.271Z"
+  },
+  "65f16c4220cc2a3aebdc37e2b3355d3b": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN an untagged test checks code holding the value that an untested criterion names",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 192
+            }
+          ],
+          "note": "Line 192 checks that a suggestion is made based on the literal value, but the test uses REQ-3.1 instead of the promise's REQ-5.4."
+        },
+        {
+          "clause": "THE SYSTEM SHALL suggest a link to that criterion",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 192
+            }
+          ],
+          "note": "Line 192 asserts the suggestion is made, but checks criterion REQ-3.1."
+        }
+      ],
+      "summary": "The test partially checks the promise by asserting link suggestions for an untagged test checking a value, but uses a different criterion ID than specified in the prompt."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:33:28.314Z"
+  },
+  "c1550c302825b0070d93d363ce61813d": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN traceloop bench runs",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/bench.test.ts",
+              "line": 82
+            }
+          ],
+          "note": "Line 82 checks the status of the actual 'traceloop bench' command run via spawnSync."
+        },
+        {
+          "clause": "THE SYSTEM SHALL score TraceLoop against labels.yml",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/bench.test.ts",
+              "line": 89
+            },
+            {
+              "file": "packages/engine/test/bench.test.ts",
+              "line": 90
+            }
+          ],
+          "note": "Lines 89 and 90 verify denominators from labels.yml are correctly scored."
+        },
+        {
+          "clause": "and print every metric.",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/bench.test.ts",
+              "line": 71
+            },
+            {
+              "file": "packages/engine/test/bench.test.ts",
+              "line": 84
+            }
+          ],
+          "note": "Lines 71 and 84 check that all metric names are contained in the rendered/printed output."
+        }
+      ],
+      "summary": "The tests partially prove the promise by checking metric scoring and printing, though the first test tests scoreBench/renderBench directly rather than the full CLI command."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:33:52.501Z"
   }
 }
