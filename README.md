@@ -157,7 +157,7 @@ npx -y https://codeload.github.com/SujitSaiY2007/TraceLoop/tar.gz/main init
 
 This adds the TraceLoop and Promise Map workflows, a starter `requirements.md` and `stryker.config.json`, and installs what it needs. It never overwrites `requirements.md`, and `--dry-run` shows the changes first. Commit, push, and turn on Pages once (Settings › Pages › Source: GitHub Actions).
 
-Starting from scratch? `… new my-app` creates a small TypeScript project with two promises already proven (14 of 14 mutants caught).
+Starting from scratch? Run the same command with `new my-app` instead of `init`. It creates a small TypeScript project with two promises already proven (14 of 14 mutants caught).
 
 Prefer to wire it by hand, or using pytest? See [Getting started](docs/getting-started.md) for the Action inputs, Kiro and Spec Kit specs, and running it locally.
 
