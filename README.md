@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://sujitsaiy2007.github.io/TraceLoop/demo.mp4"><b>▶ Watch the 2-minute demo</b></a> ·
   <a href="https://sujitsaiy2007.github.io/TraceLoop/"><b>Open the live dashboard</b></a> ·
-  <a href="#quick-start"><b>Try it in one command</b></a> ·
+  <a href="#use-it-in-your-project"><b>Use it in your project</b></a> ·
   <a href="docs/README.md"><b>Docs</b></a>
 </p>
 
@@ -147,19 +147,31 @@ Every number comes from a command in this repo, and every target was fixed befor
 | External tests read (humanize, python-slugify, minimist, qs) | **291** tests; 65 wrong flags found and fixed, 0 left |
 | Speed on the trap repo | TraceLoop **0.04 s**, Stryker 8 s |
 
-## Quick start
+## Use it in your project
 
-In the root of a JS/TS repo (Vitest, Jest or node:test):
+**1. Set up.** In the root of a JS/TS repo (Vitest, Jest or node:test), run:
 
 ```bash
 npx -y https://codeload.github.com/SujitSaiY2007/TraceLoop/tar.gz/main init
 ```
 
-This adds the TraceLoop and Promise Map workflows, a starter `requirements.md` and `stryker.config.json`, and installs what it needs. It never overwrites `requirements.md`, and `--dry-run` shows the changes first. Commit, push, and turn on Pages once (Settings › Pages › Source: GitHub Actions).
+It adds the TraceLoop and Promise Map workflows, a starter `requirements.md` and `stryker.config.json`, and installs what it needs. It never overwrites `requirements.md`, and `--dry-run` shows the changes first. Commit, push, and turn on Pages once (Settings › Pages › Source: GitHub Actions). Starting from scratch? Run the same command with `new my-app` instead of `init` for a small TypeScript project with two promises already proven.
 
-Starting from scratch? Run the same command with `new my-app` instead of `init`. It creates a small TypeScript project with two promises already proven (14 of 14 mutants caught).
+**2. Write your promises.** Give each acceptance criterion an ID in `requirements.md`:
 
-Prefer to wire it by hand, or using pytest? See [Getting started](docs/getting-started.md) for the Action inputs, Kiro and Spec Kit specs, and running it locally.
+```markdown
+- REQ-1.2 WHEN a user fails to sign in 5 times in a row, THE SYSTEM SHALL lock the account.
+```
+
+Already using Kiro (`.kiro/specs/*/requirements.md`) or Spec Kit (`specs/*/spec.md`)? Point TraceLoop at that file as it is.
+
+**3. Name the promise in the test.** `test('REQ-1.2 locks after 5 failures', …)` or `def test_REQ_1_2_locks():`.
+
+**4. Open pull requests as usual.** Each PR gets one TraceLoop comment with every touched promise marked Verified, Weak, Failing, Untested or Re-verify. The check fails only when a promise the PR touches is Failing, Untested or Re-verify (Weak blocks only if you turn on `block-on-weak`). The Promise Map on GitHub Pages shows the whole project.
+
+**Optional:** add a free Gemini key (`GEMINI_API_KEY` secret) for the AI explainer. It only gives advice and never blocks.
+
+Any test runner that writes JUnit XML works (Vitest, Jest, node:test, pytest). Mutation evidence and the one-command setup are JS/TS. To wire the Action by hand, see [Getting started](docs/getting-started.md).
 
 ## Honest limits
 
