@@ -15,7 +15,9 @@ TraceLoop is a GitHub Action for spec-driven teams. It reads a project's accepta
 
 Every pull request gets one comment saying which promises it kept, broke or changed. The merge check fails only for promises the PR touched.
 
-TraceLoop is built with TraceLoop. Its own 38 promises are in [requirements.md](requirements.md), and every PR in this repo was checked by the TraceLoop code in that PR. On the default branch, the self-check climbed from 11 of 26 promises kept (PR 4) to 26 of 26.
+TraceLoop is built with TraceLoop. Its own 38 promises are in [requirements.md](requirements.md), and every PR in this repo was checked by the TraceLoop code in that PR. The self-check climbed from 11 of 26 promises kept (PR 4) to all 38 passing the deterministic checks. On main, the AI explainer also reads each test and currently calls 4 of TraceLoop's own tests only partly proof (REQ-2.3, 4.8, 5.4, 6.1), so the live dashboard shows 34 of 38. That is advice, it never blocks, and we leave it visible.
+
+**Built with TraceLoop from the first commit:** [ShelfLife](https://github.com/SujitSaiY2007/ShelfLife) (Node API, 18 of 18 kept, [live map](https://sujitsaiy2007.github.io/ShelfLife/)) and [SplitFair](https://github.com/SujitSaiY2007/SplitFair) (React app, 16 of 16 kept, [live map](https://sujitsaiy2007.github.io/SplitFair/)). In both, ordinary tests were green while TraceLoop flagged weak tests that were then fixed.
 
 ## Why ordinary CI is not enough
 
@@ -148,13 +150,13 @@ The deterministic miss is REQ-3.6, a test that is tagged for pinning but calls t
 
 - Mutation evidence is JS/TS only.
 - Mutating TraceLoop's own engine takes more than 10 minutes, so it is manual (`npm run mutation:self`). The self-check therefore reports "no mutation evidence".
-- The AI explainer needs a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) (no card), saved as the `GEMINI_API_KEY` repo secret. It has run live once, on the trap repo (above). Free-tier calls are paced 7 s apart and capped at 20 per run, and answers are cached on the data branch, so reruns cost no calls.
+- The AI explainer needs a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) (no card), saved as the `GEMINI_API_KEY` repo secret. It has run live on the trap repo (above) and on TraceLoop's own main branch. Free-tier calls are paced 7 s apart and capped at 20 per run, and answers are cached on the data branch, so reruns cost no calls.
 - node:test JUnit output has no file path, so the assertions of those tests are "not analysed".
 - A test that calls the wrong function under the right ID (REQ-3.6) is only caught by the AI explainer.
 
 ## Dashboard
 
-Live: https://sujitsaiy2007.github.io/TraceLoop/ (once Pages is on).
+Live: https://sujitsaiy2007.github.io/TraceLoop/
 
 `packages/dashboard` is the Promise Map: one tile per promise, coloured by status, with a click-through evidence panel. It also has history, the benchmark and a table view, in light and dark mode. The `dashboard` workflow builds it from the `traceloop-data` branch after each CI run on main and uploads it as an artifact. It also deploys it to GitHub Pages when Pages is enabled. A Playwright test (REQ-5.3) drives it in Chromium on every PR.
 
