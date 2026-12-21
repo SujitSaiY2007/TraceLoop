@@ -1,3 +1,7 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { parseLabels, renderBench, scoreBench, type BenchRuns, type CriterionResult, type Evidence, type Report, type Status } from '../src/index.js';
 
@@ -67,4 +71,22 @@ describe('benchmark scoring', () => {
     for (const metric of result.metrics) expect(printed).toContain(metric.name);
     expect(printed).toContain('fair-gate  U1 (README.md): expected check passes, got fails: REQ-9.9');
   });
+});
+
+describe('the traceloop bench command', () => {
+  test('REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric', () => {
+    const root = resolve(__dirname, '../../..');
+    const out = join(mkdtempSync(join(tmpdir(), 'tl-bench-')), 'bench.json');
+    // The real command, run as a user would. --no-mutation keeps it fast; CI runs the full version.
+    const run = spawnSync(process.execPath, [resolve(root, 'node_modules/tsx/dist/cli.mjs'), 'packages/engine/src/cli.ts', 'bench', '--trap', 'examples/trap-repo', '--no-mutation', '--json', out], { cwd: root, encoding: 'utf8', env: { ...process.env, GEMINI_API_KEY: '', ANTHROPIC_API_KEY: '' } });
+    expect(run.status, run.stderr).toBe(0);
+    const names = ['Weak-test catch rate', 'False Weak on good tests', 'Drift catch rate', 'Right stale-line pointer', 'Harmless edits ignored', 'Stale-code catch rate', 'Fair gate false blocks', 'Link suggestion precision', 'AI citations that check out', 'Run time'];
+    for (const name of names) expect(run.stdout).toContain(name);
+    const result = JSON.parse(readFileSync(out, 'utf8')) as { metrics: { name: string; of: number }[] };
+    expect(result.metrics.map((m) => m.name)).toEqual(names);
+    // Scored against labels.yml: its 10 weak traps and 6 drift edits are the denominators.
+    const by = Object.fromEntries(result.metrics.map((m) => [m.name, m]));
+    expect(by['Weak-test catch rate']!.of).toBe(10);
+    expect(by['Drift catch rate']!.of).toBe(6);
+  }, 120_000);
 });

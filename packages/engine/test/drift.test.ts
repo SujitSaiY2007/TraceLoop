@@ -49,6 +49,20 @@ describe('semantic drift', () => {
     expect(crit(cond, 'REQ-1.2').drift!.changes[0]!.label).toBe('new wording "signed-in student"');
   });
 
+  test('REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite', () => {
+    for (const [before, after] of [
+      ['lock the account', 'unlock the account'],
+      ['more than 10 items', 'fewer than 10 items'],
+    ] as const) {
+      const r = check(BASE.replace(before, after));
+      const id = before.includes('account') ? 'REQ-1.1' : 'REQ-1.2';
+      expect([after, crit(r, id).status]).toEqual([after, 'reverify']);
+      expect(r.gate.blocking.map((b) => b.id)).toEqual([id]);
+    }
+    // A real typo fix next to it stays harmless, so the rule is about opposites, not any one-word edit.
+    expect(crit(check(BASE.replace('lock the account', 'lock the acount')), 'REQ-1.1').status).toBe('verified');
+  });
+
   test('REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo', () => {
     for (const [before, after] of [
       ['lock the account', 'lock  the   account'],

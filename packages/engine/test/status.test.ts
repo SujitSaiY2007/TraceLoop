@@ -66,8 +66,15 @@ describe('statuses', () => {
 
   test('REQ-2.3 marks a criterion Untested when no test is linked', () => {
     const r = check([['REQ-1.1 returns a token', 'passed']]);
+    // REQ-1.3 has no test in the source or the report, so nothing is linked to it.
+    const c = r.criteria.find((x) => x.id === 'REQ-1.3')!;
+    expect(c.tests).toEqual([]);
+    expect(c.status).toBe('untested');
+    expect(c.reasons).toEqual(['no test names this criterion']);
+    // The same holds for REQ-1.2, whose test exists in the file but did not run.
     expect(status(r, 'REQ-1.2')).toBe('untested');
-    expect(status(r, 'REQ-1.3')).toBe('untested');
     expect(r.summary.byStatus).toMatchObject({ verified: 1, untested: 2 });
+    // Linking a test is what moves it out of Untested.
+    expect(status(check([['REQ-1.1 returns a token', 'passed'], ['REQ-1.2 locks after 5 failures', 'passed']]), 'REQ-1.2')).not.toBe('untested');
   });
 });
