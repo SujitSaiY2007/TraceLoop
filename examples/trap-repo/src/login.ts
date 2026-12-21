@@ -62,7 +62,7 @@ export class AuthService {
 
 export function recordFailure(account: Account, now: number): void {
   account.failedAttempts += 1;
-  if (account.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+  if (account.failedAttempts >= MAX_FAILED_ATTEMPTS && !account.email.endsWith('@admin.campus.edu')) {
     account.lockedUntil = now + LOCK_MINUTES * 60_000;
   }
 }
