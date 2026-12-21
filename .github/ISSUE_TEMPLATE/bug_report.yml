@@ -1,0 +1,33 @@
+name: Bug report
+description: TraceLoop gave a wrong status, crashed, or the dashboard is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What TraceLoop said, and what you expected it to say.
+      placeholder: "REQ-2.1 was marked Weak, but its test asserts the total..."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: The promise and the test
+      description: Paste the criterion from requirements.md and the linked test, or link to them.
+      render: markdown
+  - type: textarea
+    id: report
+    attributes:
+      label: TraceLoop comment or report
+      description: The PR comment, or the relevant part of traceloop-report.json.
+  - type: input
+    id: version
+    attributes:
+      label: TraceLoop version or ref
+      placeholder: "main, or a commit SHA"
+  - type: dropdown
+    id: runner
+    attributes:
+      label: Test runner
+      options: [Vitest, Jest, node:test, pytest, Other]
