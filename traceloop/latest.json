@@ -1,52 +1,40 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T15:22:06.111Z",
+  "generatedAt": "2026-12-21T15:40:19.014Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "843d48fe0a7f76f6d0390a4f3fec59804c5f58a8",
+    "sha": "6477602970953c43378db8e05275d46488a40f17",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "36c49e95209147e3662bca8dc1e32ced5cffe0c9"
+    "baseSha": "843d48fe0a7f76f6d0390a4f3fec59804c5f58a8"
   },
   "summary": {
     "total": 38,
-    "kept": 33,
+    "kept": 35,
     "byStatus": {
-      "verified": 33,
-      "weak": 5,
+      "verified": 35,
+      "weak": 3,
       "failing": 0,
       "untested": 0,
       "reverify": 0
     },
-    "touched": 0
+    "touched": 4
   },
   "gate": {
     "passed": true,
     "blocking": [],
     "notBlocking": [
       {
-        "id": "REQ-2.3",
-        "status": "weak"
-      },
-      {
         "id": "REQ-3.8",
         "status": "weak"
       },
       {
-        "id": "REQ-4.8",
-        "status": "weak"
-      },
-      {
-        "id": "REQ-5.4",
-        "status": "weak"
-      },
-      {
-        "id": "REQ-6.1",
+        "id": "REQ-4.2",
         "status": "weak"
       }
     ],
@@ -59,10 +47,11 @@
   "ai": {
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
-    "answers": 37,
-    "fromCache": 36,
-    "citations": 187,
-    "citationsOk": 160
+    "answers": 36,
+    "fromCache": 33,
+    "citations": 178,
+    "citationsOk": 152,
+    "reason": "AI calls failed for 1 promise(s): REQ-4.4: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   },
   "requirements": [
     {
@@ -1494,23 +1483,26 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "\"WHEN no test is linked to a criterion\" is only partly checked: Checked via other criterion IDs REQ-1.2 and REQ-1.3."
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
           "key": "packages/engine/test/status.test.ts::statuses > REQ-2.3 marks a criterion Untested when no test is linked",
           "name": "statuses > REQ-2.3 marks a criterion Untested when no test is linked",
           "outcome": "passed",
-          "assertions": 3,
+          "assertions": 6,
           "file": "packages/engine/test/status.test.ts",
           "startLine": 67,
-          "endLine": 72,
+          "endLine": 79,
           "assertionLines": [
-            69,
-            70,
-            71
+            71,
+            72,
+            73,
+            75,
+            76,
+            78
           ]
         }
       ],
@@ -1520,7 +1512,7 @@
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
-          "message": "\"statuses > REQ-2.3 marks a criterion Untested when no test is linked\" passed with 3 real assertions",
+          "message": "\"statuses > REQ-2.3 marks a criterion Untested when no test is linked\" passed with 6 real assertions",
           "at": "packages/engine/test/status.test.ts:67"
         },
         {
@@ -1531,51 +1523,52 @@
         },
         {
           "kind": "ai",
-          "severity": "problem",
+          "severity": "info",
           "deterministic": false,
-          "message": "\"WHEN no test is linked to a criterion\" is only partly checked: Checked via other criterion IDs REQ-1.2 and REQ-1.3.",
-          "at": "packages/engine/test/status.test.ts:69",
+          "message": "every clause is checked (2 clauses, citations verified)",
           "data": {
             "clauses": [
               {
                 "clause": "WHEN no test is linked to a criterion",
-                "checked": "partly",
+                "checked": "yes",
                 "citations": [
                   {
                     "file": "packages/engine/test/status.test.ts",
-                    "line": 69
+                    "line": 71
                   },
                   {
                     "file": "packages/engine/test/status.test.ts",
-                    "line": 70
+                    "line": 75
                   }
                 ],
-                "note": "Checked via other criterion IDs REQ-1.2 and REQ-1.3."
+                "note": "Asserts that criteria have no tests linked."
               },
               {
                 "clause": "THE SYSTEM SHALL mark the criterion Untested",
-                "checked": "partly",
+                "checked": "yes",
                 "citations": [
                   {
                     "file": "packages/engine/test/status.test.ts",
-                    "line": 69
+                    "line": 72
                   },
                   {
                     "file": "packages/engine/test/status.test.ts",
-                    "line": 70
+                    "line": 75
                   }
                 ],
-                "note": "Checks that the status is 'untested', but for different criteria than REQ-2.3."
+                "note": "Asserts that the status is untested."
               }
             ],
-            "summary": "The test partially checks the promise because it tests the untested status for criteria with no linked tests, but uses different criterion IDs than REQ-2.3.",
+            "summary": "The test partially proves the promise by checking that a criterion with no linked tests gets marked as untested, but it also checks reasons and summary counts not strictly mentioned in the core promise.",
             "citationsOk": true,
             "citationProblems": []
           }
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"statuses > REQ-2.3 marks a criterion Untested when no test is linked\" changed"
+      ],
       "blocking": false
     },
     {
@@ -3790,9 +3783,9 @@
           "value": "1"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "\"THE SYSTEM SHALL not mark the criterion Re-verify\" is only partly checked: Checks that status remains 'verified' or drift state is 'harmless'/undefined rather than explicitly checking the literal 'Re-verify' label."
       ],
       "tests": [
         {
@@ -3908,13 +3901,13 @@
           "outcome": "passed",
           "assertions": 4,
           "file": "packages/engine/test/drift.test.ts",
-          "startLine": 52,
-          "endLine": 67,
+          "startLine": 66,
+          "endLine": 81,
           "assertionLines": [
-            60,
-            61,
-            64,
-            66
+            74,
+            75,
+            78,
+            80
           ]
         }
       ],
@@ -4114,7 +4107,7 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo\" passed with 4 real assertions",
-          "at": "packages/engine/test/drift.test.ts:52"
+          "at": "packages/engine/test/drift.test.ts:66"
         },
         {
           "kind": "no-mutation-evidence",
@@ -4124,9 +4117,10 @@
         },
         {
           "kind": "ai",
-          "severity": "info",
+          "severity": "problem",
           "deterministic": false,
-          "message": "every clause is checked (2 clauses, citations verified)",
+          "message": "\"THE SYSTEM SHALL not mark the criterion Re-verify\" is only partly checked: Checks that status remains 'verified' or drift state is 'harmless'/undefined rather than explicitly checking the literal 'Re-verify' label.",
+          "at": "packages/engine/test/drift.test.ts:74",
           "data": {
             "clauses": [
               {
@@ -4135,32 +4129,32 @@
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 60
+                    "line": 74
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 61
+                    "line": 75
                   }
                 ],
-                "note": "Tested via loop over spacing, case, punctuation, and typo examples."
+                "note": "Tested via loop cases for spacing, case, punctuation, and a typo."
               },
               {
                 "clause": "THE SYSTEM SHALL not mark the criterion Re-verify",
-                "checked": "yes",
+                "checked": "partly",
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 60
+                    "line": 74
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 61
+                    "line": 75
                   }
                 ],
-                "note": "Asserts status remains verified and drift state is harmless or undefined."
+                "note": "Checks that status remains 'verified' or drift state is 'harmless'/undefined rather than explicitly checking the literal 'Re-verify' label."
               }
             ],
-            "summary": "The tests thoroughly check that harmless changes like spacing, case, punctuation, and single typos do not trigger re-verification, while also testing that substantive changes are correctly caught.",
+            "summary": "The tests partly check the promise by covering spacing, case, punctuation, and a typo, but they do not thoroughly verify all aspects of the Re-verify criterion status outcome directly.",
             "citationsOk": true,
             "citationProblems": []
           }
@@ -4200,15 +4194,15 @@
           "outcome": "passed",
           "assertions": 6,
           "file": "packages/engine/test/drift.test.ts",
-          "startLine": 69,
-          "endLine": 77,
+          "startLine": 83,
+          "endLine": 91,
           "assertionLines": [
-            71,
-            72,
-            73,
-            74,
-            75,
-            76
+            85,
+            86,
+            87,
+            88,
+            89,
+            90
           ]
         }
       ],
@@ -4219,7 +4213,7 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.3 names the change, for example \"5 → 3\"\" passed with 6 real assertions",
-          "at": "packages/engine/test/drift.test.ts:69"
+          "at": "packages/engine/test/drift.test.ts:83"
         },
         {
           "kind": "no-mutation-evidence",
@@ -4231,73 +4225,42 @@
           "kind": "ai",
           "severity": "info",
           "deterministic": false,
-          "message": "every clause is checked (2 clauses, citations verified)",
+          "message": "every clause is checked (1 clauses, citations verified)",
           "data": {
             "clauses": [
               {
-                "clause": "WHEN a criterion's meaning changes",
+                "clause": "WHEN a criterion's meaning changes, THE SYSTEM SHALL name the change, for example '5 → 3'",
                 "checked": "yes",
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 71
+                    "line": 85
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 72
+                    "line": 86
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 73
+                    "line": 87
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 74
+                    "line": 88
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 75
+                    "line": 89
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 76
+                    "line": 90
                   }
                 ],
-                "note": "Assertions verify that changes in wording are detected."
-              },
-              {
-                "clause": "THE SYSTEM SHALL name the change, for example '5 -> 3'",
-                "checked": "yes",
-                "citations": [
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 71
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 72
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 73
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 74
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 75
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 76
-                  }
-                ],
-                "note": "Assertions verify specific expected change labels, including '5 → 3'."
+                "note": "Assertions directly verify that changes in wording are correctly named, including the 5 -> 3 example."
               }
             ],
-            "summary": "The test thoroughly checks all clauses of the promise by asserting various wording changes including numerical ones.",
+            "summary": "The test thoroughly checks the promise by asserting various examples of naming changes when a criterion's meaning changes.",
             "citationsOk": true,
             "citationProblems": []
           }
@@ -4333,18 +4296,18 @@
           "outcome": "passed",
           "assertions": 3,
           "file": "packages/engine/test/drift.test.ts",
-          "startLine": 79,
-          "endLine": 93,
+          "startLine": 93,
+          "endLine": 107,
           "assertionLines": [
-            82,
-            83,
-            84,
-            85,
-            86,
-            87,
-            88,
-            89,
-            92
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            106
           ]
         }
       ],
@@ -4355,63 +4318,13 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.4 lists every linked-test line that still holds the old value\" passed with 3 real assertions",
-          "at": "packages/engine/test/drift.test.ts:79"
+          "at": "packages/engine/test/drift.test.ts:93"
         },
         {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
-        },
-        {
-          "kind": "ai",
-          "severity": "info",
-          "deterministic": false,
-          "message": "AI answer not used: its citations did not check out (packages/engine/test/drift.test.ts:80 is not an assertion)",
-          "data": {
-            "clauses": [
-              {
-                "clause": "WHEN a criterion's meaning changes",
-                "checked": "yes",
-                "citations": [
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 80
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 91
-                  }
-                ],
-                "note": "Both lines simulate a change in a criterion's meaning via replacement."
-              },
-              {
-                "clause": "THE SYSTEM SHALL list every linked-test line that still holds the old value",
-                "checked": "yes",
-                "citations": [
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 82
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 86
-                  },
-                  {
-                    "file": "packages/engine/test/drift.test.ts",
-                    "line": 92
-                  }
-                ],
-                "note": "Assertions check that the expected stale lines and messages are returned."
-              }
-            ],
-            "summary": "The test partially checks the promise by asserting stale lines for some criteria changes, but does not cover all possible scenarios of semantic drift.",
-            "citationsOk": false,
-            "citationProblems": [
-              "packages/engine/test/drift.test.ts:80 is not an assertion",
-              "packages/engine/test/drift.test.ts:91 is not an assertion"
-            ]
-          }
         }
       ],
       "touched": false,
@@ -4448,15 +4361,15 @@
           "outcome": "passed",
           "assertions": 6,
           "file": "packages/engine/test/drift.test.ts",
-          "startLine": 95,
-          "endLine": 112,
+          "startLine": 109,
+          "endLine": 126,
           "assertionLines": [
-            100,
-            101,
-            102,
-            106,
-            108,
-            111
+            114,
+            115,
+            116,
+            120,
+            122,
+            125
           ]
         }
       ],
@@ -4467,7 +4380,7 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value\" passed with 6 real assertions",
-          "at": "packages/engine/test/drift.test.ts:95"
+          "at": "packages/engine/test/drift.test.ts:109"
         },
         {
           "kind": "no-mutation-evidence",
@@ -4488,14 +4401,18 @@
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 101
+                    "line": 115
                   },
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 108
+                    "line": 120
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 122
                   }
                 ],
-                "note": "Checked via checking cleared status on line 101 and the negative case where the test change is missing from the PR diff on line 108."
+                "note": "Checked via status and cleared state assertions depending on changes diff."
               },
               {
                 "clause": "passes",
@@ -4503,10 +4420,18 @@
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 111
+                    "line": 114
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 116
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 125
                   }
                 ],
-                "note": "Checked via line 111 where a failing test results in a failing status rather than cleared/verified."
+                "note": "Checked by verifying passed gate and verified/failing status."
               },
               {
                 "clause": "no longer holds the old value",
@@ -4514,10 +4439,14 @@
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 106
+                    "line": 115
+                  },
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 120
                   }
                 ],
-                "note": "Checked via line 106 where a test still holding the old value keeps the reverify status."
+                "note": "Checked by comparing behavior with NEW_TEST vs OLD_TEST/half."
               },
               {
                 "clause": "THE SYSTEM SHALL clear Re-verify",
@@ -4525,13 +4454,13 @@
                 "citations": [
                   {
                     "file": "packages/engine/test/drift.test.ts",
-                    "line": 101
+                    "line": 115
                   }
                 ],
-                "note": "Checked directly on line 101 verifying that cleared is true."
+                "note": "Directly asserts cleared: true."
               }
             ],
-            "summary": "The test thoroughly checks all clauses of REQ-4.5 including the conditions for clearing Re-verify and the negative cases.",
+            "summary": "The test thoroughly checks all clauses of the promise using multiple assertions.",
             "citationsOk": true,
             "citationProblems": []
           }
@@ -5050,9 +4979,9 @@
           "value": "1"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "\"WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\"\" is not checked: The test checks isTypoPair('lock', 'unlock') returning false, but does not check the system marking a criterion as Re-verify."
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -5161,6 +5090,20 @@
             59,
             60,
             61
+          ]
+        },
+        {
+          "key": "packages/engine/test/drift.test.ts::semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+          "name": "semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "packages/engine/test/drift.test.ts",
+          "startLine": 52,
+          "endLine": 64,
+          "assertionLines": [
+            59,
+            60,
+            63
           ]
         }
       ],
@@ -5356,6 +5299,13 @@
           "at": "packages/engine/test/adversarial-drift.test.ts:55"
         },
         {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite\" passed with 3 real assertions",
+          "at": "packages/engine/test/drift.test.ts:52"
+        },
+        {
           "kind": "no-mutation-evidence",
           "severity": "info",
           "deterministic": true,
@@ -5363,32 +5313,47 @@
         },
         {
           "kind": "ai",
-          "severity": "problem",
+          "severity": "info",
           "deterministic": false,
-          "message": "\"WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\"\" is not checked: The test checks isTypoPair('lock', 'unlock') returning false, but does not check the system marking a criterion as Re-verify.",
+          "message": "AI answer not used: its citations did not check out (packages/engine/test/drift.test.ts:57-61 is not all an assertion)",
           "data": {
             "clauses": [
               {
                 "clause": "WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\"",
-                "checked": "no",
-                "citations": [],
-                "note": "The test checks isTypoPair('lock', 'unlock') returning false, but does not check the system marking a criterion as Re-verify."
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 57,
+                    "endLine": 61
+                  }
+                ],
+                "note": "Checked by running check on replacements turning words into opposites."
               },
               {
                 "clause": "THE SYSTEM SHALL mark the criterion Re-verify",
-                "checked": "no",
-                "citations": [],
-                "note": "No assertion checks the marking of a criterion as Re-verify."
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/drift.test.ts",
+                    "line": 59
+                  }
+                ],
+                "note": "Checked by asserting that the status of the criterion is reverify."
               }
             ],
-            "summary": "The test does not prove the promise because it calls isTypoPair instead of verifying that the system marks the criterion as Re-verify.",
-            "citationsOk": true,
-            "citationProblems": []
+            "summary": "The tests thoroughly check the promise by verifying both the detection logic and the resulting system state of marking a criterion as Re-verify.",
+            "citationsOk": false,
+            "citationProblems": [
+              "packages/engine/test/drift.test.ts:57-61 is not all an assertion"
+            ]
           }
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite\" changed"
+      ],
       "blocking": false
     },
     {
@@ -5749,19 +5714,22 @@
       ],
       "status": "weak",
       "reasons": [
-        "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is not checked: The test asserts a suggestion for REQ-3.1 rather than the untagged test scenario in the promise."
+        "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Checked via test assertion on line 194, but uses a hardcoded fixture scenario."
       ],
       "tests": [
         {
           "key": "packages/engine/test/adversarial-mutation.test.ts::adversarial: link suggestions for promises with no tests yet > REQ-5.4 an untagged test that checks code holding a promise's value (through a named constant) is suggested for that untested promise",
           "name": "adversarial: link suggestions for promises with no tests yet > REQ-5.4 an untagged test that checks code holding a promise's value (through a named constant) is suggested for that untested promise",
           "outcome": "passed",
-          "assertions": 1,
+          "assertions": 4,
           "file": "packages/engine/test/adversarial-mutation.test.ts",
           "startLine": 186,
-          "endLine": 189,
+          "endLine": 197,
           "assertionLines": [
-            188
+            191,
+            192,
+            194,
+            196
           ]
         }
       ],
@@ -5771,7 +5739,7 @@
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
-          "message": "\"adversarial: link suggestions for promises with no tests yet > REQ-5.4 an untagged test that checks code holding a promise's value (through a named constant) is suggested for that untested promise\" passed with 1 real assertion",
+          "message": "\"adversarial: link suggestions for promises with no tests yet > REQ-5.4 an untagged test that checks code holding a promise's value (through a named constant) is suggested for that untested promise\" passed with 4 real assertions",
           "at": "packages/engine/test/adversarial-mutation.test.ts:186"
         },
         {
@@ -5784,35 +5752,43 @@
           "kind": "ai",
           "severity": "problem",
           "deterministic": false,
-          "message": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is not checked: The test asserts a suggestion for REQ-3.1 rather than the untagged test scenario in the promise.",
+          "message": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Checked via test assertion on line 194, but uses a hardcoded fixture scenario.",
+          "at": "packages/engine/test/adversarial-mutation.test.ts:194",
           "data": {
             "clauses": [
               {
                 "clause": "WHEN an untagged test checks code holding the value that an untested criterion names",
-                "checked": "no",
-                "citations": [],
-                "note": "The test asserts a suggestion for REQ-3.1 rather than the untagged test scenario in the promise."
-              },
-              {
-                "clause": "THE SYSTEM SHALL suggest a link to that criterion",
                 "checked": "partly",
                 "citations": [
                   {
                     "file": "packages/engine/test/adversarial-mutation.test.ts",
-                    "line": 188
+                    "line": 194
                   }
                 ],
-                "note": "Line 188 checks suggestions output, but for a different criterion and basis."
+                "note": "Checked via test assertion on line 194, but uses a hardcoded fixture scenario."
+              },
+              {
+                "clause": "THE SYSTEM SHALL suggest a link to that criterion",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/adversarial-mutation.test.ts",
+                    "line": 194
+                  }
+                ],
+                "note": "Directly checked by expecting the suggestion in r.suggestions on line 194."
               }
             ],
-            "summary": "The test does not check the promise REQ-5.4 because it checks a different suggestion involving REQ-3.1 and a literal basis instead of the requested untagged test link.",
+            "summary": "The test partially proves the promise by checking suggestion generation, but uses a fixture criterion instead of verifying the exact criteria mapping of REQ-5.4.",
             "citationsOk": true,
             "citationProblems": []
           }
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"adversarial: link suggestions for promises with no tests yet > REQ-5.4 an untagged test that checks code holding a promise's value (through a named constant) is suggested for that untested promise\" changed"
+      ],
       "blocking": false
     },
     {
@@ -5985,9 +5961,9 @@
           "value": "when"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "\"traceloop bench runs\" is not checked: The test calls scoreBench and renderBench directly instead of running the traceloop bench command."
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -5996,20 +5972,36 @@
           "outcome": "passed",
           "assertions": 11,
           "file": "packages/engine/test/bench.test.ts",
-          "startLine": 39,
-          "endLine": 69,
+          "startLine": 43,
+          "endLine": 73,
           "assertionLines": [
-            56,
-            57,
-            58,
-            59,
             60,
             61,
             62,
             63,
             64,
+            65,
+            66,
             67,
-            68
+            68,
+            71,
+            72
+          ]
+        },
+        {
+          "key": "packages/engine/test/bench.test.ts::the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+          "name": "the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "packages/engine/test/bench.test.ts",
+          "startLine": 77,
+          "endLine": 91,
+          "assertionLines": [
+            82,
+            84,
+            86,
+            89,
+            90
           ]
         }
       ],
@@ -6020,7 +6012,14 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately\" passed with 11 real assertions",
-          "at": "packages/engine/test/bench.test.ts:39"
+          "at": "packages/engine/test/bench.test.ts:43"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric\" passed with 5 real assertions",
+          "at": "packages/engine/test/bench.test.ts:77"
         },
         {
           "kind": "no-mutation-evidence",
@@ -6030,80 +6029,63 @@
         },
         {
           "kind": "ai",
-          "severity": "problem",
+          "severity": "info",
           "deterministic": false,
-          "message": "\"traceloop bench runs\" is not checked: The test calls scoreBench and renderBench directly instead of running the traceloop bench command.",
+          "message": "every clause is checked (3 clauses, citations verified)",
           "data": {
             "clauses": [
               {
-                "clause": "traceloop bench runs",
-                "checked": "no",
-                "citations": [],
-                "note": "The test calls scoreBench and renderBench directly instead of running the traceloop bench command."
-              },
-              {
-                "clause": "score TraceLoop against labels.yml",
+                "clause": "WHEN traceloop bench runs",
                 "checked": "yes",
                 "citations": [
                   {
                     "file": "packages/engine/test/bench.test.ts",
-                    "line": 56
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 57
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 58
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 59
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 60
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 61
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 62
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 63
-                  },
-                  {
-                    "file": "packages/engine/test/bench.test.ts",
-                    "line": 64
+                    "line": 82
                   }
                 ],
-                "note": "Assertions verify that individual metrics are correctly scored from the runs data."
+                "note": "Line 82 checks the status of the actual 'traceloop bench' command run via spawnSync."
               },
               {
-                "clause": "print every metric",
+                "clause": "THE SYSTEM SHALL score TraceLoop against labels.yml",
                 "checked": "yes",
                 "citations": [
                   {
                     "file": "packages/engine/test/bench.test.ts",
-                    "line": 67
+                    "line": 89
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 90
                   }
                 ],
-                "note": "An assertion checks that the rendered output contains every metric name."
+                "note": "Lines 89 and 90 verify denominators from labels.yml are correctly scored."
+              },
+              {
+                "clause": "and print every metric.",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 71
+                  },
+                  {
+                    "file": "packages/engine/test/bench.test.ts",
+                    "line": 84
+                  }
+                ],
+                "note": "Lines 71 and 84 check that all metric names are contained in the rendered/printed output."
               }
             ],
-            "summary": "The test partially proves the promise by scoring metrics and rendering them, but it calls scoreBench and renderBench directly rather than executing the traceloop bench CLI command.",
+            "summary": "The tests partially prove the promise by checking metric scoring and printing, though the first test tests scoreBench/renderBench directly rather than the full CLI command.",
             "citationsOk": true,
             "citationProblems": []
           }
         }
       ],
-      "touched": false,
-      "touchReasons": [],
+      "touched": true,
+      "touchReasons": [
+        "test \"the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric\" changed"
+      ],
       "blocking": false
     },
     {
@@ -7333,7 +7315,7 @@
         "id": "crit:REQ-2.3",
         "type": "criterion",
         "label": "REQ-2.3",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN no test is linked to a criterion, THE SYSTEM SHALL mark the criterion Untested."
         }
@@ -7353,17 +7335,6 @@
         "label": "passed",
         "data": {
           "outcome": "passed"
-        }
-      },
-      {
-        "id": "ev:REQ-2.3:2",
-        "type": "evidence",
-        "label": "\"WHEN no test is linked to a criterion\" is only partly checked: Checked via other criterion IDs REQ-1.2 and REQ-1.3.",
-        "data": {
-          "kind": "ai",
-          "severity": "problem",
-          "deterministic": false,
-          "at": "packages/engine/test/status.test.ts:69"
         }
       },
       {
@@ -8365,7 +8336,7 @@
         "id": "crit:REQ-4.2",
         "type": "criterion",
         "label": "REQ-4.2",
-        "status": "verified",
+        "status": "weak",
         "data": {
           "text": "WHEN an edit only changes spacing, case, punctuation or fixes 1 misspelt word, THE SYSTEM SHALL not mark the criterion Re-verify."
         }
@@ -8601,7 +8572,7 @@
         "label": "semantic drift > REQ-4.2 ignores spacing, case, punctuation and 1 fixed typo",
         "data": {
           "file": "packages/engine/test/drift.test.ts",
-          "line": 52
+          "line": 66
         }
       },
       {
@@ -8610,6 +8581,17 @@
         "label": "passed",
         "data": {
           "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-4.2:29",
+        "type": "evidence",
+        "label": "\"THE SYSTEM SHALL not mark the criterion Re-verify\" is only partly checked: Checks that status remains 'verified' or drift state is 'harmless'/undefined rather than explicitly checking the literal 'Re-verify' label.",
+        "data": {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "at": "packages/engine/test/drift.test.ts:74"
         }
       },
       {
@@ -8627,7 +8609,7 @@
         "label": "semantic drift > REQ-4.3 names the change, for example \"5 → 3\"",
         "data": {
           "file": "packages/engine/test/drift.test.ts",
-          "line": 69
+          "line": 83
         }
       },
       {
@@ -8653,7 +8635,7 @@
         "label": "semantic drift > REQ-4.4 lists every linked-test line that still holds the old value",
         "data": {
           "file": "packages/engine/test/drift.test.ts",
-          "line": 79
+          "line": 93
         }
       },
       {
@@ -8679,7 +8661,7 @@
         "label": "semantic drift > REQ-4.5 clears Re-verify only when a linked test changed in the PR, passes and no longer holds the old value",
         "data": {
           "file": "packages/engine/test/drift.test.ts",
-          "line": 95
+          "line": 109
         }
       },
       {
@@ -8729,7 +8711,7 @@
         "id": "crit:REQ-4.8",
         "type": "criterion",
         "label": "REQ-4.8",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\", THE SYSTEM SHALL mark the criterion Re-verify."
         }
@@ -8960,13 +8942,20 @@
         }
       },
       {
-        "id": "ev:REQ-4.8:28",
-        "type": "evidence",
-        "label": "\"WHEN a one-word edit turns a word into its opposite, such as \"lock\" to \"unlock\"\" is not checked: The test checks isTypoPair('lock', 'unlock') returning false, but does not check the system marking a criterion as Re-verify.",
+        "id": "test:packages/engine/test/drift.test.ts::semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+        "type": "test",
+        "label": "semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
         "data": {
-          "kind": "ai",
-          "severity": "problem",
-          "deterministic": false
+          "file": "packages/engine/test/drift.test.ts",
+          "line": 52
+        }
+      },
+      {
+        "id": "result:packages/engine/test/drift.test.ts::semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
         }
       },
       {
@@ -9132,11 +9121,12 @@
       {
         "id": "ev:REQ-5.4:2",
         "type": "evidence",
-        "label": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is not checked: The test asserts a suggestion for REQ-3.1 rather than the untagged test scenario in the promise.",
+        "label": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Checked via test assertion on line 194, but uses a hardcoded fixture scenario.",
         "data": {
           "kind": "ai",
           "severity": "problem",
-          "deterministic": false
+          "deterministic": false,
+          "at": "packages/engine/test/adversarial-mutation.test.ts:194"
         }
       },
       {
@@ -9191,7 +9181,7 @@
         "id": "crit:REQ-6.1",
         "type": "criterion",
         "label": "REQ-6.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN `traceloop bench` runs, THE SYSTEM SHALL score TraceLoop against labels.yml and print every metric."
         }
@@ -9202,7 +9192,7 @@
         "label": "benchmark scoring > REQ-6.1 scores every metric against labels.yml and counts AI separately",
         "data": {
           "file": "packages/engine/test/bench.test.ts",
-          "line": 39
+          "line": 43
         }
       },
       {
@@ -9214,13 +9204,20 @@
         }
       },
       {
-        "id": "ev:REQ-6.1:2",
-        "type": "evidence",
-        "label": "\"traceloop bench runs\" is not checked: The test calls scoreBench and renderBench directly instead of running the traceloop bench command.",
+        "id": "test:packages/engine/test/bench.test.ts::the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+        "type": "test",
+        "label": "the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
         "data": {
-          "kind": "ai",
-          "severity": "problem",
-          "deterministic": false
+          "file": "packages/engine/test/bench.test.ts",
+          "line": 77
+        }
+      },
+      {
+        "id": "result:packages/engine/test/bench.test.ts::the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
         }
       },
       {
@@ -9720,11 +9717,6 @@
         "from": "test:packages/engine/test/status.test.ts::statuses > REQ-2.3 marks a criterion Untested when no test is linked",
         "to": "result:packages/engine/test/status.test.ts::statuses > REQ-2.3 marks a criterion Untested when no test is linked",
         "type": "result"
-      },
-      {
-        "from": "crit:REQ-2.3",
-        "to": "ev:REQ-2.3:2",
-        "type": "evidence"
       },
       {
         "from": "req:REQ-2",
@@ -10487,6 +10479,11 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-4.2",
+        "to": "ev:REQ-4.2:29",
+        "type": "evidence"
+      },
+      {
         "from": "req:REQ-4",
         "to": "crit:REQ-4.3",
         "type": "has"
@@ -10848,8 +10845,13 @@
       },
       {
         "from": "crit:REQ-4.8",
-        "to": "ev:REQ-4.8:28",
-        "type": "evidence"
+        "to": "test:packages/engine/test/drift.test.ts::semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/drift.test.ts::semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+        "to": "result:packages/engine/test/drift.test.ts::semantic drift > REQ-4.8 marks a criterion Re-verify when a one-word edit turns a word into its opposite",
+        "type": "result"
       },
       {
         "from": "req:REQ-4",
@@ -10988,8 +10990,13 @@
       },
       {
         "from": "crit:REQ-6.1",
-        "to": "ev:REQ-6.1:2",
-        "type": "evidence"
+        "to": "test:packages/engine/test/bench.test.ts::the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:packages/engine/test/bench.test.ts::the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+        "to": "result:packages/engine/test/bench.test.ts::the traceloop bench command > REQ-6.1 traceloop bench runs on the trap repo, scores it against labels.yml and prints every metric",
+        "type": "result"
       },
       {
         "from": "req:REQ-7",
@@ -11100,6 +11107,8 @@
   },
   "suggestions": [],
   "unlinkedTests": 2,
-  "warnings": [],
-  "durationMs": 104
+  "warnings": [
+    "AI calls failed for 1 promise(s): REQ-4.4: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "durationMs": 119
 }

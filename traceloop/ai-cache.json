@@ -2523,5 +2523,157 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-21T15:37:25.640Z"
+  },
+  "3e58032e6d0bd3e819c9cccfe59e682f": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN an edit only changes spacing, case, punctuation or fixes 1 misspelt word",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 74
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 75
+            }
+          ],
+          "note": "Tested via loop cases for spacing, case, punctuation, and a typo."
+        },
+        {
+          "clause": "THE SYSTEM SHALL not mark the criterion Re-verify",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 74
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 75
+            }
+          ],
+          "note": "Checks that status remains 'verified' or drift state is 'harmless'/undefined rather than explicitly checking the literal 'Re-verify' label."
+        }
+      ],
+      "summary": "The tests partly check the promise by covering spacing, case, punctuation, and a typo, but they do not thoroughly verify all aspects of the Re-verify criterion status outcome directly."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:40:20.717Z"
+  },
+  "c7882650dc1daef72f481bd7ab177e13": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a criterion's meaning changes, THE SYSTEM SHALL name the change, for example '5 → 3'",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 85
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 86
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 87
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 88
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 89
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 90
+            }
+          ],
+          "note": "Assertions directly verify that changes in wording are correctly named, including the 5 -> 3 example."
+        }
+      ],
+      "summary": "The test thoroughly checks the promise by asserting various examples of naming changes when a criterion's meaning changes."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:40:28.938Z"
+  },
+  "2d67bb29fa658b819ac74c6a0a2a396b": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN a linked test changed in the same pull request",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 115
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 120
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 122
+            }
+          ],
+          "note": "Checked via status and cleared state assertions depending on changes diff."
+        },
+        {
+          "clause": "passes",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 114
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 116
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 125
+            }
+          ],
+          "note": "Checked by verifying passed gate and verified/failing status."
+        },
+        {
+          "clause": "no longer holds the old value",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 115
+            },
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 120
+            }
+          ],
+          "note": "Checked by comparing behavior with NEW_TEST vs OLD_TEST/half."
+        },
+        {
+          "clause": "THE SYSTEM SHALL clear Re-verify",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/drift.test.ts",
+              "line": 115
+            }
+          ],
+          "note": "Directly asserts cleared: true."
+        }
+      ],
+      "summary": "The test thoroughly checks all clauses of the promise using multiple assertions."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:41:00.821Z"
   }
 }
