@@ -1,29 +1,29 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-18T13:00:51.039Z",
+  "generatedAt": "2026-12-21T15:22:06.111Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "36c49e95209147e3662bca8dc1e32ced5cffe0c9",
+    "sha": "843d48fe0a7f76f6d0390a4f3fec59804c5f58a8",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "9fe0117897087aad61a5f4cfa4527f2f944e96bf"
+    "baseSha": "36c49e95209147e3662bca8dc1e32ced5cffe0c9"
   },
   "summary": {
     "total": 38,
-    "kept": 34,
+    "kept": 33,
     "byStatus": {
-      "verified": 34,
-      "weak": 4,
+      "verified": 33,
+      "weak": 5,
       "failing": 0,
       "untested": 0,
       "reverify": 0
     },
-    "touched": 7
+    "touched": 0
   },
   "gate": {
     "passed": true,
@@ -31,6 +31,10 @@
     "notBlocking": [
       {
         "id": "REQ-2.3",
+        "status": "weak"
+      },
+      {
+        "id": "REQ-3.8",
         "status": "weak"
       },
       {
@@ -55,11 +59,10 @@
   "ai": {
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
-    "answers": 36,
-    "fromCache": 29,
-    "citations": 185,
-    "citationsOk": 158,
-    "reason": "AI calls failed for 1 promise(s): REQ-3.8: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "answers": 37,
+    "fromCache": 36,
+    "citations": 187,
+    "citationsOk": 160
   },
   "requirements": [
     {
@@ -404,10 +407,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"requirements parser > REQ-1.1 reads TraceLoop’s own requirements.md: 38 promises in 7 requirements\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2848,10 +2849,8 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"AI explainer request > REQ-3.5 with llm-provider anthropic, sends one structured-output request to Claude and reads the JSON answer\" changed"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -3391,9 +3390,9 @@
           "value": "if"
         }
       ],
-      "status": "verified",
+      "status": "weak",
       "reasons": [
-        "every linked test passed and no evidence check found a problem"
+        "\"WHEN every assertion in a linked test can never run or never fail (after a return, in a function nobody calls, in a callback nobody awaits, or only inside a catch or an if)\" is not checked: The tests check that weak tests are flagged, but do not exercise the conditions themselves."
       ],
       "tests": [
         {
@@ -3471,6 +3470,40 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false,
+          "message": "\"WHEN every assertion in a linked test can never run or never fail (after a return, in a function nobody calls, in a callback nobody awaits, or only inside a catch or an if)\" is not checked: The tests check that weak tests are flagged, but do not exercise the conditions themselves.",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN every assertion in a linked test can never run or never fail (after a return, in a function nobody calls, in a callback nobody awaits, or only inside a catch or an if)",
+                "checked": "no",
+                "citations": [],
+                "note": "The tests check that weak tests are flagged, but do not exercise the conditions themselves."
+              },
+              {
+                "clause": "THE SYSTEM SHALL mark the criterion Weak",
+                "checked": "partly",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/adversarial-assertions.test.ts",
+                    "line": 77
+                  },
+                  {
+                    "file": "packages/engine/test/adversarial-assertions.test.ts",
+                    "line": 150
+                  }
+                ],
+                "note": "The tests verify that specific problem labels like trivial-only are assigned, but not explicitly the Weak marking status."
+              }
+            ],
+            "summary": "The tests partially prove the promise by checking that weak tests are flagged and their reasons are identified, but do not directly test all conditions of when assertions can never run or fail.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": false,
@@ -6244,20 +6277,9 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "added in this PR",
-        "test \"traceloop init plan > REQ-7.1 the workflow runs tests with JUnit, then Stryker, then the TraceLoop Action\" changed",
-        "test \"traceloop init plan > REQ-7.1 --no-mutation leaves out Stryker and its packages\" changed"
-      ],
-      "blocking": false,
-      "drift": {
-        "state": "new",
-        "changes": [],
-        "oldValues": [],
-        "staleLines": [],
-        "cleared": false
-      }
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
     },
     {
       "id": "REQ-7.2",
@@ -6414,20 +6436,9 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "added in this PR",
-        "test \"traceloop init plan > REQ-7.2 pnpm + Jest repos get pnpm commands and a jest-junit report\" changed",
-        "test \"traceloop init plan > REQ-7.2 node:test repos get a JUnit reporter and no Stryker; unknown runners get a warning\" changed"
-      ],
-      "blocking": false,
-      "drift": {
-        "state": "new",
-        "changes": [],
-        "oldValues": [],
-        "staleLines": [],
-        "cleared": false
-      }
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
     },
     {
       "id": "REQ-7.3",
@@ -6573,20 +6584,9 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "added in this PR",
-        "test \"traceloop init on disk > REQ-7.3 existing files are kept, --force replaces them but never requirements.md\" changed",
-        "test \"traceloop init on disk > REQ-7.3 --dry-run writes nothing\" changed"
-      ],
-      "blocking": false,
-      "drift": {
-        "state": "new",
-        "changes": [],
-        "oldValues": [],
-        "staleLines": [],
-        "cleared": false
-      }
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
     },
     {
       "id": "REQ-7.4",
@@ -6706,19 +6706,9 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "added in this PR",
-        "test \"traceloop init plan > REQ-7.4 a GitHub remote gives the dashboard workflow and the Pages link\" changed"
-      ],
-      "blocking": false,
-      "drift": {
-        "state": "new",
-        "changes": [],
-        "oldValues": [],
-        "staleLines": [],
-        "cleared": false
-      }
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
     },
     {
       "id": "REQ-7.5",
@@ -6817,19 +6807,9 @@
           }
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "added in this PR",
-        "test \"traceloop init on disk > REQ-7.5 traceloop new makes a starter whose tests name every promise\" changed"
-      ],
-      "blocking": false,
-      "drift": {
-        "state": "new",
-        "changes": [],
-        "oldValues": [],
-        "staleLines": [],
-        "cleared": false
-      }
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
     }
   ],
   "graph": {
@@ -8275,7 +8255,7 @@
         "id": "crit:REQ-3.8",
         "type": "criterion",
         "label": "REQ-3.8",
-        "status": "verified",
+        "status": "weak",
         "data": {
           "text": "WHEN every assertion in a linked test can never run or never fail (after a return, in a function nobody calls, in a callback nobody awaits, or only inside a catch or an if), THE SYSTEM SHALL mark the criterion Weak."
         }
@@ -8295,6 +8275,16 @@
         "label": "passed",
         "data": {
           "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-3.8:4",
+        "type": "evidence",
+        "label": "\"WHEN every assertion in a linked test can never run or never fail (after a return, in a function nobody calls, in a callback nobody awaits, or only inside a catch or an if)\" is not checked: The tests check that weak tests are flagged, but do not exercise the conditions themselves.",
+        "data": {
+          "kind": "ai",
+          "severity": "problem",
+          "deterministic": false
         }
       },
       {
@@ -10287,6 +10277,11 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-3.8",
+        "to": "ev:REQ-3.8:4",
+        "type": "evidence"
+      },
+      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.9",
         "type": "has"
@@ -11105,8 +11100,6 @@
   },
   "suggestions": [],
   "unlinkedTests": 2,
-  "warnings": [
-    "AI calls failed for 1 promise(s): REQ-3.8: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-  ],
-  "durationMs": 84
+  "warnings": [],
+  "durationMs": 104
 }

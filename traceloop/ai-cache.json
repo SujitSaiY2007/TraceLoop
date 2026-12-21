@@ -2310,5 +2310,35 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-18T13:04:16.583Z"
+  },
+  "d7755ea67379beaf03fb5aef03fcfecd": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN every assertion in a linked test can never run or never fail (after a return, in a function nobody calls, in a callback nobody awaits, or only inside a catch or an if)",
+          "checked": "no",
+          "citations": [],
+          "note": "The tests check that weak tests are flagged, but do not exercise the conditions themselves."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Weak",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-assertions.test.ts",
+              "line": 77
+            },
+            {
+              "file": "packages/engine/test/adversarial-assertions.test.ts",
+              "line": 150
+            }
+          ],
+          "note": "The tests verify that specific problem labels like trivial-only are assigned, but not explicitly the Weak marking status."
+        }
+      ],
+      "summary": "The tests partially prove the promise by checking that weak tests are flagged and their reasons are identified, but do not directly test all conditions of when assertions can never run or fail."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:22:08.044Z"
   }
 }
