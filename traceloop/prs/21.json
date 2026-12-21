@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T15:32:50.564Z",
+  "generatedAt": "2026-12-21T15:36:44.493Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "5f25132c977c5fbd96f7cbede95c305bda774eee",
+    "sha": "10258f25377bbc4706b9fa9bcbf137bc63ac0470",
     "ref": "refs/pull/21/merge",
     "branch": "claude/project-thread-ojqfcy",
     "pr": 21,
@@ -39,11 +39,10 @@
   "ai": {
     "enabled": true,
     "model": "gemini-3.5-flash-lite",
-    "answers": 3,
-    "fromCache": 0,
-    "citations": 9,
-    "citationsOk": 8,
-    "reason": "AI calls failed for 1 promise(s): REQ-2.3: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "answers": 4,
+    "fromCache": 2,
+    "citations": 13,
+    "citationsOk": 12
   },
   "requirements": [
     {
@@ -1060,6 +1059,49 @@
           "severity": "info",
           "deterministic": true,
           "message": "no mutation evidence (no mutation report given)"
+        },
+        {
+          "kind": "ai",
+          "severity": "info",
+          "deterministic": false,
+          "message": "every clause is checked (2 clauses, citations verified)",
+          "data": {
+            "clauses": [
+              {
+                "clause": "WHEN no test is linked to a criterion",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/status.test.ts",
+                    "line": 71
+                  },
+                  {
+                    "file": "packages/engine/test/status.test.ts",
+                    "line": 75
+                  }
+                ],
+                "note": "Asserts that criteria have no tests linked."
+              },
+              {
+                "clause": "THE SYSTEM SHALL mark the criterion Untested",
+                "checked": "yes",
+                "citations": [
+                  {
+                    "file": "packages/engine/test/status.test.ts",
+                    "line": 72
+                  },
+                  {
+                    "file": "packages/engine/test/status.test.ts",
+                    "line": 75
+                  }
+                ],
+                "note": "Asserts that the status is untested."
+              }
+            ],
+            "summary": "The test partially proves the promise by checking that a criterion with no linked tests gets marked as untested, but it also checks reasons and summary counts not strictly mentioned in the core promise.",
+            "citationsOk": true,
+            "citationProblems": []
+          }
         }
       ],
       "touched": true,
@@ -4346,7 +4388,7 @@
       ],
       "status": "weak",
       "reasons": [
-        "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Line 192 checks that a suggestion is made based on the literal value, but the test uses REQ-3.1 instead of the promise's REQ-5.4."
+        "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Checked via test assertion on line 194, but uses a hardcoded fixture scenario."
       ],
       "tests": [
         {
@@ -4356,12 +4398,12 @@
           "assertions": 4,
           "file": "packages/engine/test/adversarial-mutation.test.ts",
           "startLine": 186,
-          "endLine": 195,
+          "endLine": 197,
           "assertionLines": [
-            189,
-            190,
+            191,
             192,
-            194
+            194,
+            196
           ]
         }
       ],
@@ -4384,8 +4426,8 @@
           "kind": "ai",
           "severity": "problem",
           "deterministic": false,
-          "message": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Line 192 checks that a suggestion is made based on the literal value, but the test uses REQ-3.1 instead of the promise's REQ-5.4.",
-          "at": "packages/engine/test/adversarial-mutation.test.ts:192",
+          "message": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Checked via test assertion on line 194, but uses a hardcoded fixture scenario.",
+          "at": "packages/engine/test/adversarial-mutation.test.ts:194",
           "data": {
             "clauses": [
               {
@@ -4394,24 +4436,24 @@
                 "citations": [
                   {
                     "file": "packages/engine/test/adversarial-mutation.test.ts",
-                    "line": 192
+                    "line": 194
                   }
                 ],
-                "note": "Line 192 checks that a suggestion is made based on the literal value, but the test uses REQ-3.1 instead of the promise's REQ-5.4."
+                "note": "Checked via test assertion on line 194, but uses a hardcoded fixture scenario."
               },
               {
                 "clause": "THE SYSTEM SHALL suggest a link to that criterion",
-                "checked": "partly",
+                "checked": "yes",
                 "citations": [
                   {
                     "file": "packages/engine/test/adversarial-mutation.test.ts",
-                    "line": 192
+                    "line": 194
                   }
                 ],
-                "note": "Line 192 asserts the suggestion is made, but checks criterion REQ-3.1."
+                "note": "Directly checked by expecting the suggestion in r.suggestions on line 194."
               }
             ],
-            "summary": "The test partially checks the promise by asserting link suggestions for an untagged test checking a value, but uses a different criterion ID than specified in the prompt.",
+            "summary": "The test partially proves the promise by checking suggestion generation, but uses a fixture criterion instead of verifying the exact criteria mapping of REQ-5.4.",
             "citationsOk": true,
             "citationProblems": []
           }
@@ -7355,12 +7397,12 @@
       {
         "id": "ev:REQ-5.4:2",
         "type": "evidence",
-        "label": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Line 192 checks that a suggestion is made based on the literal value, but the test uses REQ-3.1 instead of the promise's REQ-5.4.",
+        "label": "\"WHEN an untagged test checks code holding the value that an untested criterion names\" is only partly checked: Checked via test assertion on line 194, but uses a hardcoded fixture scenario.",
         "data": {
           "kind": "ai",
           "severity": "problem",
           "deterministic": false,
-          "at": "packages/engine/test/adversarial-mutation.test.ts:192"
+          "at": "packages/engine/test/adversarial-mutation.test.ts:194"
         }
       },
       {
@@ -9331,8 +9373,6 @@
   },
   "suggestions": [],
   "unlinkedTests": 2,
-  "warnings": [
-    "AI calls failed for 1 promise(s): REQ-2.3: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-  ],
-  "durationMs": 98
+  "warnings": [],
+  "durationMs": 119
 }

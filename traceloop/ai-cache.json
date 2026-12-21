@@ -2453,5 +2453,75 @@
     },
     "model": "gemini-3.5-flash-lite",
     "at": "2026-12-21T15:33:52.501Z"
+  },
+  "68e8496efcbda55740cc0f50445756cb": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN no test is linked to a criterion",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 71
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 75
+            }
+          ],
+          "note": "Asserts that criteria have no tests linked."
+        },
+        {
+          "clause": "THE SYSTEM SHALL mark the criterion Untested",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 72
+            },
+            {
+              "file": "packages/engine/test/status.test.ts",
+              "line": 75
+            }
+          ],
+          "note": "Asserts that the status is untested."
+        }
+      ],
+      "summary": "The test partially proves the promise by checking that a criterion with no linked tests gets marked as untested, but it also checks reasons and summary counts not strictly mentioned in the core promise."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:37:01.685Z"
+  },
+  "2f8c059f36c6aa1d6948f748906a1c7f": {
+    "answer": {
+      "clauses": [
+        {
+          "clause": "WHEN an untagged test checks code holding the value that an untested criterion names",
+          "checked": "partly",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 194
+            }
+          ],
+          "note": "Checked via test assertion on line 194, but uses a hardcoded fixture scenario."
+        },
+        {
+          "clause": "THE SYSTEM SHALL suggest a link to that criterion",
+          "checked": "yes",
+          "citations": [
+            {
+              "file": "packages/engine/test/adversarial-mutation.test.ts",
+              "line": 194
+            }
+          ],
+          "note": "Directly checked by expecting the suggestion in r.suggestions on line 194."
+        }
+      ],
+      "summary": "The test partially proves the promise by checking suggestion generation, but uses a fixture criterion instead of verifying the exact criteria mapping of REQ-5.4."
+    },
+    "model": "gemini-3.5-flash-lite",
+    "at": "2026-12-21T15:37:25.640Z"
   }
 }
