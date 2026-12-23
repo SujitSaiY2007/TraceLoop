@@ -206,3 +206,5 @@ Built for **Hacksphere 2026** (Software Development) by students of the **School
 ## Contributing and license
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: the one house rule is that every test names the promise it proves. Released under the [MIT License](LICENSE).
+
+ 
