@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T16:13:25.987Z",
+  "generatedAt": "2026-12-23T13:32:12.777Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/TraceLoop",
-    "sha": "6e430570f8159b145eedbdc5344b3a81179c5921",
+    "sha": "16b806ea40e4c78d0bc2716633a03a1b08a1bfb1",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "5cf0238eaf6f6f635f68a60bf8bc9bd7e508e272"
+    "baseSha": "6e430570f8159b145eedbdc5344b3a81179c5921"
   },
   "summary": {
     "total": 38,
@@ -11155,5 +11155,5 @@
   "suggestions": [],
   "unlinkedTests": 2,
   "warnings": [],
-  "durationMs": 171
+  "durationMs": 111
 }
